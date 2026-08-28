@@ -1,6 +1,7 @@
 [project]
 name = 'cjn_PiTools'
-version = "1.2.1"
+version = "1.2.2rc1"
+    # 1.2.2rc1 - Corrected PiOLED logging of IPC handle names, missing crc dependency
     # 1.2.1
     #   HTU21D dummy user reg reads for measurement reads stability
     #   PCA9548 monitor_ch
@@ -30,6 +31,7 @@ dependencies = [
     'spidev',
     'smbus2',
     'RPi.GPIO',
+    'crc',          # SHT3x
     ]
 keywords = ['cjnaz', 'cjnfuncs', 'Raspberry', 'Raspberry Pi', 'RPi', 
     'luma', 'luma.oled', 'OLED',

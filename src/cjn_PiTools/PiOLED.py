@@ -236,7 +236,7 @@ class pioled_display_driver:
                 return 1
 
         if not pioled_shm_lock.get_lock(lock_info=self.toolname + ' - message_page'):
-            periodic_log(f"Failed to get pioled_shm_lock. Current lock owner: <{pioled_shm_lock.get_lock_info()}> - Skipping",
+            periodic_log(f"Failed to get <{PIOLED_SHM_LOCK}>. Current lock owner: <{pioled_shm_lock.get_lock_info()}> - Skipping",
                          category='get pioled_shm_lock', logger_name='pioled_logger', log_interval='1h', log_level=logging.WARNING)
             return 1
 
@@ -491,7 +491,7 @@ def cli():
     if args.service:
         ll = [config.getcfg('LogLevel', logging.WARNING), logging.INFO, logging.DEBUG][args.verbose]
         set_logging_level (ll)                                          # Set root logger level for the server process
-        set_logging_level (ll, logger_name='cjnfuncs.resourcelock')     # info level logs pioled_go_flag and pioled_file_lock handles
+        set_logging_level (ll, logger_name='cjnfuncs.resourcelock')
 
         if args.val_logfile:
             # setuplogging (call_logfile=args.val_logfile, call_logfile_wins=True, FileLogFormat=SERVER_CONS_LOGGING_FORMAT)
@@ -512,20 +512,20 @@ def cli():
         print ("-----------------------------")
         print (f"\n{subprocess.run(['systemctl', 'status', 'PiOLED_server'],  capture_output=True, text=True).stdout}")
         print ("-----------------------------")
-        print (f"\nPiOLED_go_flag  is currently set?  <{pioled_go_flag.is_locked()}>,  last locked by: <{pioled_go_flag.get_lock_info()}>")
-        print (f"\nPiOLED_shm_lock is currently set?  <{pioled_shm_lock.is_locked()}>,  last locked by: <{pioled_shm_lock.get_lock_info()}>")
+        print (f"<{PIOLED_GO_FLAG}>  is currently set?  <{pioled_go_flag.is_locked()}>,  last locked by: <{pioled_go_flag.get_lock_info()}>")
+        print (f"<{PIOLED_SHM_LOCK}> is currently set?  <{pioled_shm_lock.is_locked()}>,  last locked by: <{pioled_shm_lock.get_lock_info()}>")
         print ("-----------------------------")
         sys.exit()
 
 
     # ----------- U N L O C K -----------
     if args.Command == 'unlock':
-        print (f"Before forced unlock:  PiOLED_go_flag  is currently set?     <{pioled_go_flag.is_locked()}>")
+        print (f"Before forced unlock:  <{PIOLED_GO_FLAG}>  is currently set?     <{pioled_go_flag.is_locked()}>")
         pioled_go_flag.unget_lock(force=True, where_called='PiOLED.main - UNLOCK forced unlock')
-        print (f"After  forced unlock:  PiOLED_go_flag  is currently set?     <{pioled_go_flag.is_locked()}>")
-        print (f"Before forced unlock:  PiOLED_shm_lock is currently locked?  <{pioled_shm_lock.is_locked()}>")
+        print (f"After  forced unlock:  <{PIOLED_GO_FLAG}>  is currently set?     <{pioled_go_flag.is_locked()}>")
+        print (f"Before forced unlock:  <{PIOLED_SHM_LOCK}> is currently locked?  <{pioled_shm_lock.is_locked()}>")
         pioled_shm_lock.unget_lock(force=True, where_called='PiOLED.main - UNLOCK forced unlock')
-        print (f"After  forced unlock:  PiOLED_shm_lock is currently locked?  <{pioled_shm_lock.is_locked()}>")
+        print (f"After  forced unlock:  <{PIOLED_SHM_LOCK}> is currently locked?  <{pioled_shm_lock.is_locked()}>")
         sys.exit()
 
 
