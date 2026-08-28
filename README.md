@@ -73,7 +73,7 @@ V1.2 Changes
 <br/>
 
 ## Revision history
-- 1,2,2 260828 - Corrected PiOLED logging of IPC handle names
+- 1.2.2 260828 - Corrected PiOLED logging of IPC handle names
 - 1.2.1 260526
   - HTU21D dummy user reg reads for measurement reads stability
   - PCA9548 monitor_ch
