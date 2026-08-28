@@ -57,6 +57,7 @@ If using the pigpio driver:
 
 V1.2.2 Changes
 - Minor tweak on PiOLED logging of IPC handle names
+
 V1.2.1 Changes
 - HTU21D dummy user reg reads for measurement reads stability, init changed do_soft_reset > do_reset, consistent with SHT3x.
 - PCA9548 monitor_ch feature
