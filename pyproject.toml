@@ -1,6 +1,7 @@
 [project]
 name = 'cjn_PiTools'
-version = "1.2.2"
+version = "1.2.3"
+    # 1.2.3 - Debug log from MCP23008.read_reg
     # 1.2.2 - Corrected PiOLED logging of IPC handle names, missing crc dependency
     # 1.2.1
     #   HTU21D dummy user reg reads for measurement reads stability

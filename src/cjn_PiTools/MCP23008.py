@@ -415,6 +415,7 @@ are made to the cached value, not the value read from the device.
         try:
             self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[reg_name]['addr']])
             count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
+            mcp23008_logger.debug (f"<{self.device_name}> Reg <{reg_name}> value <0b{bytes_list[0]:0>8b}>")
         except Exception as e:
             mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
             return I2C_ERROR
