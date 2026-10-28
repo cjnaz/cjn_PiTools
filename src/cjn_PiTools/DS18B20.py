@@ -464,7 +464,7 @@ Values must be between -55C and +125C.  w1_therm sets TL to the lower of the two
 #=====================================================================================
 
     def set_conv_time(self, conv_setting):
-        """
+        r"""
 ## set_conv_time (conv_setting) - Set the conversion time for temperature measurements - requires root privilege (sudo)
 
 ***DS18B20 class member function***

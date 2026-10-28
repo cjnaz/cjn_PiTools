@@ -103,24 +103,24 @@ To enabled debug logging from this module's classes/functions, add this to your 
 
 ---
 
-# Class PiBlinky (LED_name, api, gpio_num, queue, inverted=False) - A threaded, multiple LED driver for Raspberry Pi
+# Class PiBlinky (LED_name, api, gpio_num, queue_h, inverted=0, sbc_h=None, gpiochip_h=None) - A threaded, multiple LED driver for Raspberry Pi
 
-Create an PiBlinky device instance
+Create an PiBlinky device instance.  On tool script exit, if using api 'lgpio' or 'rgpio', call `PiBlinky.free_LEDs()`.
 
 ### Args
 `LED_name` (str)
 - User defined name for this LED instance, e.g., 'BLU'
 
-`api` (str or pigpio.pi instance handle)
+`api` (str)
 - 'GPIO' if using the RPi.GPIO api
-- As returned from `pigpio.pi()` if using the pigpio api
-- If not 'GPIO' then `api` is taken as a valid pigpio.pi handle - no error checking
+- 'lgpio' or 'rgpio' when using the respective apis.  `sbc_h` and `gpiochip_h` are also required.
 
 `gpio_num` (int)
 - GPIO channel number using "Broadcom SOC channel" numbering (e.g., int 22 refers to GPIO22 which is on header pin 15)
 - Checked to be a valid GPIO channel number for Raspberry Pi versions Model B+ and later (40 pin header, values 0 to 27)
+- TODO hard coded to chip 0. Add support for RPi 5 chip 1.
 
-`queue` (queue handle)
+`queue_h` (queue handle)
 - As returned from `queue.Queue()`
 - No error checking
 
@@ -128,13 +128,25 @@ Create an PiBlinky device instance
 - If 0 the GPIO channel will be driven to logic high when outputting a bit '1'
 - If 1 the GPIO channel will be driven to logic low when outputting a bit '1'
 
+`sbc_h` (None or lgpio/rgpio sbc handle, default None)
+- Required for 'lgpio' or 'rgpio' api modes, ignored for 'GPIO' api mode
+- For lgpio mode pass `sbc_h` from `import lgpio as sbc_h`
+- For rgpio mode pass value from `rgpio.sbc()`
+- The sbc handle is owned by the calling code, and should be appropriately closed on tool script exit
+
+`gpiochip_h` (None or lgpio/rgpio mode chip handle, default None)
+- Required for 'lgpio' or 'rgpio' api modes, ignored for 'GPIO' api mode
+- Pass value from `sbc_h.gpiochip_open()`
+
 
 ### Class instance variables - as passed in at instantiation
 - `LED_name` (str)
-- `api` ('GPIO' or pigpio.pi instance handle)
+- `api` ('GPIO', 'lgpio', or 'rgpio')
 - `gpio_num` (int)
-- `queue` (queue handle)
+- `queue_h` (queue handle)
 - `inverted` (int)
+- `sbc_h` (sbc handle in lpgio and rgpio api modes)
+- `gpiochip_h` (handle from gpiochip_open() in lpgio and rgpio api modes)
 
 
 ### Returns

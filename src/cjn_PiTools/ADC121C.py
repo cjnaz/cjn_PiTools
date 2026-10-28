@@ -171,7 +171,7 @@ Create an ADC121C family device instance
                              alert_pin_en=  self.alert_pin_en,
                              polarity=      self.polarity)
 
-        api = 'smbus'  if self.pi_i2c_bus_handle.api == 'smbus'  else 'pigpio'
+        api = 'smbus'  if self.pi_i2c_bus_handle.api == 'smbus'  else 'l/rgpio'
         adc121c_logger.debug (f"<{self.device_name}> New ADC121C device defined at addr <0x{self.device_addr:0>2x}> using api <{api}> on i2c bus <{self.pi_i2c_bus_handle.i2c_bus_num}>")
 
 

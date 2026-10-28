@@ -159,7 +159,7 @@ on the default initialization values listed above.
                 raise OSError (f"<{self.device_name}> I2C communication error")
             mcp23008_logger.debug(f"<{self.device_name}> initialized registers:{reg_dump}")
 
-        api = 'smbus'  if self.pi_i2c_bus_handle.api == 'smbus'  else 'pigpio'
+        api = 'smbus'  if self.pi_i2c_bus_handle.api == 'smbus'  else 'l/rgpio'
         mcp23008_logger.debug (f"<{self.device_name}> New MCP23008 device defined at addr <0x{self.device_addr:0>2x}> using api <{api}> on i2c bus <{self.pi_i2c_bus_handle.i2c_bus_num}>")
 
 

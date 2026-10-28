@@ -83,11 +83,10 @@ Create a PCA9548 device instance
         if self.device_addr not in PCA9548_ADDRS:
             raise ValueError (f"<{self.device_name}> PCA9548 device.addr must be 0x70 - 0x77, received <0x{device_addr:0>x}>")
 
-        api = 'smbus'  if self.pi_i2c_bus_handle.api == 'smbus'  else 'pigpio'
+        api = 'smbus'  if self.pi_i2c_bus_handle.api == 'smbus'  else 'l/rgpio'
 
         if monitor_ch:
             self.monitor_ch_bitmap =    self._build_bitmap(monitor_ch)
-            # PCA9548_logger.debug (f"<{self.device_name}> ")
         PCA9548_logger.debug (f"<{self.device_name}> New PCA9548 device defined at addr <0x{self.device_addr:0>2x}> using api <{api}> on i2c bus <{self.pi_i2c_bus_handle.i2c_bus_num}>, Monitor channel(s) enabled: <{self._bitmap_to_channel_str(self.monitor_ch_bitmap)}>")
 
 
@@ -121,12 +120,12 @@ The `write_value` is written to the control register and saved in `channel_enabl
 - Raises ValueError if `write_value` is not valid
         """
 
-        PCA9548_logger.debug (f"<{self.device_name}> ***** write_control_reg()")
+        # PCA9548_logger.debug (f"<{self.device_name}> ***** write_control_reg()")
 
         channel_enable_bitmap = self._build_bitmap(write_value) | self.monitor_ch_bitmap
 
         if PCA9548_logger.isEnabledFor(logging.DEBUG):
-            PCA9548_logger.debug (f"<{self.device_name}> New mask:     <0b{channel_enable_bitmap:0>8b}>, channels <{self._bitmap_to_channel_str(channel_enable_bitmap)}>")
+            PCA9548_logger.debug (f"<{self.device_name}> ***** write_control_reg()  New mask: <0b{channel_enable_bitmap:0>8b}>, channels <{self._bitmap_to_channel_str(channel_enable_bitmap)}>")
 
         try:
             result = self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, channel_enable_bitmap)
@@ -316,7 +315,7 @@ Mask values for set command
 
 
     # Cleanup
-    pi_i2c_bus_handle.close()
+    pi_i2c_bus_handle.pi_i2c_close()
     if args.api == 'pigpio':
         api.stop()
 

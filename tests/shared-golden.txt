@@ -1,180 +1,274 @@
                         shared-demo.<module>                       -  WARNING:  
 
 ---- Test Init ------------------------------------------------------
-                             shared.__init__                       -    DEBUG:  Set up <pigpio> mode for i2c_bus_num <1>
-                             shared.__init__                       -    DEBUG:  Set up <smbus> mode for i2c_bus_num <1>
+                             shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_handle_smbus> in <smbus>   mode for i2c_bus_num <1>
+                             shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_handle_lgpio> in <l/rgpio> mode for i2c_bus_num <1>
+                             shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_handle_rgpio> in <l/rgpio> mode for i2c_bus_num <1>
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 1a - i2c_write_device write 1 byte - pigpio api
+Test 1a - i2c_write_device write 1 byte - smbus api
   GIVEN:      (113, [85]), {}
   EXPECT:     1
-                             shared.i2c_write_device               -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x71> data <[ 0x55 ]>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  New i2c_device_handle: <0> for addr <0x71>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ 0x55 ]>
                         shared-demo.dotest                         -  WARNING:  
   RETURNED:   1
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 1b - i2c_write_device write 1 byte - smbus api
-  GIVEN:      (113, [85]), {}
-  EXPECT:     1
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <[ 0x55 ]>
-                        shared-demo.dotest                         -  WARNING:  
-  RETURNED:   1
-                        shared-demo.dotest                         -  WARNING:  
-
-==============================================================================================
-Test 1c - i2c_write_device empty bytes_list - pigpio api
+Test 1b - i2c_write_device empty bytes_list - smbus api
   GIVEN:      (113, []), {}
-  EXPECT:     ValueError: Illegal bytes_list received: <[]>
+  EXPECT:     ValueError: i2c_write_device <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ ]> ERROR:  Illegal bytes_list received
                         shared-demo.dotest                         -    ERROR:  
-  RAISED:     ValueError: Illegal bytes_list received: <[]>
+  RAISED:     ValueError: i2c_write_device <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ ]> ERROR:  Illegal bytes_list received
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 1d - i2c_write_device empty bytes_list - smbus api
-  GIVEN:      (113, []), {}
-  EXPECT:     ValueError: Illegal bytes_list received: <[]>
-                        shared-demo.dotest                         -    ERROR:  
-  RAISED:     ValueError: Illegal bytes_list received: <[]>
-                        shared-demo.dotest                         -  WARNING:  
-
-==============================================================================================
-Test 1e - i2c_write_device invalid bytes_list - pigpio api
+Test 1c - i2c_write_device invalid bytes_list - smbus api
   GIVEN:      (113, ['help']), {}
   EXPECT:     TypeError: 'str' object cannot be interpreted as an integer
-                             shared.i2c_write_device               -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x71> data <['help']>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <0> for addr <0x71>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <['help']>
                         shared-demo.dotest                         -    ERROR:  
   RAISED:     TypeError: 'str' object cannot be interpreted as an integer
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 1f - i2c_write_device invalid bytes_list - smbus api
+Test 1d - i2c_write_device target inaccessible - smbus api
+  GIVEN:      (), {}
+  EXPECT:     OSError: [Errno 5] Input/output error
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ 0x80 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x75> data <[ 0x55 ]>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: [Errno 5] Input/output error
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 2a - i2c_write_device write 1 byte - lgpio api
+  GIVEN:      (113, [85]), {}
+  EXPECT:     1
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ 0x55 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   1
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 2b - i2c_write_device empty bytes_list - lgpio api
+  GIVEN:      (113, []), {}
+  EXPECT:     ValueError: i2c_write_device <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ ]> ERROR:  Illegal bytes_list received
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_device <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ ]> ERROR:  Illegal bytes_list received
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 2c - i2c_write_device invalid bytes_list - lgpio api
   GIVEN:      (113, ['help']), {}
-  EXPECT:     TypeError: an integer is required (got type str)
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <['help']>
+  EXPECT:     TypeError: 'str' object cannot be interpreted as an integer
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <['help']>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
                         shared-demo.dotest                         -    ERROR:  
-  RAISED:     TypeError: an integer is required (got type str)
+  RAISED:     TypeError: 'str' object cannot be interpreted as an integer
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 1g - i2c_write_device target inaccessible - pigpio api
+Test 2d - i2c_write_device target inaccessible - lgpio api
   GIVEN:      (), {}
-  EXPECT:     error: 'I2C write failed'
-                             shared.i2c_write_device               -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x71> data <[ 0x80 ]>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <0> for addr <0x71>
-                             shared.i2c_write_device               -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x75> data <[ 0x55 ]>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  New i2c_device_handle: <1> for addr <0x75>
+  EXPECT:     error: 'i2c write failed'
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x75> data <[ 0x55 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_lgpio> 
                         shared-demo.dotest                         -    ERROR:  
-  RAISED:     error: 'I2C write failed'
+  RAISED:     error: 'i2c write failed'
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 1h - i2c_write_device target inaccessible - smbus api
+Test 3a - i2c_write_device write 1 byte - rgpio api
+  GIVEN:      (113, [85]), {}
+  EXPECT:     1
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ 0x55 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   1
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 3b - i2c_write_device empty bytes_list - rgpio api
+  GIVEN:      (113, []), {}
+  EXPECT:     ValueError: i2c_write_device <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ ]> ERROR:  Illegal bytes_list received
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_device <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ ]> ERROR:  Illegal bytes_list received
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 3c - i2c_write_device invalid bytes_list - rgpio api
+  GIVEN:      (113, ['help']), {}
+  EXPECT:     TypeError: 'str' object cannot be interpreted as an integer
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <['help']>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     TypeError: 'str' object cannot be interpreted as an integer
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 3d - i2c_write_device target inaccessible - rgpio api
   GIVEN:      (), {}
-  EXPECT:     OSError: [Errno 121] Remote I/O error
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <[ 0x80 ]>
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x75> data <[ 0x55 ]>
+  EXPECT:     error: 'i2c write failed'
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x75> data <[ 0x55 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_rgpio> 
                         shared-demo.dotest                         -    ERROR:  
-  RAISED:     OSError: [Errno 121] Remote I/O error
-                             shared.i2c_write_device               -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x71> data <[ 0x01 ]>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <0> for addr <0x71>
-                             shared.i2c_write_device               -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x75> data <[ 0x55 ]>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <1> for addr <0x75>
+  RAISED:     error: 'i2c write failed'
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ 0x01 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x75> data <[ 0x50 ]>
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 2a - i2c_read_device - pigpio api
-  GIVEN:      (117, 1), {}
-  EXPECT:     (1, [85]) (0x55)
-                             shared.i2c_read_device                -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> read bus <1> addr <0x75> read_byte_count <1>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <1> for addr <0x75>
-                        shared-demo.dotest                         -  WARNING:  
-  RETURNED:   (1, [85])
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <[ 0x01 ]>
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x75> data <[ 0x50 ]>
-                        shared-demo.dotest                         -  WARNING:  
-
-==============================================================================================
-Test 2b - i2c_read_device - smbus api
+Test 4a - i2c_read_device - smbus api
   GIVEN:      (117, 1), {}
   EXPECT:     (1, [80]) (0x50)
-                             shared.i2c_read_device                -    DEBUG:  Using api <smbus> read bus <1> addr <0x75> read_byte_count <1>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_handle_smbus> read bus <1> from addr <0x75>:  1 bytes / <[ 0x50 ]>
                         shared-demo.dotest                         -  WARNING:  
   RETURNED:   (1, [80])
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <[ 0x80 ]>
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ 0x80 ]>
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 2g - i2c_read_device target inaccessible - pigpio api
+Test 4b - i2c_read_device target inaccessible - smbus api
   GIVEN:      (117, 1), {}
-  EXPECT:     OSError: i2c_read_device failed - error code <-83>
-                             shared.i2c_read_device                -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> read bus <1> addr <0x75> read_byte_count <1>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <1> for addr <0x75>
+  EXPECT:     OSError: i2c_read_device <i2c_bus_handle_smbus> read bus <1> from addr <0x75> ERROR:  [Errno 5] Input/output error
                         shared-demo.dotest                         -    ERROR:  
-  RAISED:     OSError: i2c_read_device failed - error code <-83>
-                             shared.i2c_write_device               -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <[ 0x80 ]>
+  RAISED:     OSError: i2c_read_device <i2c_bus_handle_smbus> read bus <1> from addr <0x75> ERROR:  [Errno 5] Input/output error
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x75> data <[ 0x50 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_lgpio> 
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 2h - i2c_read_device target inaccessible - smbus api
+Test 5a - i2c_read_device - lgpio api
   GIVEN:      (117, 1), {}
-  EXPECT:     OSError: [Errno 121] Remote I/O error
-                             shared.i2c_read_device                -    DEBUG:  Using api <smbus> read bus <1> addr <0x75> read_byte_count <1>
+  EXPECT:     (1, [80]) (0x50)
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_handle_lgpio> read bus <1> from addr <0x75>:  1 bytes / <[ 0x50 ]>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   (1, [80])
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 5b - i2c_read_device target inaccessible - lgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_handle_lgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_lgpio> 
                         shared-demo.dotest                         -    ERROR:  
-  RAISED:     OSError: [Errno 121] Remote I/O error
+  RAISED:     OSError: i2c_read_device <i2c_bus_handle_lgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x75> data <[ 0x50 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_rgpio> 
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 5a - i2c_write_byte / i2c_read_byte - pigpio api
-  GIVEN:      (), {}
-  EXPECT:     170 (0xAA)
-                             shared.i2c_write_byte                 -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x71> data <0xaa>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <0> for addr <0x71>
-                             shared.i2c_read_byte                  -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> read 1 byte from bus <1> addr <0x71>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <0> for addr <0x71>
-                             shared.i2c_read_byte                  -    DEBUG:  i2c_read_byte from addr <0x71>:  <0xaa>
+Test 6a - i2c_read_device - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     (1, [80]) (0x50)
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_handle_rgpio> read bus <1> from addr <0x75>:  1 bytes / <[ 0x50 ]>
                         shared-demo.dotest                         -  WARNING:  
-  RETURNED:   170
+  RETURNED:   (1, [80])
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 5b - i2c_write_byte / i2c_read_byte - smbus api
+Test 6b - i2c_read_device target inaccessible - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_handle_rgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_rgpio> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_device <i2c_bus_handle_rgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 7a - i2c_write_byte / i2c_read_byte - smbus api
   GIVEN:      (), {}
   EXPECT:     165 (0xA5)
-                             shared.i2c_write_byte                 -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <0xa5>
-                             shared.i2c_read_byte                  -    DEBUG:  Using api <smbus> read 1 byte from bus <1> addr <0x71>
-                             shared.i2c_read_byte                  -    DEBUG:  i2c_read_byte from addr <0x71>:  <0xa5>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ 0xa5 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_handle_smbus> read bus <1> from addr <0x71>:  1 bytes / <[ 0xa5 ]>
                         shared-demo.dotest                         -  WARNING:  
   RETURNED:   165
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 5g - i2c_read_byte target inaccessible - pigpio api
+Test 7b - i2c_read_byte target inaccessible - smbus api
   GIVEN:      (), {}
-  EXPECT:     error: 'I2C read failed'
-                             shared.i2c_write_byte                 -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> write bus <1> addr <0x71> data <0x80>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <0> for addr <0x71>
-                             shared.i2c_read_byte                  -    DEBUG:  Using api <<pipio.pi host=localhost port=8888>> read 1 byte from bus <1> addr <0x75>
-                             shared._get_pigpio_i2c_device_handle  -    DEBUG:  Got i2c_device_handle: <1> for addr <0x75>
+  EXPECT:     OSError: i2c_read_device <i2c_bus_handle_smbus> read bus <1> from addr <0x75> ERROR:  [Errno 5] Input/output error
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_smbus> write bus <1> addr <0x71> data <[ 0x80 ]>
                         shared-demo.dotest                         -    ERROR:  
-  RAISED:     error: 'I2C read failed'
+  RAISED:     OSError: i2c_read_device <i2c_bus_handle_smbus> read bus <1> from addr <0x75> ERROR:  [Errno 5] Input/output error
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 5h - i2c_read_byte target inaccessible - smbus api
+Test 8a - i2c_write_byte / i2c_read_byte - lgpio api
   GIVEN:      (), {}
-  EXPECT:     OSError: [Errno 121] Remote I/O error
-                             shared.i2c_write_byte                 -    DEBUG:  Using api <smbus> write bus <1> addr <0x71> data <0x80>
-                             shared.i2c_read_byte                  -    DEBUG:  Using api <smbus> read 1 byte from bus <1> addr <0x75>
-                        shared-demo.dotest                         -    ERROR:  
-  RAISED:     OSError: [Errno 121] Remote I/O error
+  EXPECT:     165 (0xA5)
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ 0xa5 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_handle_lgpio> read bus <1> from addr <0x71>:  1 bytes / <[ 0xa5 ]>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   165
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8a - CtoF
+Test 8b - i2c_read_byte target inaccessible - lgpio api
+  GIVEN:      (), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_handle_lgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_lgpio> write bus <1> addr <0x71> data <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_lgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_lgpio> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_device <i2c_bus_handle_lgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 9a - i2c_write_byte / i2c_read_byte - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     165 (0xA5)
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ 0xa5 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_handle_rgpio> read bus <1> from addr <0x71>:  1 bytes / <[ 0xa5 ]>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   165
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 9b - i2c_read_byte target inaccessible - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_handle_rgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_handle_rgpio> write bus <1> addr <0x71> data <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_handle_rgpio> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_handle_rgpio> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_device <i2c_bus_handle_rgpio> read bus <1> from addr <0x75> ERROR:  'i2c read failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 15a - CtoF
   GIVEN:      (25,), {}
   EXPECT:     77.0
                         shared-demo.dotest                         -  WARNING:  
@@ -182,7 +276,7 @@ Test 8a - CtoF
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8b - FtoC
+Test 15b - FtoC
   GIVEN:      (144,), {}
   EXPECT:     62.22222222222222
                         shared-demo.dotest                         -  WARNING:  
@@ -190,7 +284,7 @@ Test 8b - FtoC
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8c - CtoK
+Test 15c - CtoK
   GIVEN:      (25,), {}
   EXPECT:     298.15
                         shared-demo.dotest                         -  WARNING:  
@@ -198,7 +292,7 @@ Test 8c - CtoK
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8d - KtoC
+Test 15d - KtoC
   GIVEN:      (299.5,), {}
   EXPECT:     26.350000000000023
                         shared-demo.dotest                         -  WARNING:  
@@ -206,7 +300,7 @@ Test 8d - KtoC
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8e - calculate_dew_point return C
+Test 15e - calculate_dew_point return C
   GIVEN:      (25.0, 50.0), {}
   EXPECT:     13.851583599891661
                         shared-demo.dotest                         -  WARNING:  
@@ -214,7 +308,7 @@ Test 8e - calculate_dew_point return C
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8f - calculate_dew_point, return F
+Test 15f - calculate_dew_point, return F
   GIVEN:      (), {}
   EXPECT:     56.93285047980499
                         shared-demo.dotest                         -  WARNING:  
@@ -222,7 +316,7 @@ Test 8f - calculate_dew_point, return F
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8m - CtoF arg error str
+Test 15m - CtoF arg error str
   GIVEN:      ('25',), {}
   EXPECT:     TypeError: can't multiply sequence by non-int of type 'float'
                         shared-demo.dotest                         -    ERROR:  
@@ -230,7 +324,7 @@ Test 8m - CtoF arg error str
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8n - CtoF arg error list
+Test 15n - CtoF arg error list
   GIVEN:      ([25],), {}
   EXPECT:     TypeError: can't multiply sequence by non-int of type 'float'
                         shared-demo.dotest                         -    ERROR:  
@@ -238,7 +332,7 @@ Test 8n - CtoF arg error list
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8o - calculate_dew_point invalid tempC
+Test 15o - calculate_dew_point invalid tempC
   GIVEN:      ([25], 50), {}
   EXPECT:     TypeError: can't multiply sequence by non-int of type 'float'
                         shared-demo.dotest                         -    ERROR:  
@@ -246,7 +340,7 @@ Test 8o - calculate_dew_point invalid tempC
                         shared-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 8p - calculate_dew_point invalid RH
+Test 15p - calculate_dew_point invalid RH
   GIVEN:      (25, '50'), {}
   EXPECT:     TypeError: can't multiply sequence by non-int of type 'float'
                         shared-demo.dotest                         -    ERROR:  
@@ -254,6 +348,8 @@ Test 8p - calculate_dew_point invalid RH
                         shared-demo.<module>                       -  WARNING:  
 
 ---- Cleanup --------------------------------------------------------
-                             shared.close                          -    DEBUG:  Closing i2c_device_handle <0>
-                             shared.close                          -    DEBUG:  Closing i2c_device_handle <1>
-                             shared.close                          -    DEBUG:  smbus_handle closed
+                             shared.close                          -    DEBUG:  Closing bus <i2c_bus_handle_rgpio> i2c_device_handle <1> / addr <0x71>
+                             shared.close                          -    DEBUG:  Closing bus <i2c_bus_handle_rgpio> i2c_device_handle <2> / addr <0x75>
+                             shared.close                          -    DEBUG:  Closing bus <i2c_bus_handle_lgpio> i2c_device_handle <1> / addr <0x71>
+                             shared.close                          -    DEBUG:  Closing bus <i2c_bus_handle_lgpio> i2c_device_handle <2> / addr <0x75>
+                             shared.close                          -    DEBUG:  Closing bus <i2c_bus_handle_smbus>

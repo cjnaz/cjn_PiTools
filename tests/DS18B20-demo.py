@@ -2,7 +2,8 @@
 """Demo/test for DS18B20
 
 Produce / compare to golden results:
-    sudo /path_to/venvs/pydev-3.9/bin/python ./DS18B20-demo.py > testrun.log
+    Make sure "initW1buses --GPIO 21" has run successfully
+    sudo /path_to/venvs/pydev-3.9/bin/python ./DS18B20-demo.py > testrun.txt
 
     Expected differences:
         Log timestamps, w1_slave file content, and temperature values

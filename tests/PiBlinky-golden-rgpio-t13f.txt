@@ -1,0 +1,42 @@
+  PiBlinky-demo.<module>             -  WARNING:  
+
+---- Test Init ------------------------------------------------------
+       PiBlinky.__init__             -    DEBUG:  <BLU> - Setting up PiBlinky instance using <rgpio>, gpio_num <4>, inverted <0>
+       PiBlinky.start                -    DEBUG:  <BLU> thread on GPIO  4 created
+       PiBlinky.__init__             -    DEBUG:  <RED> - Setting up PiBlinky instance using <rgpio>, gpio_num <17>, inverted <0>
+       PiBlinky.start                -    DEBUG:  <RED> thread on GPIO 17 created
+       PiBlinky.__init__             -    DEBUG:  <YEL> - Setting up PiBlinky instance using <rgpio>, gpio_num <20>, inverted <0>
+       PiBlinky.start                -    DEBUG:  <YEL> thread on GPIO 20 created
+  PiBlinky-demo.<module>             -     INFO:  ------------------- setups for the following test -------------------
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '10', 3]>
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.1s, bitstream ['1', '0'], play_cnt 3
+  PiBlinky-demo.dotest               -  WARNING:  
+
+==============================================================================================
+Test 13f - rgpio died
+  GIVEN:      ([100, '10', 3],), {}
+  EXPECT:     Error writing <1> - Skipped: AttributeError: 'NoneType' object has no attribute 'sendall'
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '10', 3]>
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.1s, bitstream ['1', '0'], play_cnt 3
+       PiBlinky.piblinky             -  WARNING:  <BLU> Error writing <1> - Skipped:
+  AttributeError: 'NoneType' object has no attribute 'sendall'
+  PiBlinky-demo.<module>             -  WARNING:  
+
+---- Cleanup --------------------------------------------------------
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[0, '0', 1, -99]>
+       PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[0, '0', 1, -99]>
+       PiBlinky.piblinky             -    DEBUG:  <RED> Command:  <[100, '0 111 001 001 001', 1, -99]>
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
+       PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
+       PiBlinky.piblinky             -    DEBUG:  <RED> Stream:   period 0.1s, bitstream ['0', '1', '1', '1', '0', '0', '1', '0', '0', '1', '0', '0', '1'], play_cnt 1
+       PiBlinky.piblinky             -  WARNING:  <BLU> Error writing <0> - Skipped:
+  AttributeError: 'NoneType' object has no attribute 'sendall'
+       PiBlinky.piblinky             -  WARNING:  <YEL> Error writing <0> - Skipped:
+  AttributeError: 'NoneType' object has no attribute 'sendall'
+       PiBlinky.piblinky             -  WARNING:  <RED> Error writing <0> - Skipped:
+  AttributeError: 'NoneType' object has no attribute 'sendall'
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Thread exiting
+       PiBlinky.piblinky             -    DEBUG:  <YEL> Thread exiting
+       PiBlinky.piblinky             -    DEBUG:  <RED> Thread exiting

@@ -2,30 +2,52 @@
 
 Skip to the [API documentation](#links)
 
-This module contains a collection of classes and functions that are shared across the cjn_PiTools package.  These functions will remain stable and are supported for use in user code.
+This module contains a collection of classes and functions that are shared across the cjn_PiTools package.
 
-- The `pi_i2c` class provides a wrapper on top of the smbus and pigpio APIs. These methods should support most any I2C bus transaction needed.  Note that there are redundancies in the underlying apis, so `pi_i2c` offers a trimmed down set of methods.
+- These functions will remain stable and are supported for use in user code.
+
+- These APIs are modeled after the lg library APIs, and also support the smbus-style underlying API. The notable difference between smbus and lg APIs is that for the smbus APIs the target I2C device address is passed on every API call, while for the lg APIs the address is bundled with the I2C bus number (typically 1) as a handle at bus/device-address instantiation time, and not passed on each API call.  To make both of these systems work, the pi_i2c class APIs follow the lg-style APIs but also require the device address to be passed.  Internally, the pi_i2c class maintains the instantiated bus/device-address handles.
+
+- The `pi_i2c` class provides a wrapper on top of the smbus and lgpio/rgpio APIs. These methods should support most any I2C bus transaction needed **:
+
   - The tool script must create a `pi_i2c` instance, which is an I2C bus handle for a specified bus number (i2c_bus_num=1 is the default) and which api to use, e.g., 
 
         # Using smbus
-        smbus_i2c_bus_handle =  pi_i2c('smbus', i2c_bus_num=1)
+        smbus_i2c_bus_handle =  pi_i2c('smbus', bus_name='i2c_bus_smbus')
 
         or
 
-        # Using pigpio
-        pio = pigpio.pi()
-        pigpio_i2c_bus_handle = pi_i2c(pio, i2c_bus_num=1)
+        # Using lgpio
+        import lgpio as sbc       
+        lgpio_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_lgpio')
+
+        or
+
+        # Using rgpio
+        import rgpio
+        sbc = rgpio.sbc() 
+        rgpio_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_rgpio')
 
   - In the tool script cleanup/exit code close the `pi_i2c` instance, e.g.,
 
         # Using smbus - close the smbus connection
-        smbus_i2c_bus_handle.close()
+        smbus_i2c_bus_handle.pi_i2c_close()
 
         or
 
-        # Using pigpio - release the i2c instance handles and close the pigpio connection
-        pigpio_i2c_bus_handle.close()
-        pio.stop()
+        # Using lgpio or rgpio
+        lgpio_i2c_bus_handle.pi_i2c_close()     # Release the i2c instance handles
+        sbc.stop()                              # Release the connection the the lgpio/rgpio sbc handler
+
+<br>
+
+** Note that these lgpio/rgpio APIs are not supported.  I have no devices that use these protocols, so I can't create test cases.
+- i2c_read_block_data(reg)
+  - For this API the device responds with Count and NACKs on last byte.  This requires picking out the count and comparing it to the number of bytes actually received.  
+- i2c_write_quick(addr, bit)
+  - This API writes a single bit.  All currently supported APIs work with bytes.
+- i2c_zip
+  - This API bundles I2C transactions into a set with a mini-language and executes them as a set in a single user call.
 
 
 - Temperature related functions: `CtoF()`, `FtoC()`, `CtoK()`, `KtoC()`, and `calculate_dew_point()`
@@ -68,6 +90,13 @@ Validation testing is done on a set of boards with the following configuration. 
           Channels 6 and 7: No connect
 
 
+<br>
+
+## References
+
+- The lg archive documentation: https://abyz.me.uk/lg/
+- smbus library documentation: 
+
 <a id="links"></a>
          
 <br>
@@ -81,7 +110,13 @@ Validation testing is done on a set of boards with the following configuration. 
 - [i2c_read_device](#i2c_read_device)
 - [i2c_write_byte](#i2c_write_byte)
 - [i2c_read_byte](#i2c_read_byte)
-- [close](#close)
+- [i2c_write_byte_data](#i2c_write_byte_data)
+- [i2c_read_byte_data](#i2c_read_byte_data)
+- [i2c_write_word_data](#i2c_write_word_data)
+- [i2c_read_word_data](#i2c_read_word_data)
+- [i2c_write_i2c_block_data](#i2c_write_i2c_block_data)
+- [i2c_read_i2c_block_data](#i2c_read_i2c_block_data)
+- [pi_i2c_close](#pi_i2c_close)
 - [CtoF](#CtoF)
 - [FtoC](#FtoC)
 - [CtoK](#CtoK)
@@ -96,15 +131,19 @@ Validation testing is done on a set of boards with the following configuration. 
 
 ---
 
-# Class pi_i2c (api, i2c_bus_num=1) - Get a pi_i2c handle for the specified I2C bus and api
+# Class pi_i2c (api, bus_name='i2c_bus', i2c_bus_num=1) - Get a pi_i2c handle for the specified I2C bus and api
 
-Supports both smbus and pigpio I2C APIs
+Supports 'smbus', lgpio, and rgpio api modes
 
 
 ### Args
-`api` (pigpio handle or str 'smbus')
-- A pigpio handle is returned from `pigpio.pi()`
-- If not 'smbus' then `api` is assumed to be a valid pigpio handle (not validity checked)
+`api` (str 'smbus', or an lgpio or rgpio.sbc handle)
+- Pass str 'smbus' if using the smbus api
+- For lgpio mode, pass `sbc` from `import lgpio as sbc`
+- For rgpio mode, pass `sbc` returned from `sbc = rgpio.sbc()`
+
+`bus_name` (str, default 'i2c_bus')
+- This name is provided in logging from cjn_PiTools related i2c calls
 
 `i2c_bus_num` (int 0 or 1, default 1)
 - Bus 1 is the typical user I2C bus
@@ -121,7 +160,7 @@ Supports both smbus and pigpio I2C APIs
 
 ---
 
-# i2c_write_device (addr, bytes_list) - Write a list of bytes to the target device
+# i2c_write_device (addr, bytes_list) - Write a list of bytes to the target device at `addr`
 
 ***pi_i2c class member function***
 
@@ -129,7 +168,7 @@ Supports both smbus and pigpio I2C APIs
 ### Args
 `addr` (int)
 - i2c address of target device - range 0x00 to 0x7F
-- No validity checks - the caller should confirm address validity
+- No validity checks in order to minimize overhead - the caller should confirm address validity
 
 `bytes_list` (list of bytes)
 - Data to be written to the target device, e.g., `[0x05, 0xFF]`
@@ -146,7 +185,8 @@ Supports both smbus and pigpio I2C APIs
 - Commonly, the first byte in the `bytes_list` is taken as a register address to which the following bytes are written. 
   Note that this behavior is device-type specific.  The contents of `bytes_list` will simply be sent out after 
   the device at `addr` has been addressed for writing.
-- Uses pigpio i2c_write_device() and smbus write_i2c_block_data()
+- Uses smbus write_i2c_block_data(), or l/rgpio i2c_write_device()
+- The resultant i2c bus traffic is:  `S Addr Wr [A] data0 [A] data1 [A] ... [A] dataN [A] P`
         
 <br/>
 
@@ -154,7 +194,7 @@ Supports both smbus and pigpio I2C APIs
 
 ---
 
-# i2c_read_device (addr, read_byte_count) - Read a number of bytes from the target device
+# i2c_read_device (addr, read_byte_count) - Read a number of bytes from the target device at `addr`
 
 ***pi_i2c class member function***
 
@@ -162,7 +202,7 @@ Supports both smbus and pigpio I2C APIs
 ### Args
 `addr` (int)
 - i2c address of target device - range 0x00 to 0x7F
-- No validity checks - caller should confirm address validity
+- No validity checks in order to minimize overhead - the caller should confirm address validity
 
 `read_byte_count` (int)
 - Number of bytes to read from the target device
@@ -170,13 +210,14 @@ Supports both smbus and pigpio I2C APIs
 
 
 ### Returns
-- On success, returns tuple (actual read count, [data]), e.g., `(3, [0x01, 0x02, 0x03])`
+- On success, returns tuple (actual_read_count, [bytes_list]), e.g., `(3, [0x01, 0x02, 0x03])`
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
-- If using the pigpio api, if the returned byte count is negative this error code is passed within a raised OSError exception.
+- If using the l/rgpio api, if the returned byte count is negative this error code is passed within a raised OSError exception.
 
 
 ### Behaviors and rules
-- Uses pigpio i2c_read_device() and smbus i2c_msg.read() / i2c_rdwr
+- Uses smbus i2c_msg.read() / i2c_rdwr, or l/rgpio i2c_read_device()
+- The resultant i2c bus traffic is:  `S Addr Rd [A] [Data] A [Data] A ... A [Data] NA P`
         
 <br/>
 
@@ -184,7 +225,7 @@ Supports both smbus and pigpio I2C APIs
 
 ---
 
-# i2c_write_byte (addr, byte_value) - Write one byte to the target device
+# i2c_write_byte (addr, byte_value) - Write one byte to the target device at `addr`
 
 ***pi_i2c class member function***
 
@@ -192,7 +233,7 @@ Supports both smbus and pigpio I2C APIs
 ### Args
 `addr` (int)
 - i2c address of target device - range 0x00 to 0x7F
-- No validity checks - caller should confirm address validity
+- No validity checks in order to minimize overhead - the caller should confirm address validity
 
 `byte_value` (int)
 - Data to be written to the target device, e.g., `0x55`
@@ -206,7 +247,8 @@ Supports both smbus and pigpio I2C APIs
 
 
 ### Behaviors and rules
-- Uses pigpio i2c_write_byte() and smbus write_byte()
+- This method is implemented by calling pi_i2c class member function `i2c_write_device(addr, [byte_value])`
+- The resultant i2c bus traffic is `S Addr Wr [A] byte_value [A] P`.
         
 <br/>
 
@@ -214,7 +256,7 @@ Supports both smbus and pigpio I2C APIs
 
 ---
 
-# i2c_read_byte (addr) - Read one byte from the target device
+# i2c_read_byte (addr) - Read one byte from the target device at `addr`
 
 ***pi_i2c class member function***
 
@@ -222,24 +264,231 @@ Supports both smbus and pigpio I2C APIs
 ### Args
 `addr` (int)
 - i2c address of target device - range 0x00 to 0x7F
-- No validity checks - caller should confirm address validity
+- No validity checks in order to minimize overhead - the caller should confirm address validity
 
 
 ### Returns
-- On success, returns one byte read from the target device, e.g., `0xAA`
+- On success, returns one byte read from the target device, e.g., int 0xAA
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
 ### Behaviors and rules
-- Uses pigpio i2c_read_byte() and smbus read_byte()
+- This method is implemented by calling pi_i2c class member function `i2c_read_device(addr, 1)[1][0]` (read 1 byte from addr).
+Note that `i2c_read_device(addr, 1)` returns a tuple `(actual_read_count, [bytes_list])` (actual_read_count = 1, and the length
+of [bytes_list] is 1).  From this tuple the returned byte is extracted from the tuple byte list and returned.
+- The resultant i2c bus traffic is:  `S Addr Rd [A] [Data] NA P`.
         
 <br/>
 
-<a id="close"></a>
+<a id="i2c_write_byte_data"></a>
 
 ---
 
-# close () - Close all connections associated with this pi_i2c handle
+# i2c_write_byte_data (addr, reg, byte_value) - Write one byte to the target `reg` of the target device at `addr`
+
+***pi_i2c class member function***
+
+
+### Args
+`addr` (int)
+- i2c address of target device - range 0x00 to 0x7F
+- No validity checks in order to minimize overhead - the caller should confirm address validity
+
+`reg` (int)
+- Target device register number/address - range 0x00 to 0xFF
+- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+
+`byte_value` (int)
+- Data to be written to the target device register, e.g., `0x55`
+- The value is checked to be an int in the range of 0x00 to 0xFF
+
+
+### Returns
+- On success, returns 2 (meaning two bytes written)
+- Raises ValueError if `byte_value` is not an int in the range of 0x00 to 0xFF
+- On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
+
+
+### Behaviors and rules
+- This method is implemented by calling pi_i2c class member function `i2c_write_device(addr, [reg, byte_value])`
+- The resultant i2c bus traffic is `S Addr Wr [A] reg [A] byte_value [A] P`.
+        
+<br/>
+
+<a id="i2c_read_byte_data"></a>
+
+---
+
+# i2c_read_byte_data (addr, reg) - Read one byte from `reg` of the target device at `addr`
+
+***pi_i2c class member function***
+
+
+### Args
+`addr` (int)
+- i2c address of target device - range 0x00 to 0x7F
+- No validity checks in order to minimize overhead - the caller should confirm address validity
+
+`reg` (int)
+- Target device register number/address - range 0x00 to 0xFF
+- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+
+
+### Returns
+- On success, returns one byte read from the target device register, e.g., int 0xAA
+- On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
+
+
+### Behaviors and rules
+- This method is implemented by calling pi_i2c class member functions
+  - `i2c_write_device(addr, [reg])` (write 1 byte to the target register of the device at `addr`), followed by
+  - `i2c_read_device(addr, 1)[1][0]` (read 1 byte from the device at `addr`).
+- The resultant i2c bus traffic is:  `S Addr Wr [A] reg [A], S Addr Rd [A] [Data] NA P`.
+        
+<br/>
+
+<a id="i2c_write_word_data"></a>
+
+---
+
+# i2c_write_word_data (addr, reg, word_val) - Write a two-byte word to `reg` of the target device at `addr`
+
+***pi_i2c class member function***
+
+
+### Args
+`addr` (int)
+- i2c address of target device - range 0x00 to 0x7F
+- No validity checks in order to minimize overhead - the caller should confirm address validity
+
+`reg` (int)
+- Target device register number/address - range 0x00 to 0xFF
+- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+
+`word_val` (ints, range 0 to 0xFFFF)
+- The 2-bytes of data to be written to the device, e.g., 0xABCD
+- Data to be written to the target device register, e.g., [ 0x55, 0xaa ]
+- `word_val` is split into 2 bytes using bit masking.  For a value greater than 0xFFFF the upper bits are discarded.  No error is flagged.
+
+
+### Returns
+- On success, returns the length of `bytes_list` (how many bytes were written)
+- On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
+
+
+### Behaviors and rules
+- This method is implemented by calling pi_i2c class member function `i2c_write_device(addr, [reg + low_byte + high_byte])`
+- The resultant i2c bus traffic is `S Addr Wr [A] reg [A] low_byte [A] high_byte [A] P`
+        
+<br/>
+
+<a id="i2c_read_word_data"></a>
+
+---
+
+# i2c_read_word_data (addr, reg) - Read a two-byte word from `reg` of the target device at `addr`
+
+***pi_i2c class member function***
+
+
+### Args
+`addr` (int)
+- i2c address of target device - range 0x00 to 0x7F
+- No validity checks in order to minimize overhead - the caller should confirm address validity
+
+`reg` (int)
+- Target device register number/address - range 0x00 to 0xFF
+- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+
+
+### Returns
+- On success, returns one composite 16-bit int value read from the target device register, e.g., int 0xAA55
+- On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
+
+
+### Behaviors and rules
+- This method is implemented by calling pi_i2c class member functions
+  - `i2c_write_device(addr, [reg])` (write 1 byte to the target register of the device at `addr`), followed by
+  - `i2c_read_device(addr, 2)[1][0]` (read 1 byte from the device at `addr`).
+- The resultant i2c bus traffic is:  `S Addr Wr [A] reg [A], S Addr Rd [A] [Byte_MSB] [A] [Byte_LSB] NA P`.
+        
+<br/>
+
+<a id="i2c_write_i2c_block_data"></a>
+
+---
+
+# i2c_write_i2c_block_data (addr, reg, bytes_list) - Write N bytes to the target `reg` of the target device at `addr`
+
+***pi_i2c class member function***
+
+
+### Args
+`addr` (int)
+- i2c address of target device - range 0x00 to 0x7F
+- No validity checks in order to minimize overhead - the caller should confirm address validity
+
+`reg` (int)
+- Target device register number/address - range 0x00 to 0xFF
+- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+
+`bytes_list` (list of ints, length 1 to 32)
+- Data to be written to the target device register, e.g., [ 0x55, 0xaa ]
+- The value of each byte is checked to be an int in the range of 0x00 to 0xFF
+
+
+### Returns
+- On success, returns the length of `bytes_list` (how many bytes were written)
+- Raises ValueError if each data item is not an int in the range of 0x00 to 0xFF
+- On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
+
+
+### Behaviors and rules
+- This method is implemented by calling pi_i2c class member function `i2c_write_device(addr, [reg + bytes_list])`
+- The resultant i2c bus traffic is `S Addr Wr [A] reg [A] bytes_list0 [A] bytes_list1 [A] ... [A] bytes_listN [NA] P`.
+        
+<br/>
+
+<a id="i2c_read_i2c_block_data"></a>
+
+---
+
+# i2c_read_i2c_block_data (addr, reg, count) - Read `count` bytes from `reg` of the target device at `addr`
+
+***pi_i2c class member function***
+
+
+### Args
+`addr` (int)
+- i2c address of target device - range 0x00 to 0x7F
+- No validity checks in order to minimize overhead - the caller should confirm address validity
+
+`reg` (int)
+- Target device register number/address - range 0x00 to 0xFF
+- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+
+`count` (int)
+- Number of bytes to read - >= 1
+
+
+### Returns
+- On success, returns a tuple `(actual_read_count, [bytes_list])`, e.g., `(3, [0xaa, 0x5a, 0x55])`
+- On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
+
+
+### Behaviors and rules
+- This method is implemented by calling pi_i2c class member functions
+  - `i2c_write_device(addr, [reg])` (write 1 byte to the target `reg` of the device at `addr`), followed by 
+  - `i2c_read_device(addr, count)` (read count bytes from the device at `addr`).
+- The resultant i2c bus traffic is:  `S Addr Wr [A] reg [A], S Addr Rd [A] [Byte_0] [A] [Byte_1] [A] [Byte_N] NA P`.
+        
+<br/>
+
+<a id="pi_i2c_close"></a>
+
+---
+
+# pi_i2c_close () - Close all connections associated with this pi_i2c handle
 
 ***pi_i2c class member function***
 
@@ -249,8 +498,9 @@ Supports both smbus and pigpio I2C APIs
 
 
 ### Behaviors and rules
-- If using pigpio, the pigpio handle (`pio = pigpio.pi()` in the above example) is owned by and must be stopped in the tool script code.
-The pi_i2c.close() method only closes the allocated i2c device handles within the pigpio connection.
+- When using the smbus api this method calls the smbus handle `close()` method.
+- When using the lgpio/rgpio apis the individual i2c bus handles are closed by this method with calls to `i2c_close()`.
+The sbc handle itself is owned by and must be stopped in the tool script code.
         
 <br/>
 

@@ -1,41 +1,48 @@
   PiBlinky-demo.<module>             -  WARNING:  
 
 ---- Test Init ------------------------------------------------------
-       PiBlinky.__init__             -    DEBUG:  <BLU> - Setting up PiBlinky instance using pigpio, ch# <4>
+       PiBlinky.__init__             -    DEBUG:  <BLU> - Setting up PiBlinky instance using <RPi.GPIO>, gpio_num <4>, inverted <0>
        PiBlinky.start                -    DEBUG:  <BLU> thread on GPIO  4 created
-       PiBlinky.__init__             -    DEBUG:  <RED> - Setting up PiBlinky instance using pigpio, ch# <17>
+       PiBlinky.__init__             -    DEBUG:  <RED> - Setting up PiBlinky instance using <RPi.GPIO>, gpio_num <17>, inverted <0>
        PiBlinky.start                -    DEBUG:  <RED> thread on GPIO 17 created
-       PiBlinky.__init__             -    DEBUG:  <YEL> - Setting up PiBlinky instance using pigpio, ch# <20>
+       PiBlinky.__init__             -    DEBUG:  <YEL> - Setting up PiBlinky instance using <RPi.GPIO>, gpio_num <20>, inverted <0>
        PiBlinky.start                -    DEBUG:  <YEL> thread on GPIO 20 created
-  PiBlinky-demo.print_test_header    -  WARNING:  
+  PiBlinky-demo.dotest               -  WARNING:  
 
-======================================================================================================
+==============================================================================================
 Test 1a - Blink all three LEDs 10 times fast
-
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[50, '10', 10]>
-       PiBlinky.piblinky             -    DEBUG:  <RED> Command:  <[50, '10', 10]>
+  GIVEN:      (), {}
+  EXPECT:     None
        PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[50, '10', 10]>
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.05s, bitstream ['1', '0'], play_cnt 10
-       PiBlinky.piblinky             -    DEBUG:  <RED> Stream:   period 0.05s, bitstream ['1', '0'], play_cnt 10
+       PiBlinky.piblinky             -    DEBUG:  <RED> Command:  <[50, '10', 10]>
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[50, '10', 10]>
        PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.05s, bitstream ['1', '0'], play_cnt 10
-  PiBlinky-demo.print_test_header    -  WARNING:  
+       PiBlinky.piblinky             -    DEBUG:  <RED> Stream:   period 0.05s, bitstream ['1', '0'], play_cnt 10
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.05s, bitstream ['1', '0'], play_cnt 10
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+  PiBlinky-demo.dotest               -  WARNING:  
 
-======================================================================================================
+==============================================================================================
 Test 1b - Blink YEL continuously, interrupted by new command after 3s, BLU on, RED off
-
-       PiBlinky.piblinky             -    DEBUG:  <RED> Command:  <[0, '0', 1]>
+  GIVEN:      (), {}
+  EXPECT:     None
        PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[0, '1', 1]>
        PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[100, '10', -1]>
-       PiBlinky.piblinky             -    DEBUG:  <RED> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
+       PiBlinky.piblinky             -    DEBUG:  <RED> Command:  <[0, '0', 1]>
        PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.0s, bitstream ['1'], play_cnt 1
        PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.1s, bitstream ['1', '0'], play_cnt -1
+       PiBlinky.piblinky             -    DEBUG:  <RED> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
        PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[0, '0', 1]>
        PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
-  PiBlinky-demo.print_test_header    -  WARNING:  
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+  PiBlinky-demo.dotest               -  WARNING:  
 
-======================================================================================================
+==============================================================================================
 Test 1c - Save a blink pattern, apply a new one, then restore the prior one
-
+  GIVEN:      (), {}
+  EXPECT:     None
        PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[500, '10', 2]>
        PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.5s, bitstream ['1', '0'], play_cnt 2
        PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[50, '1000', -1, 1]>
@@ -47,112 +54,122 @@ Test 1c - Save a blink pattern, apply a new one, then restore the prior one
        PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[0, '0', 0, 2]>
        PiBlinky.piblinky             -    DEBUG:  <BLU> Restoring prior PiBlinky command
        PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.5s, bitstream ['1', '0'], play_cnt 2
-  PiBlinky-demo.print_test_header    -  WARNING:  
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+  PiBlinky-demo.dotest               -  WARNING:  
 
-======================================================================================================
-Test 2a - play_cnt 0
-
+==============================================================================================
+Test 2a - play_cnt 0 - play 1 time
+  GIVEN:      ([100, ' 1 1 1 1 0 1 0 1 0 1 0 ', 0],), {}
+  EXPECT:     None
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
        PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, ' 1 1 1 1 0 1 0 1 0 1 0 ', 0]>
        PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.1s, bitstream ['1', '1', '1', '1', '0', '1', '0', '1', '0', '1', '0'], play_cnt 0
-  PiBlinky-demo.print_test_header    -  WARNING:  
+  PiBlinky-demo.dotest               -  WARNING:  
 
-======================================================================================================
-Test 2b - play_cnt 1
-
+==============================================================================================
+Test 2b - play_cnt 1 - play 1 time
+  GIVEN:      ([100, '11110101010', 1],), {}
+  EXPECT:     None
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
        PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '11110101010', 1]>
        PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.1s, bitstream ['1', '1', '1', '1', '0', '1', '0', '1', '0', '1', '0'], play_cnt 1
-  PiBlinky-demo.print_test_header    -  WARNING:  
+  PiBlinky-demo.dotest               -  WARNING:  
 
-======================================================================================================
-Test 2c - play_cnt 2
-
+==============================================================================================
+Test 2c - play_cnt 2 - play 2 times
+  GIVEN:      ([100, '11110101010', 2],), {}
+  EXPECT:     None
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
        PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '11110101010', 2]>
        PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.1s, bitstream ['1', '1', '1', '1', '0', '1', '0', '1', '0', '1', '0'], play_cnt 2
-       PiBlinky.__init__             -    DEBUG:  <BLUx> - Setting up PiBlinky instance using pigpio, ch# <4>
-       PiBlinky.start                -    DEBUG:  <BLUx> thread on GPIO  4 created
   PiBlinky-demo.dotest               -  WARNING:  
 
 ==============================================================================================
 Test 2d - inverted = 1
   GIVEN:      (), {}
   EXPECT:     None
+       PiBlinky.__init__             -    DEBUG:  <BLUx> - Setting up PiBlinky instance using <RPi.GPIO>, gpio_num <4>, inverted <1>
+       PiBlinky.start                -    DEBUG:  <BLUx> thread on GPIO  4 created
        PiBlinky.piblinky             -    DEBUG:  <BLUx> Command:  <[100, '1111111010101', 2]>
        PiBlinky.piblinky             -    DEBUG:  <BLUx> Stream:   period 0.1s, bitstream ['1', '1', '1', '1', '1', '1', '1', '0', '1', '0', '1', '0', '1'], play_cnt 2
   PiBlinky-demo.dotest               -  WARNING:  
   RETURNED:   None
-  PiBlinky-demo.<module>             -     INFO:  LED turned on
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[0, '1', 1]>
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.0s, bitstream ['1'], play_cnt 1
   PiBlinky-demo.dotest               -  WARNING:  
 
 ==============================================================================================
-Test 2e - Empty bitstream
-  GIVEN:      ([1000, '', 2],), {}
+Test 2e - Empty bitstream call effectively ignored
+  GIVEN:      (), {}
   EXPECT:     None
+  PiBlinky-demo.func                 -     INFO:  BLU_LED turned on
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[0, '1', 1]>
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.0s, bitstream ['1'], play_cnt 1
+  PiBlinky-demo.func                 -     INFO:  BLU_LED unchanged - remains on
+       PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[100, '10', 3]>
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[1000, '', 2]>
+       PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.1s, bitstream ['1', '0'], play_cnt 3
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 1.0s, bitstream [], play_cnt 2
   PiBlinky-demo.dotest               -  WARNING:  
   RETURNED:   None
-  PiBlinky-demo.<module>             -     INFO:  LED unchanged
-       PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[100, '10', 3]>
-       PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.1s, bitstream ['1', '0'], play_cnt 3
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[1000, '', 2]>
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 1.0s, bitstream [], play_cnt 2
-  PiBlinky-demo.print_test_header    -  WARNING:  
+  PiBlinky-demo.dotest               -  WARNING:  
 
-======================================================================================================
+==============================================================================================
 Test 13a - Error Restore without Save
-
-       PiBlinky.__init__             -    DEBUG:  <BLUx> - Setting up PiBlinky instance using pigpio, ch# <4>
+  GIVEN:      (), {}
+  EXPECT:     None
+       PiBlinky.__init__             -    DEBUG:  <BLUx> - Setting up PiBlinky instance using <RPi.GPIO>, gpio_num <4>, inverted <0>
        PiBlinky.start                -    DEBUG:  <BLUx> thread on GPIO  4 created
        PiBlinky.piblinky             -    DEBUG:  <BLUx> Command:  <[100, '10', 5, 2]>
        PiBlinky.piblinky             -  WARNING:  <BLUx> Attempted command restore with no prior save - <[100, '10', 5, 2]> - Skipped
-  PiBlinky-demo.print_test_header    -  WARNING:  
-
-======================================================================================================
-Test 13b - Bad bittime value
-
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <['500x', '10', 2]>
-       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid command received - <['500x', '10', 2]> - Skipped
-  PiBlinky-demo.print_test_header    -  WARNING:  
-
-======================================================================================================
-Test 13c - Bad bitstream
-
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '102', 2]>
-       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid bitstream <['1', '0', '2']> - Skipped
-  PiBlinky-demo.print_test_header    -  WARNING:  
-
-======================================================================================================
-Test 13d - Bad play_cnt
-
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '10', 'a']>
-       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid command received - <[100, '10', 'a']> - Skipped
-  PiBlinky-demo.print_test_header    -  WARNING:  
-
-======================================================================================================
-Test 13e - Bad option flag
-
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '10', 5, 7]>
-       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid option flag received - <[100, '10', 5, 7]> - Skipped
-       PiBlinky.__init__             -    DEBUG:  <BLUx> - Setting up PiBlinky instance using pigpio, ch# <4>
-       PiBlinky.start                -    DEBUG:  <BLUx> thread on GPIO  4 created
-  PiBlinky-demo.dotest               -  WARNING:  
-
-==============================================================================================
-Test 13f - pigpio died
-  GIVEN:      (), {}
-  EXPECT:     None, Logged: AttributeError: 'NoneType' object has no attribute 'send'
-       PiBlinky.piblinky             -    DEBUG:  <BLUx> Command:  <[100, '10', 5]>
-       PiBlinky.piblinky             -    DEBUG:  <BLUx> Stream:   period 0.1s, bitstream ['1', '0'], play_cnt 5
-       PiBlinky.piblinky             -    DEBUG:  <BLUx> Command:  <[100, '10', 5]>
-       PiBlinky.piblinky             -    DEBUG:  <BLUx> Stream:   period 0.1s, bitstream ['1', '0'], play_cnt 5
-       PiBlinky.piblinky             -  WARNING:  <BLUx> Error writing <1> - Skipped:
-  AttributeError: 'NoneType' object has no attribute 'send'
   PiBlinky-demo.dotest               -  WARNING:  
   RETURNED:   None
   PiBlinky-demo.dotest               -  WARNING:  
 
 ==============================================================================================
-Test 14a - Invalid instance name
+Test 13b - Bad bittime value
+  GIVEN:      (), {}
+  EXPECT:     None
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <['500x', '10', 2]>
+       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid command received - <['500x', '10', 2]> - Skipped
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+  PiBlinky-demo.dotest               -  WARNING:  
+
+==============================================================================================
+Test 13c - Bad bitstream
+  GIVEN:      (), {}
+  EXPECT:     None
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '102', 2]>
+       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid bitstream <['1', '0', '2']> - Skipped
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+  PiBlinky-demo.dotest               -  WARNING:  
+
+==============================================================================================
+Test 13d - Bad play_cnt
+  GIVEN:      (), {}
+  EXPECT:     None
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '10', 'a']>
+       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid command received - <[100, '10', 'a']> - Skipped
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+  PiBlinky-demo.dotest               -  WARNING:  
+
+==============================================================================================
+Test 13e - Bad option flag
+  GIVEN:      (), {}
+  EXPECT:     None
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[100, '10', 5, 7]>
+       PiBlinky.piblinky             -  WARNING:  <BLU> Invalid option flag received - <[100, '10', 5, 7]> - Skipped
+  PiBlinky-demo.dotest               -  WARNING:  
+  RETURNED:   None
+  PiBlinky-demo.dotest               -  WARNING:  
+
+==============================================================================================
+Test 14a - Invalid LED_name
   GIVEN:      (), {}
   EXPECT:     ValueError: LED_name must be str - received <5> - <class 'int'>
   PiBlinky-demo.dotest               -    ERROR:  
@@ -160,7 +177,7 @@ Test 14a - Invalid instance name
   PiBlinky-demo.dotest               -  WARNING:  
 
 ==============================================================================================
-Test 14b - Invalid GPIO channel number
+Test 14b - Invalid gpio_num
   GIVEN:      (), {}
   EXPECT:     ValueError: <BLUx> gpio_num must be a valid GPIO Broadcom SOC channel number - received <30> - <class 'int'>
   PiBlinky-demo.dotest               -    ERROR:  
@@ -168,7 +185,7 @@ Test 14b - Invalid GPIO channel number
   PiBlinky-demo.dotest               -  WARNING:  
 
 ==============================================================================================
-Test 14c - Invalid GPIO channel number
+Test 14c - Invalid gpio_num
   GIVEN:      (), {}
   EXPECT:     ValueError: <BLUx> gpio_num must be a valid GPIO Broadcom SOC channel number - received <['hello']> - <class 'list'>
   PiBlinky-demo.dotest               -    ERROR:  
@@ -192,15 +209,15 @@ Test 14e - Invalid inverted
   PiBlinky-demo.<module>             -  WARNING:  
 
 ---- Cleanup --------------------------------------------------------
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[0, '0', 1, -99]>
-       PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[0, '0', 1, -99]>
-       PiBlinky.piblinky             -    DEBUG:  <RED> Command:  <[100, '0 111 001 001 001', 1, -99]>
        PiBlinky.piblinky             -    DEBUG:  <BLUx> Command:  <[0, '', 1, -99]>
-       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
-       PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
-       PiBlinky.piblinky             -    DEBUG:  <RED> Stream:   period 0.1s, bitstream ['0', '1', '1', '1', '0', '0', '1', '0', '0', '1', '0', '0', '1'], play_cnt 1
        PiBlinky.piblinky             -    DEBUG:  <BLUx> Stream:   period 0.0s, bitstream [], play_cnt 1
        PiBlinky.piblinky             -    DEBUG:  <BLUx> Thread exiting
+       PiBlinky.piblinky             -    DEBUG:  <YEL> Command:  <[0, '0', 1, -99]>
+       PiBlinky.piblinky             -    DEBUG:  <RED> Command:  <[100, '0 111 001 001 001', 1, -99]>
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Command:  <[0, '0', 1, -99]>
+       PiBlinky.piblinky             -    DEBUG:  <YEL> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
+       PiBlinky.piblinky             -    DEBUG:  <RED> Stream:   period 0.1s, bitstream ['0', '1', '1', '1', '0', '0', '1', '0', '0', '1', '0', '0', '1'], play_cnt 1
+       PiBlinky.piblinky             -    DEBUG:  <BLU> Stream:   period 0.0s, bitstream ['0'], play_cnt 1
        PiBlinky.piblinky             -    DEBUG:  <YEL> Thread exiting
        PiBlinky.piblinky             -    DEBUG:  <BLU> Thread exiting
        PiBlinky.piblinky             -    DEBUG:  <RED> Thread exiting

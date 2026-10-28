@@ -1,31 +1,53 @@
-# shared library for cjn_PiTools
+# _shared_ library for cjn_PiTools
 
 Skip to the [API documentation](#links)
 
-This module contains a collection of classes and functions that are shared across the cjn_PiTools package.  These functions will remain stable and are supported for use in user code.
+This module contains a collection of classes and functions that are shared across the cjn_PiTools package.
 
-- The `pi_i2c` class provides a wrapper on top of the smbus and pigpio APIs. These methods should support most any I2C bus transaction needed.  Note that there are redundancies in the underlying apis, so `pi_i2c` offers a trimmed down set of methods.
+- These functions will remain stable and are supported for use in user code.
+
+- This module's I2C APIs are modeled after the lg library APIs, and also support the smbus-style underlying API. The notable difference between smbus and lg APIs is that for the smbus APIs the target I2C device address is passed on every API call, while for the lg APIs the address is bundled with the I2C bus number (typically 1) as a handle at bus/device-address instantiation time, and not passed on each API call.  To make both of these systems work, the pi_i2c class APIs follow the lg-style APIs but also require the device address to be passed.  Internally, the pi_i2c class maintains the instantiated bus/device-address handles.
+
+- The `pi_i2c` class provides a wrapper on top of the smbus and lgpio/rgpio APIs. These methods  support most any I2C bus transaction needed **:
+
   - The tool script must create a `pi_i2c` instance, which is an I2C bus handle for a specified bus number (i2c_bus_num=1 is the default) and which api to use, e.g., 
 
-        # Using smbus
-        smbus_i2c_bus_handle =  pi_i2c('smbus', i2c_bus_num=1)
+        # Using smbus - smbus is imported within pi_i2c, so not imported in the user tool script
+        smbus_pi_i2c_bus_handle =  pi_i2c('smbus', bus_name='i2c_bus_smbus')
 
         or
 
-        # Using pigpio
-        pio = pigpio.pi()
-        pigpio_i2c_bus_handle = pi_i2c(pio, i2c_bus_num=1)
+        # Using lgpio
+        import lgpio as sbc       
+        lgpio_pi_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_lgpio')
+
+        or
+
+        # Using rgpio
+        import rgpio
+        sbc = rgpio.sbc() 
+        rgpio_pi_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_rgpio')
 
   - In the tool script cleanup/exit code close the `pi_i2c` instance, e.g.,
 
         # Using smbus - close the smbus connection
-        smbus_i2c_bus_handle.close()
+        smbus_pi_i2c_bus_handle.pi_i2c_close()
 
         or
 
-        # Using pigpio - release the i2c instance handles and close the pigpio connection
-        pigpio_i2c_bus_handle.close()
-        pio.stop()
+        # Using lgpio or rgpio
+        lgpio_pi_i2c_bus_handle.pi_i2c_close()  # Release the i2c instance handles
+        sbc.stop()                              # Release the connection the the lgpio/rgpio sbc driver
+
+<br>
+
+** Note that these lgpio/rgpio APIs are not supported.  I have no devices that use these protocols, so I can't create test cases.
+- i2c_read_block_data(reg)
+  - For this API the device responds with Count and NACKs on last byte.  This requires picking out the count and comparing it to the number of bytes actually received.  
+- i2c_write_quick(addr, bit)
+  - This API writes a single bit.  All currently supported APIs work with bytes.
+- i2c_zip
+  - This API bundles I2C transactions into a set with a mini-language and executes them as a set in a single user call.
 
 
 - Temperature related functions: `CtoF()`, `FtoC()`, `CtoK()`, `KtoC()`, and `calculate_dew_point()`
@@ -66,3 +88,11 @@ Validation testing is done on a set of boards with the following configuration. 
           Channel 5:  ADC121C ADC3 at address 0x52, Jack SOIL 3
           Channel 5:  ADC121C ADC4 at address 0x50, Jack SOIL 4
           Channels 6 and 7: No connect
+
+
+<br>
+
+## References
+
+- The lg archive documentation: https://abyz.me.uk/lg/
+- smbus2 package documentation: https://pypi.org/project/smbus2

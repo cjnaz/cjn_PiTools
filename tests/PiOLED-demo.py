@@ -4,9 +4,9 @@
 Produce / compare to golden results:
         sudo systemctl stop PiOLED_server.service  (if currently running)
         cd to test directory
-        rm testrun.log
-        PiOLED --service --val-logfile ./testrun.log -vv &
-        ./PiOLED-demo.py -v >> testrun.log
+        rm testrun.txt
+        PiOLED --service --val-logfile ./testrun.txt -vv &
+        ./PiOLED-demo.py -v >> testrun.txt
         fg
         (ctrl-C)
 

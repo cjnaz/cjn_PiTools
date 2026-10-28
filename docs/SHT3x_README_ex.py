@@ -16,4 +16,4 @@ logging.warning (f"Current temperature for sensor {my_sht3x.device_name}:  " + \
                  f"{temp:7.3f} C,  RH:  {rh:7.3f} %")
 
 # Clean up
-i2c_bus_handle.close()
+i2c_bus_handle.pi_i2c_close()

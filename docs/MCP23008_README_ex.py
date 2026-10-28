@@ -26,4 +26,4 @@ logging.info (my_iochip.registers_dump())
 
 
 # Clean up
-i2c_bus_handle.close()
+i2c_bus_handle.pi_i2c_close()

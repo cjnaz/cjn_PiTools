@@ -27,6 +27,10 @@ In this documentation, "tool script" refers to a Python project that imports and
 
 ## Installation and usage
 
+You may need to (installed in the Trixie base build)...  sudo apt install python3-lgpio
+Drop pigpio references, .service files, etc
+
+
 If using the RPi.GPIO and/or smbus2 drivers:
 
     pip install cjn_PiTools

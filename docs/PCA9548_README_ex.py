@@ -26,4 +26,4 @@ PCA9548_0x71.write_control_reg(0x00)
 PCA9548_0x71.write_control_reg('3')
 
 # Clean up
-pio_i2c_bus_handle.close()
+pio_i2c_bus_handle.pi_i2c_close()

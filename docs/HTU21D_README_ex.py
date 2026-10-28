@@ -16,4 +16,4 @@ logging.warning (f"Current temperature for sensor {htu21d.device_name}:  " + \
                  f"RH:  {htu21d.read_RH():7.3f} %")
 
 # Clean up
-i2c_bus_handle.close()
+i2c_bus_handle.pi_i2c_close()

@@ -1,6 +1,7 @@
 [project]
 name = 'cjn_PiTools'
-version = "1.2.3"
+version = "2.0b1"
+    # 2.0b1 - Port to rgpio/lgpio & Trixie, expanded i2c methods
     # 1.2.3 - Debug log from MCP23008.read_reg
     # 1.2.2 - Corrected PiOLED logging of IPC handle names, missing crc dependency
     # 1.2.1
@@ -22,16 +23,21 @@ version = "1.2.3"
 
 description = "cjn's library of Raspberry Pi functions, drivers, tools, ..."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.13"
 authors = [ {name = "Chris Nelson", email = "github@cjnaz.com"} ]
 license = "MIT"
-dependencies = [
-    'cjnfuncs >= 3.2.1',
-    'luma.oled',
+dependencies = [    # sudo apt install python3_lgpio
+    'cjnfuncs >= 3.2.3',
+    'lgpio >= 0.2.2.0',
+    'luma.oled>=3.14',
+    'luma.core[gpio]>=2.5.1',
+#    'luma.core[gpio]',
+#    'luma.oled',
     'pillow',
     'spidev',
     'smbus2',
-    'RPi.GPIO',
+    # 'RPi.GPIO',
+    # 'rpi-lgpio',
     'crc',          # SHT3x
     ]
 keywords = ['cjnaz', 'cjnfuncs', 'Raspberry', 'Raspberry Pi', 'RPi', 
@@ -50,8 +56,8 @@ classifiers = [                 # https://pypi.org/classifiers/
 
 
 [project.optional-dependencies]
-pigpio = [
-    "pigpio",
+rgpio = [
+    "rgpio>=0.2.2.0",
     ]
 
 
