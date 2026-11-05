@@ -1,6 +1,7 @@
 [project]
 name = 'cjn_PiTools'
-version = "2.0b1"
+version = "2.0b2"
+    # 2.0b2 - rgpio_owner
     # 2.0b1 - Port to rgpio/lgpio & Trixie, expanded i2c methods
     # 1.2.3 - Debug log from MCP23008.read_reg
     # 1.2.2 - Corrected PiOLED logging of IPC handle names, missing crc dependency
@@ -23,7 +24,7 @@ version = "2.0b1"
 
 description = "cjn's library of Raspberry Pi functions, drivers, tools, ..."
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.9"
 authors = [ {name = "Chris Nelson", email = "github@cjnaz.com"} ]
 license = "MIT"
 dependencies = [    # sudo apt install python3_lgpio
@@ -67,10 +68,11 @@ build-backend = "setuptools.build_meta"
 
 
 [project.scripts]
-PiOLED =        'cjn_PiTools.PiOLED:cli'
-DS18B20 =       'cjn_PiTools.DS18B20:cli'
-initW1buses =   'cjn_PiTools.initW1buses:cli'
-PCA9548 =       'cjn_PiTools.PCA9548:cli'
+PiOLED =            'cjn_PiTools.PiOLED:cli'
+DS18B20 =           'cjn_PiTools.DS18B20:cli'
+initW1buses =       'cjn_PiTools.initW1buses:cli'
+PCA9548 =           'cjn_PiTools.PCA9548:cli'
+rgpio_shared_gpios= 'cjn_PiTools.rgpio_shared_gpios:cli'
 
 
 [project.urls]

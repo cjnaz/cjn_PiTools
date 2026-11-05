@@ -87,7 +87,7 @@ LED - one thread and queue per LED.
         cmd[0]: Bittime (int or float) - Period in milliseconds for each bit
             EG, <500> is 0.5s per bit
         cmd[1]: Bitstream (str) - First bit is on the left, 1=On, 0=Off
-            Spaces may be used in the bitstream for readability
+            Spaces and '_'s may be used in the bitstream for readability
             The bitstream is checked to contain only '0' and '1'
             If bitstream is an empty string then the LED is unchanged and bittime is skipped
         cmd[2]: Play count (int) - Number of times to play the bitstream
@@ -185,7 +185,7 @@ LED - one thread and queue per LED.
             if len(cmd) == 3  or  len(cmd) == 4:
                 try:
                     period    = float(cmd[0]) / 1000
-                    bitstream = list(cmd[1].replace(' ', ''))   # Drop any spaces in the bitstream
+                    bitstream = list(cmd[1].replace(' ', '').replace('_', ''))   # Drop any spaces or _ in the bitstream
                     if set(bitstream) - {'0', '1'}:
                         piblinky_logger.warning (f"<{self.LED_name}> Invalid bitstream <{bitstream}> - Skipped")
                         continue

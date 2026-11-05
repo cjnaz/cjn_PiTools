@@ -162,7 +162,7 @@ LED - one thread and queue per LED.
         cmd[0]: Bittime (int or float) - Period in milliseconds for each bit
             EG, <500> is 0.5s per bit
         cmd[1]: Bitstream (str) - First bit is on the left, 1=On, 0=Off
-            Spaces may be used in the bitstream for readability
+            Spaces and '_'s may be used in the bitstream for readability
             The bitstream is checked to contain only '0' and '1'
             If bitstream is an empty string then the LED is unchanged and bittime is skipped
         cmd[2]: Play count (int) - Number of times to play the bitstream

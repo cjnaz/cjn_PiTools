@@ -8,7 +8,7 @@ This module contains a collection of classes and functions that are shared acros
 
 - This module's I2C APIs are modeled after the lg library APIs, and also support the smbus-style underlying API. The notable difference between smbus and lg APIs is that for the smbus APIs the target I2C device address is passed on every API call, while for the lg APIs the address is bundled with the I2C bus number (typically 1) as a handle at bus/device-address instantiation time, and not passed on each API call.  To make both of these systems work, the pi_i2c class APIs follow the lg-style APIs but also require the device address to be passed.  Internally, the pi_i2c class maintains the instantiated bus/device-address handles.
 
-- The `pi_i2c` class provides a wrapper on top of the smbus and lgpio/rgpio APIs. These methods  support most any I2C bus transaction needed **:
+- The `pi_i2c` class provides a wrapper on top of the smbus and lgpio/rgpio APIs. These methods support most any I2C bus transaction needed **:
 
   - The tool script must create a `pi_i2c` instance, which is an I2C bus handle for a specified bus number (i2c_bus_num=1 is the default) and which api to use, e.g., 
 

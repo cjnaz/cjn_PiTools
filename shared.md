@@ -1,4 +1,4 @@
-# shared library for cjn_PiTools
+# _shared_ library for cjn_PiTools
 
 Skip to the [API documentation](#links)
 
@@ -6,38 +6,38 @@ This module contains a collection of classes and functions that are shared acros
 
 - These functions will remain stable and are supported for use in user code.
 
-- These APIs are modeled after the lg library APIs, and also support the smbus-style underlying API. The notable difference between smbus and lg APIs is that for the smbus APIs the target I2C device address is passed on every API call, while for the lg APIs the address is bundled with the I2C bus number (typically 1) as a handle at bus/device-address instantiation time, and not passed on each API call.  To make both of these systems work, the pi_i2c class APIs follow the lg-style APIs but also require the device address to be passed.  Internally, the pi_i2c class maintains the instantiated bus/device-address handles.
+- This module's I2C APIs are modeled after the lg library APIs, and also support the smbus-style underlying API. The notable difference between smbus and lg APIs is that for the smbus APIs the target I2C device address is passed on every API call, while for the lg APIs the address is bundled with the I2C bus number (typically 1) as a handle at bus/device-address instantiation time, and not passed on each API call.  To make both of these systems work, the pi_i2c class APIs follow the lg-style APIs but also require the device address to be passed.  Internally, the pi_i2c class maintains the instantiated bus/device-address handles.
 
-- The `pi_i2c` class provides a wrapper on top of the smbus and lgpio/rgpio APIs. These methods should support most any I2C bus transaction needed **:
+- The `pi_i2c` class provides a wrapper on top of the smbus and lgpio/rgpio APIs. These methods  support most any I2C bus transaction needed **:
 
   - The tool script must create a `pi_i2c` instance, which is an I2C bus handle for a specified bus number (i2c_bus_num=1 is the default) and which api to use, e.g., 
 
-        # Using smbus
-        smbus_i2c_bus_handle =  pi_i2c('smbus', bus_name='i2c_bus_smbus')
+        # Using smbus - smbus is imported within pi_i2c, so not imported in the user tool script
+        smbus_pi_i2c_bus_handle =  pi_i2c('smbus', bus_name='i2c_bus_smbus')
 
         or
 
         # Using lgpio
         import lgpio as sbc       
-        lgpio_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_lgpio')
+        lgpio_pi_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_lgpio')
 
         or
 
         # Using rgpio
         import rgpio
         sbc = rgpio.sbc() 
-        rgpio_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_rgpio')
+        rgpio_pi_i2c_bus_handle =  pi_i2c(sbc, bus_name='i2c_bus_rgpio')
 
   - In the tool script cleanup/exit code close the `pi_i2c` instance, e.g.,
 
         # Using smbus - close the smbus connection
-        smbus_i2c_bus_handle.pi_i2c_close()
+        smbus_pi_i2c_bus_handle.pi_i2c_close()
 
         or
 
         # Using lgpio or rgpio
-        lgpio_i2c_bus_handle.pi_i2c_close()     # Release the i2c instance handles
-        sbc.stop()                              # Release the connection the the lgpio/rgpio sbc handler
+        lgpio_pi_i2c_bus_handle.pi_i2c_close()  # Release the i2c instance handles
+        sbc.stop()                              # Release the connection the the lgpio/rgpio sbc driver
 
 <br>
 
@@ -95,7 +95,7 @@ Validation testing is done on a set of boards with the following configuration. 
 ## References
 
 - The lg archive documentation: https://abyz.me.uk/lg/
-- smbus library documentation: 
+- smbus2 package documentation: https://pypi.org/project/smbus2
 
 <a id="links"></a>
          
