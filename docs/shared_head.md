@@ -58,7 +58,19 @@ This module contains a collection of classes and functions that are shared acros
 
 Validation testing is done on a set of boards with the following configuration.  Consider this an FYI.
 
-    Board_1 (connected directly to RPi I2C bus 1)
+    Board_1 (connected directly to RPi I2C bus 1 and GPIOs)
+      GPIOs
+          27  Button 1 input - configured with internal pullup, button push pulls to gnd
+          22  Button 2 input - configured with internal pullup, button push pulls to gnd
+          23  Button 3 input - configured with internal pullup, button push pulls to gnd
+          16  V12_SENSE_GPIO input - Senses state of the 12V supply voltage
+          4   BLU_LED output - sources current to blue LED when output high
+          17  RED_LED output - sources current to red LED when output high
+          20  YEL_LED output - sources current to yellow LED when output high
+          21  RELAY_3V3_GPIO output - When high turns on 3.3V supply relay to loads
+          26  RELAY_5V0_GPIO output - When high turns on 5.0V supply relay to loads
+          25  RESET_GPIO output - When high deasserts reset on on-board PCA9548
+
       PCA9548 address 0x71
           Channel 0:  Connected to Board_2 PCA9548
           Channel 1:  Connected to SHT3x at address 0x44

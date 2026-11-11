@@ -145,7 +145,8 @@ LED - one thread and queue per LED.
             # Normally, issuing a 2nd claim on a gpio will except.  Fallback to just a write if already allocated - primarily for testing.
             piblinky_logger.debug (f"<{self.LED_name}> - Setting up PiBlinky instance using <{api}>, gpio_num <{self.gpio_num}>, inverted <{inverted}>")
             try:
-                self.sbc_h.gpio_claim_output(self.gpiochip_h, gpio_num, self.inverted ^ 0)
+                # self.sbc_h.gpio_claim_output(self.gpiochip_h, gpio_num, self.inverted ^ 0)        # TODO proper with/without shared gpios?
+                self.sbc_h.gpio_write(self.gpiochip_h, gpio_num, self.inverted ^ 0)
             except:
                 self.sbc_h.gpio_write(self.gpiochip_h, gpio_num, self.inverted ^ 0)
 

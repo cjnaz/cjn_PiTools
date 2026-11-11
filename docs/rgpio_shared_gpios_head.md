@@ -13,6 +13,26 @@ config file
 debug logging
 
 
+- See https://github.com/cjnaz/cjn_PiTools/blob/main/shared.md for GPIO connection details.
+
+
+# See gpio_get_mode() in rgpio documentation for kernel bit map
+# SET_ACTIVE_LOW    :  0x004
+# SET_OPEN_DRAIN    :  0x008
+# SET_OPEN_SOURCE   :  0x010
+# SET_PULL_UP       :  0x020
+# SET_PULL_DOWN     :  0x040
+# SET_PULL_NONE     :  0x080
+
+# RISING_EDGE       :  0x001  Bit 17
+# FALLING_EDGE      :  0x002  Bit 18
+# BOTH_EDGES        :  0x003  Bit 19
+
+
+
+
+
+
 
 - A threaded, multiple LED driver for Raspberry Pi
 

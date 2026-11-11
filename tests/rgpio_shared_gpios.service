@@ -1,0 +1,13 @@
+[Unit]
+Description=Enable sharing of GPIOs across processes
+Requires=   rgpiod.service
+After=      rgpiod.service
+
+[Service]
+ExecStart=  /home/cjn/devel/venvs/pydev/bin/rgpio_shared_gpios -v
+Restart=    on-failure
+User=       cjn
+Group=      cjn
+
+[Install]
+WantedBy=   multi-user.target

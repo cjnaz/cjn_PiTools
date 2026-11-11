@@ -2,19 +2,27 @@
 """************************
 rgpio_shared_gpios_demo
 
-Call rgpio_connect (provided by cjn_PiTools.rgpio_shared_gpios) in a thread, which connects to rgpio_shared_gpios.
-    rgpio_shared_gpios runs as a daemon process, managing multiple rqpio_connect processes (from various tool
-    scripts that need to share GPIOs)
-    Each rqpio_connect process is informed of the gpiochip_h and share_ID via socket connections.
-rgpio_owner initializes specific output (LED) GPIOs and initializes and services events from specific alert input (button) GPIOs.
-    Button events are communicated to multiple tool script processes via socket connections and callbacks.
 
-This demo makes all the connections, then runs PiBlinky streams on the 3 LEDs based on button pushes.
-Proper setup and cleanup is shown (reference example for tool script code).
+This demo serves as reference example for tool script code.  It makes all the connections, then runs PiBlinky streams
+on three LEDs based on three button pushes.  Proper setup and cleanup is shown.
+
+`rgpio_connect` (provided by the cjn_PiTools.rgpio_shared_gpios module and called in a thread by this main/demo code)
+connects to the `rgpio_shared_gpios` service.
+- Three button input GPIOs are initialized, along with callbacks to `i2c_swbd_button_callback` within this demo code.
+- Three GPIO output pins are initialized and driven by PiBlinky threads.
+- See https://github.com/cjnaz/cjn_PiTools/blob/main/shared.md for GPIO connection details.
+
+`rgpio_shared_gpios` is a systemd-managed service, supporting multiple `rqpio_connect`ions (from various tool
+scripts that need access to GPIOs).  `rgpio_shared_gpios` uses a provided config file.
+- Each tool script (via `rqpio_connect`) is informed of the shared `gpiochip_h` and `share_ID` via socket connections.
 
 To run this demo (in either order):
     - In one terminal run       rgpio_shared_gpios -vv
     - In another terminal run   rgpio_shared_gpios_demo.py -vv
+
+In a multiple-tool-scripts-sharing-access-to-GPIOs real application, access arbitration (thread locks or cjnfuncs.resourcelock's)
+may also be needed.
+
 ************************
 """
 
@@ -36,7 +44,7 @@ from cjn_PiTools.PiBlinky           import PiBlinky, CMD_EXIT, CMD_SAVE, CMD_RES
 from cjn_PiTools.rgpio_shared_gpios import rgpio_connect
 
 TOOLNAME =                  'rgpio_shared_gpios_demo'
-SOCKET_PATH_DEF=            '/mnt/RAMDRIVE/rgpioX.sock'
+RSG_SOCKET_PATH_DEF =       '/mnt/RAMDRIVE/rgpio.sock'      # rgpio_shared_gpios default socket file - must match service socket_path
 BLU_LED_GPIO =              4
 RED_LED_GPIO =              17
 YEL_LED_GPIO =              20
@@ -45,7 +53,7 @@ RESET_GPIO =                25
 RELAY_3V3_GPIO =            21
 RELAY_5V0_GPIO =            26
 
-LONG_PRESS_NS =             500_000_000     # ticks are in ns (500ms)
+LONG_PRESS_NS =             500_000_000                     # Min button long press time - ticks are in ns (500ms)
 
 
 YEL_LED_th =                None
@@ -72,7 +80,8 @@ def setup():
     setup_complete = False              # if not True then cleanup() aborts
 
     # Connect to rgpio_connect / rgpio_owner
-    global rgpio_connect_th
+    global rgpio_connect_th, rgpio_connect_stop_event
+    rgpio_connect_stop_event = threading.Event()
     if rgpio_connect_th is None:
         logging.debug ("Set up thread for rgpio_connect to connect to rgpio_shared_gpios")
         rgpio_connect_th = threading.Thread(
@@ -81,27 +90,27 @@ def setup():
                 'toolname':             TOOLNAME,
                 'pid':                  os.getpid(),
                 'socket_path':          args.socket_path,
-                'alerts_callback':      i2c_swbd_button_callback,
+                'stop_event':           rgpio_connect_stop_event,
                 'rgpio_chip_callback':  rgpio_share_callback,
+                'alerts_callback':      i2c_swbd_button_callback,
             },
             name='rgpio_connect_th',
-            daemon=True,
+            daemon=True                 # daemon so that if the main thread errors this thread is auto-killed, avoiding hang
         )
         rgpio_connect_th.start()
 
 
     # Get gpiochip_open handle, share_ID, rgpio.sbc() handle
     global sbc_h
-
-    time.sleep (0.05)
+    time.sleep (0.2)
     while chip_h == None:
         periodic_log(f"Waiting for <chip_h> to be initialized by rgpio_connect", log_level=logging.INFO,
                         category='rgpio_connect', log_interval='5m')
-        time.sleep (1)
+        time.sleep (0.2)
     while share_ID == None:
         periodic_log(f"Waiting for <share_ID> to be initialized by rgpio_connect", log_level=logging.INFO,
                         category='rgpio_connect', log_interval='5m')
-        time.sleep (1)
+        time.sleep (0.2)
 
     try:
         sbc_h = rgpio.sbc()
@@ -138,7 +147,7 @@ def setup():
         RED_LED_q.put ([0, '0', 1])                             # Turn off from prior process exit
 
 
-    # Configure I2C Switch Bd hardware                          # Used in gws, tempmon
+    # Configure I2C Switch Bd hardware
     logging.debug ("Configure I2C Switch Bd hardware")
     sbc_h.gpio_write(chip_h, RELAY_3V3_GPIO, 1)                 # Turn on 3.3V and 5.0V relays on I2C Switch Bd
     sbc_h.gpio_write(chip_h, RELAY_5V0_GPIO, 1)
@@ -170,13 +179,12 @@ all_buttons = {
     1:{'down_tick':-1},     # Tick values are 1ns resolution, rollover every 72 minutes
     2:{'down_tick':-1},
     3:{'down_tick':-1}
-    }
+}
 
 
 def i2c_swbd_button_callback (chip, gpio, level, tick):
 
     button_num = button_map[gpio]
-
 
     if level == 0:
         # Save the press time
@@ -185,10 +193,7 @@ def i2c_swbd_button_callback (chip, gpio, level, tick):
 
     pressed_time = tick - all_buttons[button_num]['down_tick']
     duration = 'short'  if pressed_time < LONG_PRESS_NS  else 'long'
-
-
     logging.debug (f"Received button_num <{button_num}>, duration <{duration}> ({pressed_time/1e6:5.1f}ms)")
-
     per = 50  if duration == 'short'  else 150
 
     if button_num == 1:
@@ -206,8 +211,8 @@ def i2c_swbd_button_callback (chip, gpio, level, tick):
 
 def rgpio_share_callback(r_chip, r_share_ID):
     global chip_h, share_ID
-    chip_h=     r_chip
-    share_ID=   r_share_ID
+    chip_h =    r_chip
+    share_ID =  r_share_ID
     logging.debug (f"Received chip_h <{chip_h}>, share_ID <{share_ID}>")
 
 
@@ -216,7 +221,7 @@ def int_handler(sig, frame):
     cleanup()
     sys.exit(0)
 
-signal.signal(signal.SIGINT,  int_handler)      # Ctrl-C  ( 2)      # TODO double ctrl-C causes hang
+signal.signal(signal.SIGINT,  int_handler)      # Ctrl-C  ( 2)
 signal.signal(signal.SIGTERM, int_handler)      # kill    (15)
 
 
@@ -225,17 +230,25 @@ def cleanup():
         logging.warning("Cleanup aborting since setup was not complete")
         return
 
-    logging.debug ("Close piblinky threads")
+    logging.debug ("Close PiBlinky threads")
     BLU_LED_q.put ([0, '0', 1, CMD_EXIT])                       # Off solid (no blink) and exit thread
     YEL_LED_q.put ([0, '0', 1, CMD_EXIT])                       # Off solid (no blink) and exit thread
     RED_LED_q.put ([50, '1001001001001001', 1, CMD_EXIT])       # Flash to indicate process exited
 
-    # Close rgpio_connect_th
-    # rgpio_connect_th.join()     # TODO need message to th to terminate
 
-    logging.debug ("Stop the local rgpio.sbc connection to rgpiod")   #Don't call gpiochip_close()
+    logging.debug ("Stop rgpio_connect_th")
+    global rgpio_connect_th
+    if rgpio_connect_th is not None  and  rgpio_connect_th.is_alive():
+        rgpio_connect_stop_event.set()
+        rgpio_connect_th.join(timeout=1)
+        if rgpio_connect_th.is_alive():
+            logging.warning("rgpio_connect_th did not terminate within 1sec - Continuing")
+        rgpio_connect_th = None                                 # Support reconnect after cleanup
+
+
+    logging.debug ("Stop the local rgpio.sbc connection to rgpiod")
     time.sleep (1)                                              # Wait for RED_LED thread to exit
-    sbc_h.stop()
+    sbc_h.stop()                                                # Don't call gpiochip_close()
 
 
 def cli():
@@ -247,8 +260,8 @@ def cli():
     setuplogging(ConsoleLogFormat="{module:>25}.{funcName:25} - {levelname:>8}:  {message}")
 
     parser = argparse.ArgumentParser(description=__doc__ + __version__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument('-s', '--socket_path', default=SOCKET_PATH_DEF,
-                        help=f"Path to the socket file (default <{SOCKET_PATH_DEF}>)")
+    parser.add_argument('-s', '--socket_path', default=RSG_SOCKET_PATH_DEF,
+                        help=f"Path to the socket file (default <{RSG_SOCKET_PATH_DEF}>)")
     parser.add_argument('-v', '--verbose', action='count', default=0,
                         help="Print debug-level status and activity messages")
     parser.add_argument('-V', '--version', action='version', version='%(prog)s ' + __version__,
