@@ -82,9 +82,9 @@ pca9548_irrBd_lgpio_h =     PCA9548(PCA9548_IRRBD['name'], PCA9548_IRRBD['addr']
 
 # Instantiate and configure MCP IO
 pca9548_irrBd_lgpio_h.write_control_reg (PCA_IRRBD_MCP_IO_CH)
-MCP23008_IO_smbus_h =    MCP23008('IO_device', MCP23008_IO_ADDR, i2c_bus_smbus_h)
-MCP23008_IO_lgpio_h =    MCP23008('IO_device', MCP23008_IO_ADDR, i2c_bus_lgpio_h)
-MCP23008_IO_rgpio_h =    MCP23008('IO_device', MCP23008_IO_ADDR, i2c_bus_rgpio_h)
+MCP23008_IO_smbus_h =       MCP23008('IO_device', MCP23008_IO_ADDR, i2c_bus_smbus_h)
+MCP23008_IO_lgpio_h =       MCP23008('IO_device', MCP23008_IO_ADDR, i2c_bus_lgpio_h)
+MCP23008_IO_rgpio_h =       MCP23008('IO_device', MCP23008_IO_ADDR, i2c_bus_rgpio_h)
 
 unique_value_per_register = {
             'IODIR':    1,
@@ -190,41 +190,51 @@ if __name__ == '__main__':
     #-------------------------------------------------------------------------
     # Instantiation error cases
     if check_tnum('13a'):
-        dotest ("Instantiation with illegal device name", "ValueError: device_name must be str - Received <{'whatever': 5}>",
+        dotest ("Instantiation with illegal device name",
+                "ValueError: device_name must be str - Received <{'whatever': 5}>",
                 MCP23008, {'whatever':5}, 0x20, i2c_bus_lgpio_h)
 
     if check_tnum('13b'):
-        dotest ("Instantiation with illegal device addr", "ValueError: <MyXX> Device address must be in range of 0x20 to 0x27.  Received <48>",
+        dotest ("Instantiation with illegal device addr",
+                "ValueError: <MyXX> Device address must be in range of 0x20 to 0x27.  Received <48>",
                 MCP23008, 'MyXX', 0x30, i2c_bus_lgpio_h)
 
     if check_tnum('13c'):
-        dotest ("Instantiation with malformed init_settings", "ValueError: <MyXX> Malformed init_settings - received <whatever>",
+        dotest ("Instantiation with malformed init_settings",
+                "ValueError: <MyXX> Malformed init_settings - Received <whatever>",
                 MCP23008, 'MyXX', 0x20, i2c_bus_lgpio_h, init_settings='whatever')
 
     if check_tnum('13d'):
-        dotest ("Instantiation with invalid register name", "ValueError: <MyXX> Invalid register name - Received <IODIRx>",
+        dotest ("Instantiation with invalid register name",
+                "ValueError: <MyXX> Invalid register name - Received <IODIRx>",
                 MCP23008, 'MyXX', 0x20, i2c_bus_lgpio_h, init_settings={'IODIRx': 0x1FF})
 
     if check_tnum('13e'):
-        dotest ("Instantiation with illegal register value", "ValueError: <MyXX> <IODIR> init_settings illegal value - received <511>",
+        dotest ("Instantiation with illegal register value",
+                "ValueError: <MyXX> <IODIR> init_settings illegal value - Received <511>",
                 MCP23008, 'MyXX', 0x20, i2c_bus_lgpio_h, init_settings={'IODIR': 0x1FF})
 
     if check_tnum('13f'):
-        dotest ("Instantiation with illegal register value", "ValueError: <MyXX> <IODIR> init_settings illegal value - Received <[5]>",
+        dotest ("Instantiation with illegal register value",
+                "ValueError: <MyXX> <IODIR> init_settings illegal value - Received <[5]>",
                 MCP23008, 'MyXX', 0x20, i2c_bus_lgpio_h, init_settings={'IODIR': [5]})
 
     if check_tnum('13g'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
-        dotest ("Instantiate unavailable device - smbus", "OSError: <MyXX> I2C communication error",
+        dotest ("Instantiate unavailable device - smbus",
+                "OSError: <MyXX> I2C communication error",
                 MCP23008, 'MyXX', 0x20, i2c_bus_smbus_h)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
         
     if check_tnum('13h'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
-        dotest ("Instantiate unavailable device - lgpio", "OSError: <MyXX> I2C communication error",
+        dotest ("Instantiate unavailable device - lgpio",
+                "OSError: <MyXX> I2C communication error",
                 MCP23008, 'MyXX', 0x20, i2c_bus_lgpio_h)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
         
 
@@ -247,17 +257,19 @@ if __name__ == '__main__':
                 MCP23008_IO_lgpio_h.set_registers, reg_dict={'IODIR': [5]})
 
     if check_tnum('14e'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("Unavailable device - smbus", "-256",
                 MCP23008_IO_smbus_h.set_registers, reg_dict={'IODIR': 0x55})
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
         
     if check_tnum('14f'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("Unavailable device - lgpio", "-256",
                 MCP23008_IO_lgpio_h.set_registers, reg_dict={'IODIR': 0x55})
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
         
 
@@ -277,34 +289,38 @@ if __name__ == '__main__':
                 MCP23008_IO_lgpio_h.set_bits, reg_name='IODIR', bits=0xFF, mask=0x1FF)
 
     if check_tnum('15d'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("Unavailable device - smbus", "-256",
                 MCP23008_IO_smbus_h.set_bits, reg_name='IODIR', bits=0xFF, mask=0xFF)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
         
     if check_tnum('15e'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("Unavailable device - lgpio", "-256",
                 MCP23008_IO_lgpio_h.set_bits, reg_name='IODIR', bits=0xFF, mask=0xFF)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
         
 
     #-------------------------------------------------------------------------
     # registers_dump I2C error cases
     if check_tnum('16a'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("registers_dump() Unavailable device - smbus", "-256",
                 MCP23008_IO_smbus_h.registers_dump)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
 
     if check_tnum('16b'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("registers_dump() Unavailable device - lgpio", "-256",
                 MCP23008_IO_lgpio_h.registers_dump)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
 
 
@@ -315,17 +331,19 @@ if __name__ == '__main__':
                 MCP23008_IO_lgpio_h.read_reg, reg_name='IODIRx')
 
     if check_tnum('17b'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("read_reg() Unavailable device - smbus", "-256",
                 MCP23008_IO_smbus_h.read_reg, reg_name='IODIR')
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
 
     if check_tnum('17c'):
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg('0')
         dotest ("registers_dump() Unavailable device - lgpio", "-256",
                 MCP23008_IO_lgpio_h.read_reg, reg_name='IODIR')
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
 
 

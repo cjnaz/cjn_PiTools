@@ -17,12 +17,10 @@ import logging
 from pathlib import Path
 
 from cjnfuncs.core  import set_toolname
-from .shared        import CtoF, CtoK
+from .shared        import READ_ERROR, CRC_ERROR, CtoF, CtoK
 
 # Configs / Constants
 TOOLNAME =      'DS18B20'
-READ_ERROR =    -256
-CRC_ERROR =     -255
 ALARM_MIN =     -55
 ALARM_MAX =     125
 w1_root_path =  Path('/sys/bus/w1/devices/')

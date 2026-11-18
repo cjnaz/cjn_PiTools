@@ -596,7 +596,7 @@ if __name__ == '__main__':
             remote_sht3x_44.soft_reset()
             return remote_sht3x_44.single_shot()
 
-        dotest ("Single Shot pigpio api remote (run from testhost2), default C, High, 16ms", "Pass", func)
+        dotest ("Single Shot rgpio api remote (run from testhost2), default C, High, 16ms", "Pass", func)
 
         remote_i2c_bus_h.pi_i2c_close()
         remote_sbc.stop()

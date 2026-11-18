@@ -149,16 +149,16 @@ Create an ADC121C family device instance
         self.polarity =             polarity
 
         if not isinstance(device_name, str):
-            raise ValueError (f"ADC121C device_name must be str - received <{device_name}>")
+            raise ValueError (f"ADC121C device_name must be str - Received <{device_name}>")
 
         if self.device_addr not in ADC121_ADDRS:
             xx = ", ".join(f"0x{v:02x}" for v in ADC121_ADDRS)
             yy = f"0x{device_addr:0>2x}"  if isinstance(device_addr, int)  else device_addr
-            raise ValueError (f"<{self.device_name}> device address must be one of <{xx}> - received <{yy}>")
+            raise ValueError (f"<{self.device_name}> device address must be one of <{xx}> - Received <{yy}>")
 
         if config_byte:
             if  not isinstance(config_byte, int)  or  config_byte < 0x00  or  config_byte > 0xFF:
-                raise ValueError (f"<{self.device_name}> config_byte must be int in range 0x00 to 0xFF - received <{config_byte}>")
+                raise ValueError (f"<{self.device_name}> config_byte must be int in range 0x00 to 0xFF - Received <{config_byte}>")
             self.cycle_time, self.alert_hold, self.alert_flag_en, self.alert_pin_en, self.polarity = decode_config_byte(config_byte)
 
         self.conv_rslt_reg_addressed = False    # Flag indicating that the conv_rslt_reg was last accessed, so skip setting the address pointer
@@ -214,6 +214,7 @@ to `read_conversion_result()`
                     adc121c_logger.debug (f"<{self.device_name}> Force reset of the Address Pointer Register")
                 self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [CONVERSION_RSLT_REG_PTR])
                 self.conv_rslt_reg_addressed = True
+            # data = self.pi_i2c_bus_handle.i2c_read_word_data(self.device_addr, CONVERSION_RSLT_REG_PTR, little_endian=False)
             (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
             conv_result = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
             alert_flag = 1  if data[0] & 0x80  else 0
@@ -243,13 +244,11 @@ to `read_conversion_result()`
 - 1 indicates respective over-range or under-range alert
 - Tuple (I2C_ERROR, I2C_ERROR) on I2C IO error
 """
-        # returns tuple (over_range_alert, under_range_alert)
         adc121c_logger.debug (f"<{self.device_name}> ***** read_alert_status()")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [ALERT_STATUS_REG_PTR])
             self.conv_rslt_reg_addressed = False
-            alert_status_reg_value = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)[1][0]
+            alert_status_reg_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, ALERT_STATUS_REG_PTR)
 
             over_range_alert =      (alert_status_reg_value & 0b00000010) >> 1
             under_range_alert =     alert_status_reg_value & 0b00000001
@@ -259,6 +258,22 @@ to `read_conversion_result()`
         except Exception as e:
             adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
             return I2C_ERROR, I2C_ERROR
+
+        # adc121c_logger.debug (f"<{self.device_name}> ***** read_alert_status()")
+
+        # try:
+        #     self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [ALERT_STATUS_REG_PTR])
+        #     self.conv_rslt_reg_addressed = False
+        #     alert_status_reg_value = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)[1][0]
+
+        #     over_range_alert =      (alert_status_reg_value & 0b00000010) >> 1
+        #     under_range_alert =     alert_status_reg_value & 0b00000001
+        #     adc121c_logger.debug (f"<{self.device_name}> over_range_alert: <{over_range_alert}>, under_range_alert: <{under_range_alert}>")
+        #     return over_range_alert, under_range_alert
+
+        # except Exception as e:
+        #     adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
+        #     return I2C_ERROR, I2C_ERROR
 
 
     #=====================================================================================
@@ -290,12 +305,12 @@ to `read_conversion_result()`
 - Raises ValueError if args checks fail
 """
         if clear_over not in [0, 1]  or  clear_under not in [0, 1]:
-            raise ValueError (f"<{self.device_name}> clear_over and clear_under must be ints 0 or 1 - received <{clear_over}, {clear_under}>")
+            raise ValueError (f"<{self.device_name}> clear_over and clear_under must be ints 0 or 1 - Received <{clear_over}, {clear_under}>")
 
         try:
             write_byte = clear_over << 1  |  clear_under
             adc121c_logger.debug (f"<{self.device_name}> ***** write_alert_status() <0b{write_byte:0>8b}>")
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [ALERT_STATUS_REG_PTR, write_byte])
+            self.pi_i2c_bus_handle.i2c_write_byte_data(self.device_addr, ALERT_STATUS_REG_PTR, write_byte)
             self.conv_rslt_reg_addressed = False
             return 0
 
@@ -303,6 +318,19 @@ to `read_conversion_result()`
             adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
             return I2C_ERROR
 
+        # if clear_over not in [0, 1]  or  clear_under not in [0, 1]:
+        #     raise ValueError (f"<{self.device_name}> clear_over and clear_under must be ints 0 or 1 - Received <{clear_over}, {clear_under}>")
+
+        # try:
+        #     write_byte = clear_over << 1  |  clear_under
+        #     adc121c_logger.debug (f"<{self.device_name}> ***** write_alert_status() <0b{write_byte:0>8b}>")
+        #     self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [ALERT_STATUS_REG_PTR, write_byte])
+        #     self.conv_rslt_reg_addressed = False
+        #     return 0
+
+        # except Exception as e:
+        #     adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
+        #     return I2C_ERROR
 
     #=====================================================================================
     #=====================================================================================
@@ -373,41 +401,42 @@ to construct the configuration byte.  For example:
 
         if config_byte:
             if not isinstance(config_byte, int)  or  config_byte < 0x00  or config_byte > 0xff:
-                raise ValueError (f"<{self.device_name}> config_byte must be int between 0x00 and 0xff - received <{config_byte}>")
+                raise ValueError (f"<{self.device_name}> config_byte must be int between 0x00 and 0xff - Received <{config_byte}>")
             config_reg_value = config_byte & 0b11111101     # Bit 1 must be 0
         else:
             config_reg_value = 0x00
 
             _cycle_time = cycle_time  if cycle_time is not None  else self.cycle_time
             if not isinstance(_cycle_time, int)  or  _cycle_time < 0b000  or _cycle_time > 0b111:
-                raise ValueError (f"<{self.device_name}> cycle_time must be int between 0b000 and 0b111 - received <{_cycle_time}>")
+                raise ValueError (f"<{self.device_name}> cycle_time must be int between 0b000 and 0b111 - Received <{_cycle_time}>")
             config_reg_value |= _cycle_time << 5
 
             _alert_hold = alert_hold  if alert_hold is not None  else self.alert_hold
             if _alert_hold not in [0, 1]:
-                raise ValueError (f"<{self.device_name}> alert_hold must be int 0 or 1 - received <{_alert_hold}>")
+                raise ValueError (f"<{self.device_name}> alert_hold must be int 0 or 1 - Received <{_alert_hold}>")
             config_reg_value |= _alert_hold << 4
 
             _alert_flag_en = alert_flag_en  if alert_flag_en is not None  else self.alert_flag_en
             if _alert_flag_en not in [0, 1]:
-                raise ValueError (f"<{self.device_name}> alert_flag_en must be int 0 or 1 - received <{_alert_flag_en}>")
+                raise ValueError (f"<{self.device_name}> alert_flag_en must be int 0 or 1 - Received <{_alert_flag_en}>")
             config_reg_value |= _alert_flag_en << 3
 
             _alert_pin_en = alert_pin_en  if alert_pin_en is not None  else self.alert_pin_en
             if _alert_pin_en not in [0, 1]:
-                raise ValueError (f"<{self.device_name}> alert_pin_en must be int 0 or 1 - received <{_alert_pin_en}>")
+                raise ValueError (f"<{self.device_name}> alert_pin_en must be int 0 or 1 - Received <{_alert_pin_en}>")
             config_reg_value |= _alert_pin_en << 2
 
             _polarity = polarity  if polarity is not None  else self.polarity
             if _polarity not in [0, 1]:
-                raise ValueError (f"<{self.device_name}> polarity must be int 0 or 1 - received <{_polarity}>")
+                raise ValueError (f"<{self.device_name}> polarity must be int 0 or 1 - Received <{_polarity}>")
             config_reg_value |= _polarity
 
         adc121c_logger.debug (f"<{self.device_name}> ***** write_config() <0b{config_reg_value:0>8b}>")
 
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [CONFIG_REG_PTR, config_reg_value])
+            self.pi_i2c_bus_handle.i2c_write_byte_data(self.device_addr, CONFIG_REG_PTR, config_reg_value)
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [CONFIG_REG_PTR, config_reg_value])
             self.conv_rslt_reg_addressed = False
         except Exception as e:
             adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
@@ -449,11 +478,11 @@ to construct the configuration byte.  For example:
         adc121c_logger.debug (f"<{self.device_name}> ***** read_config()")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [CONFIG_REG_PTR])
             self.conv_rslt_reg_addressed = False
-            config_reg_value = self.pi_i2c_bus_handle.i2c_read_device (self.device_addr, 1)[1][0]
-                # i2c_read_device returns tuple (num_returned_bytes (1), [one_byte])
-                # get the one_byte, which is config register value
+            config_reg_value = self.pi_i2c_bus_handle.i2c_read_byte_data (self.device_addr, CONFIG_REG_PTR)
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [CONFIG_REG_PTR])
+            # self.conv_rslt_reg_addressed = False
+            # config_reg_value = self.pi_i2c_bus_handle.i2c_read_device (self.device_addr, 1)[1][0]
         except Exception as e:
             adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
             return I2C_ERROR
@@ -495,16 +524,16 @@ to construct the configuration byte.  For example:
 - I2C_ERROR on I2C IO error
 - Raises ValueError if arg checks fail
 """
-        # returns 0 on success, or I2C_ERROR
-
         if not isinstance(vlow, (int, float))  or  vlow < 0.0  or  vlow > self.Vref:
-            raise ValueError (f"<{self.device_name}> vlow out of range 0.0V to VRef ({self.Vref:5.3f}) - received <{vlow}>")
+            raise ValueError (f"<{self.device_name}> vlow out of range 0.0V to VRef ({self.Vref:5.3f}) - Received <{vlow}>")
+
         vlow_reg_value = int(vlow / self.Vref * 4096)
-        msB = (vlow_reg_value & 0x0F00) >> 8
-        lsB = (vlow_reg_value & 0x00FF)
+        # msB = (vlow_reg_value & 0x0F00) >> 8
+        # lsB = (vlow_reg_value & 0x00FF)
         try:
-            adc121c_logger.debug (f"<{self.device_name}> ***** write_vlow_alert_limit() <{vlow:5.3f}V>  <[ 0x{msB:0>2x} 0x{lsB:0>2x} ]>")
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOW_LIMIT_REG_PTR, msB, lsB])
+            adc121c_logger.debug (f"<{self.device_name}> ***** write_vlow_alert_limit() <{vlow:5.3f}V>")
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOW_LIMIT_REG_PTR, msB, lsB])
+            self.pi_i2c_bus_handle.i2c_write_word_data(self.device_addr, LOW_LIMIT_REG_PTR, vlow_reg_value, little_endian=False)
             self.conv_rslt_reg_addressed = False
             return 0
 
@@ -535,11 +564,12 @@ The register value is converted to a voltage based on Vref
         adc121c_logger.debug (f"<{self.device_name}> ***** read_vlow_alert_limit()")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOW_LIMIT_REG_PTR])
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOW_LIMIT_REG_PTR])
             self.conv_rslt_reg_addressed = False
-            (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
-            vlow_limit_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
-            adc121c_logger.debug (f"<{self.device_name}> VLow limit:  (0x{data[0]:0>2x} 0x{data[1]:0>2x}) = <{vlow_limit_value:5.3f}V>")
+            vlow_limit_value = (self.pi_i2c_bus_handle.i2c_read_word_data(self.device_addr, LOW_LIMIT_REG_PTR, little_endian=False)) / 4096 * self.Vref
+            # (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
+            # vlow_limit_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
+            adc121c_logger.debug (f"<{self.device_name}> VLow limit:  <{vlow_limit_value:5.3f}V>")
             return vlow_limit_value
 
         except Exception as e:
@@ -571,19 +601,37 @@ The register value is converted to a voltage based on Vref
 - Raises ValueError if arg checks fail
 """
         if not isinstance(vhigh, (int, float))  or  vhigh < 0.0  or  vhigh > self.Vref:
-            raise ValueError (f"<{self.device_name}> vhigh out of range 0.0V to VRef ({self.Vref:5.3f}) - received <{vhigh}>")
+            raise ValueError (f"<{self.device_name}> vhigh out of range 0.0V to VRef ({self.Vref:5.3f}) - Received <{vhigh}>")
+
         vhigh_reg_value = int((vhigh - 0.001) / self.Vref * 4096)   # Avoid vhigh=Vref resulting in 0x0000
-        msB = (vhigh_reg_value & 0x0F00) >> 8
-        lsB = (vhigh_reg_value & 0x00FF)
+        # msB = (vhigh_reg_value & 0x0F00) >> 8
+        # lsB = (vhigh_reg_value & 0x00FF)
         try:
-            adc121c_logger.debug (f"<{self.device_name}> ***** write_vhigh_alert_limit() <{vhigh:5.3f}V>  <[ 0x{msB:0>2x} 0x{lsB:0>2x} ]>")
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGH_LIMIT_REG_PTR, msB, lsB])
+            adc121c_logger.debug (f"<{self.device_name}> ***** write_vhigh_alert_limit() <{vhigh:5.3f}V>")
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGH_LIMIT_REG_PTR, msB, lsB])
+            self.pi_i2c_bus_handle.i2c_write_word_data(self.device_addr, HIGH_LIMIT_REG_PTR, vhigh_reg_value, little_endian=False)
             self.conv_rslt_reg_addressed = False
             return 0
 
         except Exception as e:
             adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
             return I2C_ERROR
+
+
+        # if not isinstance(vhigh, (int, float))  or  vhigh < 0.0  or  vhigh > self.Vref:
+        #     raise ValueError (f"<{self.device_name}> vhigh out of range 0.0V to VRef ({self.Vref:5.3f}) - Received <{vhigh}>")
+        # vhigh_reg_value = int((vhigh - 0.001) / self.Vref * 4096)   # Avoid vhigh=Vref resulting in 0x0000
+        # msB = (vhigh_reg_value & 0x0F00) >> 8
+        # lsB = (vhigh_reg_value & 0x00FF)
+        # try:
+        #     adc121c_logger.debug (f"<{self.device_name}> ***** write_vhigh_alert_limit() <{vhigh:5.3f}V>  <[ 0x{msB:0>2x} 0x{lsB:0>2x} ]>")
+        #     self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGH_LIMIT_REG_PTR, msB, lsB])
+        #     self.conv_rslt_reg_addressed = False
+        #     return 0
+
+        # except Exception as e:
+        #     adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
+        #     return I2C_ERROR
 
 
     #=====================================================================================
@@ -605,19 +653,35 @@ The register value is converted to a voltage based on Vref
 - Vhigh alert level voltage (float) on success
 - I2C_ERROR on I2C IO error
 """
+
         adc121c_logger.debug (f"<{self.device_name}> ***** read_vhigh_alert_limit()")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGH_LIMIT_REG_PTR])
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGH_LIMIT_REG_PTR])
             self.conv_rslt_reg_addressed = False
-            (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
-            vhigh_limit_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
-            adc121c_logger.debug (f"<{self.device_name}> VHigh limit:  (0x{data[0]:0>2x} 0x{data[1]:0>2x}) = <{vhigh_limit_value:5.3f}V>")
+            vhigh_limit_value = (self.pi_i2c_bus_handle.i2c_read_word_data(self.device_addr, HIGH_LIMIT_REG_PTR, little_endian=False)) / 4096 * self.Vref
+            # (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
+            # vhigh_limit_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
+            adc121c_logger.debug (f"<{self.device_name}> VHigh limit:  <{vhigh_limit_value:5.3f}V>")
             return vhigh_limit_value
 
         except Exception as e:
             adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
             return I2C_ERROR
+
+        # adc121c_logger.debug (f"<{self.device_name}> ***** read_vhigh_alert_limit()")
+
+        # try:
+        #     self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGH_LIMIT_REG_PTR])
+        #     self.conv_rslt_reg_addressed = False
+        #     (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
+        #     vhigh_limit_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
+        #     adc121c_logger.debug (f"<{self.device_name}> VHigh limit:  (0x{data[0]:0>2x} 0x{data[1]:0>2x}) = <{vhigh_limit_value:5.3f}V>")
+        #     return vhigh_limit_value
+
+        # except Exception as e:
+        #     adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
+        #     return I2C_ERROR
 
 
     #=====================================================================================
@@ -644,13 +708,15 @@ The register value is converted to a voltage based on Vref
 - Raises ValueError if arg checks fail
 """
         if not isinstance(vhyst, (int, float))  or  vhyst < 0.0  or  vhyst > self.Vref:
-            raise ValueError (f"<{self.device_name}> vhyst out of range 0.0V to VRef ({self.Vref:5.3f}) - received <{vhyst}>")
+            raise ValueError (f"<{self.device_name}> vhyst out of range 0.0V to VRef ({self.Vref:5.3f}) - Received <{vhyst}>")
+
         vhyst_reg_value = int(vhyst / self.Vref * 4096)
-        msB = (vhyst_reg_value & 0x0F00) >> 8
-        lsB = (vhyst_reg_value & 0x00FF)
+        # msB = (vhyst_reg_value & 0x0F00) >> 8
+        # lsB = (vhyst_reg_value & 0x00FF)
         try:
-            adc121c_logger.debug (f"<{self.device_name}> ***** write_alert_hysteresis() <{vhyst:5.3f}V>  <[ 0x{msB:0>2x} 0x{lsB:0>2x} ]>")
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HYSTERESIS_REG_PTR, msB, lsB])
+            adc121c_logger.debug (f"<{self.device_name}> ***** write_alert_hysteresis() <{vhyst:5.3f}V>")
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HYSTERESIS_REG_PTR, msB, lsB])
+            self.pi_i2c_bus_handle.i2c_write_word_data(self.device_addr, HYSTERESIS_REG_PTR, vhyst_reg_value, little_endian=False)
             self.conv_rslt_reg_addressed = False
             return 0
 
@@ -681,11 +747,12 @@ The register value is converted to a voltage based on Vref
         adc121c_logger.debug (f"<{self.device_name}> ***** read_alert_hysteresis()")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HYSTERESIS_REG_PTR])
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HYSTERESIS_REG_PTR])
             self.conv_rslt_reg_addressed = False
-            (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
-            vhyst_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
-            adc121c_logger.debug (f"<{self.device_name}> Vhyst value:  (0x{data[0]:0>2x} 0x{data[1]:0>2x}) = <{vhyst_value:5.3f}V>")
+            vhyst_value = (self.pi_i2c_bus_handle.i2c_read_word_data(self.device_addr, HYSTERESIS_REG_PTR, little_endian=False)) / 4096 * self.Vref
+            # (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
+            # vhyst_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
+            adc121c_logger.debug (f"<{self.device_name}> Vhyst value:  <{vhyst_value:5.3f}V>")
             return vhyst_value
 
         except Exception as e:
@@ -716,11 +783,13 @@ The reset state is 0x0FFF (maximum count value, effectively Vref).
 ### Behaviors and rules
 - See notes on `read_lowest_conversion()`
 """
-        msB = 0x0f          # It doesn't seem to matter what value is written to the register.  A write results in register value 0x0FFF.
-        lsB = 0xff
+        # msB = 0x0f          # It doesn't seem to matter what value is written to the register.  A write results in register value 0x0FFF.
+        # lsB = 0xff
+        code = 0x0fff
         try:
-            adc121c_logger.debug (f"<{self.device_name}> ***** write_lowest_conversion() <{self.Vref:5.3f}V>  <[ 0x{msB:0>2x} 0x{lsB:0>2x} ]>")
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOWEST_CONVERSION_REG_PTR, msB, lsB])
+            adc121c_logger.debug (f"<{self.device_name}> ***** write_lowest_conversion()  code <code 0x0fff>")
+            self.pi_i2c_bus_handle.i2c_write_word_data(self.device_addr, LOWEST_CONVERSION_REG_PTR, code)
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOWEST_CONVERSION_REG_PTR, msB, lsB])
             self.conv_rslt_reg_addressed = False
             return 0
 
@@ -759,11 +828,12 @@ mode (switching to Normal mode).
         adc121c_logger.debug (f"<{self.device_name}> ***** read_lowest_conversion()")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOWEST_CONVERSION_REG_PTR])
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [LOWEST_CONVERSION_REG_PTR])
             self.conv_rslt_reg_addressed = False
-            (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
-            vmin_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
-            adc121c_logger.debug (f"<{self.device_name}> Vmin value:  (0x{data[0]:0>2x} 0x{data[1]:0>2x}) = <{vmin_value:5.3f}V>")
+            vmin_value = (self.pi_i2c_bus_handle.i2c_read_word_data(self.device_addr, LOWEST_CONVERSION_REG_PTR, little_endian=False)) / 4096 * self.Vref
+            # (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
+            # vmin_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
+            adc121c_logger.debug (f"<{self.device_name}> Vmin value:  <{vmin_value:5.3f}V>")
             return vmin_value
 
         except Exception as e:
@@ -794,11 +864,13 @@ The reset state is 0x0000 (minimum count value, effectively 0.0V).
 ### Behaviors and rules
 - See notes on `read_lowest_conversion()`
 """
-        msB = 0x00          # It doesn't seem to matter what value is written to the register.  A write results in register value 0x0000.
-        lsB = 0x00
+        # msB = 0x00          # It doesn't seem to matter what value is written to the register.  A write results in register value 0x0000.
+        # lsB = 0x00
+        code = 0x0000
         try:
-            adc121c_logger.debug (f"<{self.device_name}> ***** write_highest_conversion() <0.000V>  <[ 0x{msB:0>2x} 0x{lsB:0>2x} ]>")
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGHEST_CONVERSION_REG_PTR, msB, lsB])
+            adc121c_logger.debug (f"<{self.device_name}> ***** write_highest_conversion() <0.000V>")
+            self.pi_i2c_bus_handle.i2c_write_word_data(self.device_addr, HIGHEST_CONVERSION_REG_PTR, code)
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGHEST_CONVERSION_REG_PTR, msB, lsB])
             self.conv_rslt_reg_addressed = False
             return 0
 
@@ -833,16 +905,33 @@ The register value is converted to a voltage based on Vref
         adc121c_logger.debug (f"<{self.device_name}> ***** read_highest_conversion()")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGHEST_CONVERSION_REG_PTR])
+            # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGHEST_CONVERSION_REG_PTR])
             self.conv_rslt_reg_addressed = False
-            (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
-            vmax_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
-            adc121c_logger.debug (f"<{self.device_name}> Vmax value:  (0x{data[0]:0>2x} 0x{data[1]:0>2x}) = <{vmax_value:5.3f}V>")
+            vmax_value = (self.pi_i2c_bus_handle.i2c_read_word_data(self.device_addr, HIGHEST_CONVERSION_REG_PTR, little_endian=False)) / 4096 * self.Vref
+            # (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
+            # vmax_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
+            adc121c_logger.debug (f"<{self.device_name}> Vmax value:  <{vmax_value:5.3f}V>")
             return vmax_value
 
         except Exception as e:
             adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
             return I2C_ERROR
+
+        # adc121c_logger.debug (f"<{self.device_name}> ***** read_highest_conversion()")
+
+        # try:
+        #     self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [HIGHEST_CONVERSION_REG_PTR])
+        #     self.conv_rslt_reg_addressed = False
+        #     (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 2)
+        #     vmax_value = (((data[0] & 0x0f) << 8) | (data[1] & 0xff)) / 4096 * self.Vref
+        #     adc121c_logger.debug (f"<{self.device_name}> Vmax value:  (0x{data[0]:0>2x} 0x{data[1]:0>2x}) = <{vmax_value:5.3f}V>")
+        #     return vmax_value
+
+        # except Exception as e:
+        #     adc121c_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
+        #     return I2C_ERROR
+
+
 
 def decode_config_byte (config_byte):
     ct =    config_byte >> 5

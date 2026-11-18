@@ -189,7 +189,9 @@ on the default initialization values listed above.
         for item in self.registers:
             init = self.registers[item]['init']
             try:
-                self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [self.registers[item]['addr'], init])
+                self.pi_i2c_bus_handle.i2c_write_byte_data (self.device_addr, self.registers[item]['addr'], init)
+                # self.pi_i2c_bus_handle.i2c_write_i2c_block_data (self.device_addr, self.registers[item]['addr'], [init])
+                # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [self.registers[item]['addr'], init])
             except Exception as e:
                 mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
                 return I2C_ERROR
@@ -235,17 +237,35 @@ values, and current read values, e.g.,
         xx = ''
         for item in self.registers:
             try:
-                self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[item]['addr']])
-                count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
+                read_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, self.registers[item]['addr'])
+                # self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[item]['addr']])
+                # count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
             except Exception as e:
                 mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
                 return I2C_ERROR
 
             init_value =    self.registers[item]['init']
             cached_value =  self.registers[item]['cached']
-            read_value =    bytes_list[0]
+            # read_value =    bytes_list[0]
             xx += f"\n  {item:8}:  Init value: 0b{init_value:0>8b}, Cached value: 0b{cached_value:0>8b}, Read value: 0b{read_value:0>8b}"
         return xx
+
+
+        # mcp23008_logger.debug (f"<{self.device_name}> ***** registers_dump()")
+        # xx = ''
+        # for item in self.registers:
+        #     try:
+        #         self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[item]['addr']])
+        #         count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
+        #     except Exception as e:
+        #         mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
+        #         return I2C_ERROR
+
+        #     init_value =    self.registers[item]['init']
+        #     cached_value =  self.registers[item]['cached']
+        #     read_value =    bytes_list[0]
+        #     xx += f"\n  {item:8}:  Init value: 0b{init_value:0>8b}, Cached value: 0b{cached_value:0>8b}, Read value: 0b{read_value:0>8b}"
+        # return xx
 
 
     #=====================================================================================
@@ -413,13 +433,17 @@ are made to the cached value, not the value read from the device.
             raise ValueError (f"<{self.device_name}> Invalid register name - Received <{reg_name}>")
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[reg_name]['addr']])
-            count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
-            mcp23008_logger.debug (f"<{self.device_name}> Reg <{reg_name}> value <0b{bytes_list[0]:0>8b}>")
+            byte_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, self.registers[reg_name]['addr'])
+            mcp23008_logger.debug (f"<{self.device_name}> Reg <{reg_name}> value <0b{byte_value:0>8b}>")
+            # self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[reg_name]['addr']])
+            # count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
+            # mcp23008_logger.debug (f"<{self.device_name}> Reg <{reg_name}> value <0b{bytes_list[0]:0>8b}>")
         except Exception as e:
             mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
+            # mcp23008_logger.exception (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
             return I2C_ERROR
 
-        return bytes_list[0]
+        return byte_value
+        # return bytes_list[0]
 
 

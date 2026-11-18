@@ -101,10 +101,19 @@ Validation testing is done on a set of boards with the following configuration. 
           Channel 5:  ADC121C ADC4 at address 0x50, Jack SOIL 4
           Channels 6 and 7: No connect
 
+<br>
+
+## A note on running the shared test cases
+
+If you are using the `rgpio_shared_gpios` module this process must be stopped before running the shared and I2C test modules. 
+This is necessary to avoid a conflict in controlling the Board 1 power relays and reset signal.
 
 <br>
 
 ## References
 
 - The lg archive documentation: https://abyz.me.uk/lg/
-- smbus2 package documentation: https://pypi.org/project/smbus2
+- smbus2 package documentation: https://smbus2.readthedocs.io/en/latest/
+- smbus V2.0 documentation: https://www.smbus.org/specs/smbus20.pdf
+- py-smbus implementation in C: https://github.com/Gadgetoid/py-smbus/blob/master/library/smbusmodule.c
+- kernel.org documentation of i2c/SMBus subsystems and protocols: https://docs.kernel.org/i2c/index.html

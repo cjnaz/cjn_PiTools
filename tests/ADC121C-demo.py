@@ -13,7 +13,7 @@ Produce / compare to golden results:
 #
 #  Chris Nelson, Copyright 2026
 #
-# 1.1 261023 - Update for Trixie, lgpio/rgpio
+# 1.1 261117 - Update for Trixie, lgpio/rgpio
 # 1.0 260401 - New
 #
 #==========================================================
@@ -144,14 +144,67 @@ if __name__ == '__main__':
 
     if check_tnum('1d'):
         def func():
+            ADC121C_50_lgpio_h.write_vhigh_alert_limit(4.1)
+            ADC121C_50_lgpio_h.write_vlow_alert_limit(0.0)
+            ADC121C_50_lgpio_h.write_alert_hysteresis(0.0)
+            ADC121C_50_lgpio_h.write_alert_status(clear_over=True, clear_under=True)
             ADC121C_50_lgpio_h.read_alert_status()
-            alert, val = ADC121C_50_lgpio_h.read_conversion_result()
-            alert, val = ADC121C_50_lgpio_h.read_conversion_result()
+            alert, val = ADC121C_50_lgpio_h.read_conversion_result()    # Address pointer reset
+            alert, val = ADC121C_50_lgpio_h.read_conversion_result()    # Address Pointer Register write skipped on 2nd call
             ADC121C_50_lgpio_h.read_alert_status()
-            alert, val = ADC121C_50_lgpio_h.read_conversion_result()
-            return ADC121C_50_lgpio_h.read_conversion_result()           # Address Pointer Register write skipped on 2nd call
-
+            alert, val = ADC121C_50_lgpio_h.read_conversion_result()    # Address pointer reset
+            return ADC121C_50_lgpio_h.read_conversion_result()          # Address Pointer Register write skipped on 2nd call
         dotest ("read_conversion_result without redundant write register select", "(0, voltage value)", func)
+
+
+    if check_tnum('1e'):
+        def func():
+            ADC_lp = ADC121C('ADC_lp', 0x50, i2c_bus_lgpio_h, Vref=4.2)
+            print(ADC_lp.write_config(config_byte=0b000_011_00))
+            print(ADC_lp.read_config())
+            print(ADC_lp.write_vlow_alert_limit(3.1))
+            print(ADC_lp.read_vlow_alert_limit())
+            print(ADC_lp.write_vhigh_alert_limit(1.1))
+            print(ADC_lp.read_vhigh_alert_limit())
+            print(ADC_lp.write_alert_hysteresis(0.2))
+            print(ADC_lp.read_alert_hysteresis())
+            print(ADC_lp.read_conversion_result())
+            print(ADC_lp.read_alert_status())
+            print(ADC_lp.write_alert_status(clear_over=True, clear_under=True))
+            print(ADC_lp.read_alert_status())
+            print(ADC_lp.read_highest_conversion())
+            print(ADC_lp.write_highest_conversion())
+            print(ADC_lp.read_highest_conversion())
+            print(ADC_lp.read_lowest_conversion())
+            print(ADC_lp.write_lowest_conversion())
+            print(ADC_lp.read_lowest_conversion())
+            print(ADC_lp.write_config(config_byte=0b000_000_00))    # Disable alerts
+        dotest ("lgpio mode exercise all apis", "None", func)
+
+
+    if check_tnum('1f'):
+        def func():
+            ADC_sm = ADC121C('ADC_sm', 0x50, i2c_bus_smbus_h, Vref=4.2)
+            print(ADC_sm.write_config(config_byte=0b000_010_00))
+            print(ADC_sm.read_config())
+            print(ADC_sm.write_vlow_alert_limit(3.1))
+            print(ADC_sm.read_vlow_alert_limit())
+            print(ADC_sm.write_vhigh_alert_limit(1.1))
+            print(ADC_sm.read_vhigh_alert_limit())
+            print(ADC_sm.write_alert_hysteresis(0.2))
+            print(ADC_sm.read_alert_hysteresis())
+            print(ADC_sm.read_conversion_result())
+            print(ADC_sm.read_alert_status())
+            print(ADC_sm.write_alert_status(clear_over=True, clear_under=True))
+            print(ADC_sm.read_alert_status())
+            print(ADC_sm.read_highest_conversion())
+            print(ADC_sm.write_highest_conversion())
+            print(ADC_sm.read_highest_conversion())
+            print(ADC_sm.read_lowest_conversion())
+            print(ADC_sm.write_lowest_conversion())
+            print(ADC_sm.read_lowest_conversion())
+            print(ADC_sm.write_config(config_byte=0b000_000_00))    # Disable alerts
+        dotest ("smbus mode exercise all apis", "None", func)
 
 
     #-------------------------------------------------------------------------
@@ -314,9 +367,9 @@ if __name__ == '__main__':
     # Capture lowest and highest readings
     if check_tnum('3'):
         def func():
-            ADC121C_51_lgpio_h.write_config(cycle_time=0b111)   # Auto Conversion mode
+            ADC121C_51_lgpio_h.write_config(cycle_time=0b111)               # Auto Conversion mode
             ADC121C_51_lgpio_h.read_config()
-            ADC121C_51_lgpio_h.write_highest_conversion()       # Clear the registers
+            ADC121C_51_lgpio_h.write_highest_conversion()                   # Clear the registers
             ADC121C_51_lgpio_h.write_lowest_conversion()
             ADC121C_51_lgpio_h.read_highest_conversion()
             ADC121C_51_lgpio_h.read_lowest_conversion()
@@ -349,7 +402,7 @@ if __name__ == '__main__':
             ADC121C_51_lgpio_h.write_config()
             ADC121C_51_lgpio_h.read_highest_conversion()
             ADC121C_51_lgpio_h.read_lowest_conversion()
-            ADC121C_51_lgpio_h.write_highest_conversion()               # Clear the registers
+            ADC121C_51_lgpio_h.write_highest_conversion()                   # Clear the registers
             ADC121C_51_lgpio_h.write_lowest_conversion()
             ADC121C_51_lgpio_h.read_highest_conversion()
             ADC121C_51_lgpio_h.read_lowest_conversion()
@@ -357,14 +410,14 @@ if __name__ == '__main__':
             logging.info ("\nCapture highest/lowest in Normal mode")
             ADC121C_51_lgpio_h.read_conversion_result()
             pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
-            MCP23008_IO_lgpio_h.set_bits('OLAT', 0b0010, 0x0F)                     # Enable pulldown
+            MCP23008_IO_lgpio_h.set_bits('OLAT', 0b0010, 0x0F)              # Enable pulldown
             time.sleep (0.1)
             pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_ADC12_CH)
             ADC121C_51_lgpio_h.read_conversion_result()
             ADC121C_51_lgpio_h.read_highest_conversion()
             ADC121C_51_lgpio_h.read_lowest_conversion()
 
-            pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)   # Disable pulldown
+            pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)    # Disable pulldown
             MCP23008_IO_lgpio_h.set_bits('OLAT', 0b0000, 0x0F)
             pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_ADC12_CH)
 
@@ -439,33 +492,40 @@ if __name__ == '__main__':
     # #-------------------------------------------------------------------------
     # # Error cases
     if check_tnum('13a'):
-        dotest ("Slave address out of range", "ValueError: ADC121C device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a>.  Received <0x60>",
+        dotest ("Slave address out of range",
+                "ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <0x60>",
                 ADC121C, 'ADC121C_50', 0x60, i2c_bus_lgpio_h, Vref=4.2)
 
     if check_tnum('13b'):
-        dotest ("Invalid slave address", "ValueError: ADC121C device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a>.  Received <Hello>",
+        dotest ("Invalid slave address",
+                "ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <Hello>",
                 ADC121C, 'ADC121C_50', 'Hello', i2c_bus_lgpio_h, Vref=4.2)
 
     if check_tnum('13c'):
         def func():
             xx = ADC121C('ADC121C_5a', 0x5a, i2c_bus_lgpio_h, Vref=4.2)
             return xx.read_config()
-        dotest ("Device inaccessible during init", "-256 (Later accesses return I2C_ERROR)", func)
+        dotest ("Device inaccessible during init",
+                "-256 (Later accesses return I2C_ERROR)",
+                func)
 
     if check_tnum('13d'):
         def func():
             pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
             return ADC121C_51_lgpio_h.read_conversion_result()
-
-        dotest ("Device inaccessible after successful init", "(-256, -256)", func)
+        dotest ("Device inaccessible after successful init",
+                "(-256, -256)",
+                func)
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_ADC12_CH)
 
     if check_tnum('13e'):
-        dotest ("Invalid value to write_alert_status", "ValueError: clear_over and clear_under must be ints 0 or 1 - received <a, 0>",
+        dotest ("Invalid value to write_alert_status",
+                "ValueError: <ADC121C_51> clear_over and clear_under must be ints 0 or 1 - Received <a, 0>",
                 ADC121C_51_lgpio_h.write_alert_status, clear_over='a')
 
     if check_tnum('13f'):
-        dotest ("Invalid cycle_time value to write_config", "ValueError: cycle_time must be int between 0b000 and 0b111 - received <-1>",
+        dotest ("Invalid cycle_time value to write_config",
+                "ValueError: <ADC121C_51> cycle_time must be int between 0b000 and 0b111 - Received <-1>",
                 ADC121C_51_lgpio_h.write_config, cycle_time=-1)
 
     if check_tnum('13g'):
@@ -473,26 +533,33 @@ if __name__ == '__main__':
             xx = ADC121C('ADC121C_5a', 0x5a, i2c_bus_lgpio_h, Vref=4.2, alert_hold=5)
             xx.write_config(cycle_time=3)
             return xx
-        dotest ("Invalid alert_hold value from init during later write_config during init", "ValueError: alert_hold must be int 0 or 1 - received <5>", func)
+        dotest ("Invalid alert_hold value from init during later write_config during init",
+                "ValueError: <ADC121C_5a> alert_hold must be int 0 or 1 - Received <5>",
+                func)
 
     if check_tnum('13h'):
-        dotest ("Out of range write_vlow_alert_limit", "ValueError: vlow out of range 0.0V to VRef (4.200) - received <5>",
+        dotest ("Out of range write_vlow_alert_limit",
+                "ValueError: <ADC121C_51> vlow out of range 0.0V to VRef (4.200) - Received <5>",
                 ADC121C_51_lgpio_h.write_vlow_alert_limit, 5)
 
     if check_tnum('13i'):
-        dotest ("Invalid write_vlow_alert_limit", "ValueError: vlow out of range 0.0V to VRef (4.200) - received <hello>",
+        dotest ("Invalid write_vlow_alert_limit",
+                "ValueError: <ADC121C_51> vlow out of range 0.0V to VRef (4.200) - Received <hello>",
                 ADC121C_51_lgpio_h.write_vlow_alert_limit, 'hello')
 
     if check_tnum('13j'):
-        dotest ("Invalid config_byte to write_config", "ValueError: config_byte must be int between 0x00 and 0xff - received <1365>",
+        dotest ("Invalid config_byte to write_config",
+                "ValueError: <ADC121C_51> config_byte must be int between 0x00 and 0xff - Received <1365>",
                 ADC121C_51_lgpio_h.write_config, 0x555)
 
     if check_tnum('13k'):
-        dotest ("Invalid config_byte in init", "ValueError: config_byte must be int between 0x00 and 0xff - received <4095>",
+        dotest ("Invalid config_byte in init",
+                "ValueError: <ADC121C_50> config_byte must be int in range 0x00 to 0xFF - Received <4095>",
                 ADC121C, 'ADC121C_50', 0x50, i2c_bus_lgpio_h, Vref=4.2, config_byte=0xFFF)
 
     if check_tnum('13l'):
-        dotest ("Invalid name at instantiation", "ValueError: device_name must be str - Received <[5]>",
+        dotest ("Invalid name at instantiation",
+                "ValueError: ADC121C device_name must be str - Received <[5]>",
                 ADC121C, [5], 0x50, i2c_bus_lgpio_h, Vref=4.2)
 
 

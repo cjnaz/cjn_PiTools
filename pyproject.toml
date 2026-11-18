@@ -1,6 +1,7 @@
 [project]
 name = 'cjn_PiTools'
-version = "2.0b3"
+version = "2.0b4"
+    # 2.0b4 - flesh out shared.py i2c methods, cleanup, doc work
     # 2.0b3 - rgpio_shared_gpios cleanup/tuneup
     # 2.0b2 - rgpio_shared_gpios, rgpio_connect, rgpio_connect_demo
     # 2.0b1 - Port to rgpio/lgpio & Trixie, expanded i2c methods
@@ -36,8 +37,8 @@ dependencies = [    # sudo apt install python3_lgpio
     'pillow',
     'spidev',
     'smbus2',
-    # 'systemd-python',
     'crc',          # SHT3x
+    'RPi.GPIO',     # Luma / PiOLED
     ]
 keywords = ['cjnaz', 'cjnfuncs', 'Raspberry', 'Raspberry Pi', 'RPi', 
     'luma', 'luma.oled', 'OLED',

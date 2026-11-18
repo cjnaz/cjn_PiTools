@@ -9,9 +9,9 @@
 
 import sys
 from cjnfuncs.core              import set_toolname, setuplogging, logging, set_logging_level
+from .shared import I2C_ERROR
 
 TOOLNAME =  'PCA9548'
-I2C_ERROR  = -256
 PCA9548_ADDRS = [0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77]
 
 PCA9548_logger = logging.getLogger('cjn_PiTools.PCA9548')

@@ -16,6 +16,7 @@ import logging
 
 
 I2C_ERROR =         -256
+READ_ERROR =        -256
 CRC_ERROR =         -255
 
 shared_logger =     logging.getLogger('cjn_PiTools.shared')
@@ -31,12 +32,12 @@ class pi_i2c:
     """
 ## Class pi_i2c (api, bus_name='i2c_bus', i2c_bus_num=1) - Get a pi_i2c handle for the specified I2C bus and api
 
-Supports 'smbus', lgpio, and rgpio api modes
+Supports smbus, lgpio, and rgpio api modes
 
 
 ### Args
-`api` (str 'smbus', or an lgpio or rgpio.sbc handle)
-- Pass str 'smbus' if using the smbus api
+`api` (str 'smbus' (case insensitive), or an lgpio or rgpio.sbc handle)
+- Pass str 'smbus' if using the smbus2 api
 - For lgpio mode, pass `sbc` from `import lgpio as sbc`
 - For rgpio mode, pass `sbc` returned from `sbc = rgpio.sbc()`
 
@@ -46,23 +47,34 @@ Supports 'smbus', lgpio, and rgpio api modes
 `i2c_bus_num` (int 0 or 1, default 1)
 - Bus 1 is the typical user I2C bus
 - Bus 0 is often reserved for comm with HAT boards, but may be used as well
-- `i2c_bus_num` is not validity checked
 
 
 ### Returns
 - pi_i2c handle for I2C communication using the specified api and bus
+- Raises ValueError for invalid args
     """
 
     def __init__(self, api, bus_name='i2c_bus', i2c_bus_num=1):
-        global i2c_msg
         self.api =                  api
+        if isinstance(self.api, str):
+            self.api = self.api.lower()
         self.bus_name =             bus_name
         self.i2c_bus_num =          i2c_bus_num
-        
         self.i2c_device_handles =   {}
+
+        if not isinstance(self.bus_name, str):
+            raise ValueError (f"ERROR instantiating <Unknown bus_name>:  bus_name must be type str - Received <{self.bus_name}>, type <{type(self.bus_name)}>")
+
+        if isinstance(self.api, str)  and  self.api != 'smbus':
+            raise ValueError (f"ERROR instantiating <{self.bus_name}>:  api must <smbus> or a l/rgpio sbc handle - Received <{self.api}>")
+
+        if self.i2c_bus_num not in [0, 1]:
+            raise ValueError (f"ERROR instantiating <{self.bus_name}>:  Expecting i2c_bus_num 0 or 1 - Received <{self.i2c_bus_num}>")
+
 
         if self.api == 'smbus':
             shared_logger.debug (f"Setting up bus <{self.bus_name}> in <smbus>   mode for i2c_bus_num <{self.i2c_bus_num}>")
+            global i2c_msg
             from smbus2.smbus2 import SMBus, i2c_msg
             self.smbus_handle = SMBus(self.i2c_bus_num)
         else:
@@ -75,53 +87,75 @@ Supports 'smbus', lgpio, and rgpio api modes
     #=====================================================================================
     #=====================================================================================
 
-    def i2c_write_device (self, addr, bytes_list):
+    def i2c_write_device (self, addr, bytes_list, quiet=False):
         """
-## i2c_write_device (addr, bytes_list) - Write a list of bytes to the target device at `addr`
+## i2c_write_device (addr, bytes_list, quiet=False) - Write a list of bytes to the target device at `addr`
 
 ***pi_i2c class member function***
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`bytes_list` (list of bytes)
-- Data to be written to the target device, e.g., `[0x05, 0xFF]`
-- Minimal data validity checking - some invalid data results in write failure
+`bytes_list` (list of ints, length 1 to 32)
+- Data to be written to the target device register, e.g., [ 0x55, 0xaa ]
+- Minimal data validity checking - some invalid data may result in a write failure exception
+
+`quiet` (bool, default False)
+- If False, debug logging and value checks are enabled
+- If True, checks and logging are disabled.  Internally used when called from other class methods.
 
 
 ### Returns
-- On success, returns number of bytes written (length of `bytes_list`)
-- Raises ValueError if `bytes_list` is not a list or is an empty list.
+- On success, returns how many bytes written: length of bytes_list
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, or invalid data in `bytes_list`)
 
 
 ### Behaviors and rules
-- Commonly, the first byte in the `bytes_list` is taken as a register address to which the following bytes are written. 
+- Commonly, the first byte in the `bytes_list` is taken as a register number to which the following bytes are written. 
   Note that this behavior is device-type specific.  The contents of `bytes_list` will simply be sent out after 
   the device at `addr` has been addressed for writing.
-- Uses smbus write_i2c_block_data(), or l/rgpio i2c_write_device()
+- Uses smbus write_byte_data/write_i2c_block_data(), or l/rgpio i2c_write_device().
 - The resultant i2c bus traffic is:  `S Addr Wr [A] data0 [A] data1 [A] ... [A] dataN [A] P`
         """
 
-        if not isinstance(bytes_list, list)  or  len(bytes_list) == 0:
-            raise ValueError (f"i2c_write_device <{self.bus_name}> write bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> data <{_bytes_to_str(bytes_list)}> ERROR:  Illegal bytes_list received")
-        if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> data <{_bytes_to_str(bytes_list)}>")
+        if not quiet:
+            if addr < 0x00  or  addr > 0x7f:
+                raise ValueError (f"i2c_write_device <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+            if not isinstance(bytes_list, list)  or  len(bytes_list) == 0:
+                raise ValueError (f"i2c_write_device <{self.bus_name}> Illegal bytes_list - Received <{bytes_list}>")
+
+            if shared_logger.isEnabledFor(logging.DEBUG):
+                shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}>:  <{_bytes_to_str(bytes_list)}>")
 
         if self.api == 'smbus':
-            b0 = bytes_list[0]
-            b1plus = bytes_list[1:]
-            self.smbus_handle.write_i2c_block_data(addr, b0, b1plus)    # returns None
+            try:
+                if len(bytes_list) == 1:
+                    self.smbus_handle.write_byte_data(addr, 0, bytes_list[0])   # returns None
+                else:
+                    # self.smbus_handle.write_block_data(addr, 0)
+                    
 
+                    msg = i2c_msg.write(addr, bytes_list)
+                    self.smbus_handle.i2c_rdwr(msg)
+
+                    # b0 = bytes_list[0]
+                    # b1plus = bytes_list[1:]
+                    # self.smbus_handle.write_i2c_block_data(addr, b0, b1plus)    # returns None
+
+            except Exception as e:
+                raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
         else:   # l/rgpio API
-            i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
-            xx = self.api.i2c_write_device(i2c_device_handle, bytes_list)
+            try:
+                i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+                xx = self.api.i2c_write_device(i2c_device_handle, bytes_list)
+            except Exception as e:
+                raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
     
             if xx < 0:
-                raise OSError (f"i2c_write_device failed - error code <{xx}>")
+                raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> failed - error code <{xx}>")
 
         return len(bytes_list)
 
@@ -132,25 +166,28 @@ Supports 'smbus', lgpio, and rgpio api modes
     #=====================================================================================
     #=====================================================================================
 
-    def i2c_read_device (self, addr, read_byte_count):
+    def i2c_read_device (self, addr, read_byte_count, quiet=False):
         """
-## i2c_read_device (addr, read_byte_count) - Read a number of bytes from the target device at `addr`
+## i2c_read_device (addr, read_byte_count, quiet=False) - Read a number of bytes from the target device at `addr`
 
 ***pi_i2c class member function***
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`read_byte_count` (int)
+`read_byte_count` (int, range 1 to 32)
 - Number of bytes to read from the target device
-- No validity checking
+
+`quiet` (bool, default False)
+- If False, debug logging and value checks are enabled
+- If True, checks and logging are disabled.  Internally used when called from other class methods.
 
 
 ### Returns
 - On success, returns tuple (actual_read_count, [bytes_list]), e.g., `(3, [0x01, 0x02, 0x03])`
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 - If using the l/rgpio api, if the returned byte count is negative this error code is passed within a raised OSError exception.
 
@@ -160,29 +197,32 @@ Supports 'smbus', lgpio, and rgpio api modes
 - The resultant i2c bus traffic is:  `S Addr Rd [A] [Data] A [Data] A ... A [Data] NA P`
         """
 
+        if not quiet:
+            if addr < 0x00  or  addr > 0x7f:
+                raise ValueError (f"i2c_read_device <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+            if read_byte_count < 1  or  read_byte_count > 32:
+                raise ValueError (f"i2c_read_device <{self.bus_name}> read_byte_count expected range 1-32 - Received <{read_byte_count}>")
+
         if self.api == 'smbus':
             msg = i2c_msg.read(addr, read_byte_count)
             try:
                 self.smbus_handle.i2c_rdwr(msg)
+                bytes_list =    list(msg)
+                count =         read_byte_count
             except Exception as e:
-                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {e}")
-
-            count =         read_byte_count
-            bytes_list =    list(msg)
-
+                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
         else:   # l/rgpio API
             i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
             try:
                 count, data = self.api.i2c_read_device(i2c_device_handle, read_byte_count)
+                bytes_list = list(data)
             except Exception as e:
-                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {e}")
+                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
 
             if count < 0:
-                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  error code {count}")
+                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> failed - error code {count}")
 
-            bytes_list = list(data)
-
-        if shared_logger.isEnabledFor(logging.DEBUG):
+        if not quiet  and  shared_logger.isEnabledFor(logging.DEBUG):
             shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>:  {count} bytes / <{_bytes_to_str(bytes_list)}>")
 
         return count, bytes_list
@@ -202,18 +242,16 @@ Supports 'smbus', lgpio, and rgpio api modes
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`byte_value` (int)
+`byte_value` (int, range 0x00 to 0xff)
 - Data to be written to the target device, e.g., `0x55`
-- The value is check to be an int in the range of 0x00 to 0xFF
 
 
 ### Returns
 - On success, returns 1 (meaning one byte written)
-- Raises ValueError if `byte_value` is not an int in the range of 0x00 to 0xFF
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
@@ -222,7 +260,15 @@ Supports 'smbus', lgpio, and rgpio api modes
 - The resultant i2c bus traffic is `S Addr Wr [A] byte_value [A] P`.
         """
 
-        return self.i2c_write_device(addr, [byte_value])
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_write_byte <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        if byte_value < 0x00  or  byte_value > 0xff:
+            raise ValueError (f"i2c_write_byte <{self.bus_name}> byte_value expected range 0x00-0xff - Received <{byte_value}>")
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}>:  <{_bytes_to_str(byte_value)}>")
+
+        return self.i2c_write_device(addr, [byte_value], quiet=True)
 
 
     #=====================================================================================
@@ -239,24 +285,32 @@ Supports 'smbus', lgpio, and rgpio api modes
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
 
 ### Returns
 - On success, returns one byte read from the target device, e.g., int 0xAA
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
 ### Behaviors and rules
 - This method is implemented by calling pi_i2c class member function `i2c_read_device(addr, 1)[1][0]` (read 1 byte from addr).
 Note that `i2c_read_device(addr, 1)` returns a tuple `(actual_read_count, [bytes_list])` (actual_read_count = 1, and the length
-of [bytes_list] is 1).  From this tuple the returned byte is extracted from the tuple byte list and returned.
+of [bytes_list] is 1).  From this tuple the returned byte is extracted from the tuple bytes_list and returned.
 - The resultant i2c bus traffic is:  `S Addr Rd [A] [Data] NA P`.
         """
 
-        return self.i2c_read_device(addr, 1)[1][0]
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_read_byte <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+
+        xx = self.i2c_read_device(addr, 1, quiet=True)[1][0]
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>:  <{_bytes_to_str(xx)}>")
+
+        return xx
 
 
     #=====================================================================================
@@ -273,22 +327,19 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`reg` (int)
-- Target device register number/address - range 0x00 to 0xFF
-- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+`reg` (int, range 0x00 to 0xff)
+- Target device register number/address
 
-`byte_value` (int)
-- Data to be written to the target device register, e.g., `0x55`
-- The value is checked to be an int in the range of 0x00 to 0xFF
+`byte_value` (int, range 0x00 to 0xff)
+- Data to be written to the target device, e.g., `0x55`
 
 
 ### Returns
-- On success, returns 2 (meaning two bytes written)
-- Raises ValueError if `byte_value` is not an int in the range of 0x00 to 0xFF
+- On success, returns how many bytes written: 2 (reg + byte_value)
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
@@ -297,7 +348,17 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 - The resultant i2c bus traffic is `S Addr Wr [A] reg [A] byte_value [A] P`.
         """
 
-        self.i2c_write_device(addr, [reg, byte_value])
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_write_byte_data <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        if reg < 0x00  or  reg > 0xff:
+            raise ValueError (f"i2c_write_byte_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
+        if byte_value < 0x00  or  byte_value > 0xff:
+            raise ValueError (f"i2c_write_byte_data <{self.bus_name}> byte_value expected range 0x00-0xff - Received <{byte_value}>")
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}> reg <0x{reg:0>2x}>:  <{_bytes_to_str(byte_value)}>")
+
+        return self.i2c_write_device(addr, [reg, byte_value], quiet=True)
 
 
     #=====================================================================================
@@ -314,30 +375,53 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`reg` (int)
-- Target device register number/address - range 0x00 to 0xFF
-- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+`reg` (int, range 0x00 to 0xff)
+- Target device register number/address
 
 
 ### Returns
 - On success, returns one byte read from the target device register, e.g., int 0xAA
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
 ### Behaviors and rules
-- This method is implemented by calling pi_i2c class member functions
+- For the smbus api smbus.read_byte_data() is called.
+- For l/rgpio api this method is implemented by calling pi_i2c class member functions
   - `i2c_write_device(addr, [reg])` (write 1 byte to the target register of the device at `addr`), followed by
   - `i2c_read_device(addr, 1)[1][0]` (read 1 byte from the device at `addr`).
 - The resultant i2c bus traffic is:  `S Addr Wr [A] reg [A], S Addr Rd [A] [Data] NA P`.
         """
 
-        self.i2c_write_device(addr, [reg])
-        count, data = self.i2c_read_device(addr, 1)
-        return data[0]
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_read_byte_data <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        if reg < 0x00  or  reg > 0xff:
+            raise ValueError (f"i2c_read_byte_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
+
+        if self.api == 'smbus':
+            try:
+                read_byte = self.smbus_handle.read_byte_data(addr, reg)
+            except Exception as e:
+                raise OSError (f"i2c_read_byte_data <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+        else:   # l/rgpio API
+            i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+            read_byte = self.api.i2c_read_byte_data(i2c_device_handle, reg)
+            # self.i2c_write_device(addr, [reg], quiet=True)
+            # count, data = self.i2c_read_device(addr, 1, quiet=True)
+            # read_byte = data[0]
+
+        # else:   # l/rgpio API
+        #     self.i2c_write_device(addr, [reg], quiet=True)
+        #     count, data = self.i2c_read_device(addr, 1, quiet=True)
+        #     read_byte = data[0]
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>, reg <0x{reg:0>2x}>:  <{_bytes_to_str(read_byte)}>")
+
+        return read_byte
 
 
     #=====================================================================================
@@ -346,40 +430,63 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
     #=====================================================================================
     #=====================================================================================
 
-    def i2c_write_word_data(self, addr, reg, word_val):
+    def i2c_write_word_data(self, addr, reg, word_value, little_endian=True):
         """
-## i2c_write_word_data (addr, reg, word_val) - Write a two-byte word to `reg` of the target device at `addr`
+## i2c_write_word_data (addr, reg, word_value) - Write a two-byte word to `reg` of the target device at `addr`
 
 ***pi_i2c class member function***
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`reg` (int)
-- Target device register number/address - range 0x00 to 0xFF
-- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+`reg` (int, range 0x00 to 0xff)
+- Target device register number/address
 
-`word_val` (ints, range 0 to 0xFFFF)
-- The 2-bytes of data to be written to the device, e.g., 0xABCD
-- Data to be written to the target device register, e.g., [ 0x55, 0xaa ]
-- `word_val` is split into 2 bytes using bit masking.  For a value greater than 0xFFFF the upper bits are discarded.  No error is flagged.
+`word_value` (int, range 0 to 0xFFFF)
+- Data to be written to the target device register, e.g., int 1000
+
+`little_endian` (bool, default True)
+- If True, the first byte written is the LSB, followed by the MSB  (SMBus spec standard)
+- If False, the first byte written is the MSB, followed by the LSB
 
 
 ### Returns
-- On success, returns the length of `bytes_list` (how many bytes were written)
+- On success, returns how many bytes written: 3 (reg + 2 bytes of word_val)
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
 ### Behaviors and rules
-- This method is implemented by calling pi_i2c class member function `i2c_write_device(addr, [reg + low_byte + high_byte])`
+- This method is implemented by calling pi_i2c class member function `i2c_write_device(addr, [reg + low_byte + high_byte])` (with little_endian=True)
 - The resultant i2c bus traffic is `S Addr Wr [A] reg [A] low_byte [A] high_byte [A] P`
+- i2c_smbus_write_word_data / i2c_smbus_read_word_data transfer the DataLow byte as the first byte transferred, while some devices
+(eg, SHT3x and ADC121C) implement the MSB as the first byte transferred.  `little_endian` defaults to True to be consistent with
+the SMBus specification.  If `little_endian` is set False then the MSB is transfer first, followed by the LSB.
         """
 
-        _data = [reg].extend(word_val & 0xff).extend((word_val & 0xff00) >> 8)
-        self.i2c_write_device(addr, _data)
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_write_word_data <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        if reg < 0x00  or  reg > 0xff:
+            raise ValueError (f"i2c_write_word_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
+        if word_value < 0x0000  or  word_value > 0xffff:
+            raise ValueError (f"i2c_write_word_data <{self.bus_name}> word_val expected range 0x0000-0xffff - Received <{word_value}>")
+        if not isinstance(little_endian, bool):
+            raise ValueError (f"i2c_write_word_data <{self.bus_name}> little_endian expected to be bool - Received <{little_endian}>")
+
+        if little_endian:
+            b0 = word_value & 0xff
+            b1 = (word_value >> 8) & 0xff
+        else:
+            b0 = (word_value >> 8) & 0xff
+            b1 = word_value & 0xff
+        bytes_list = [reg, b0, b1]
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}> (reg <0x{reg:0>2x}>):  <{_bytes_to_str(bytes_list)}> / <{word_value}>")
+
+        return self.i2c_write_device(addr, bytes_list, quiet=True)
 
 
     #=====================================================================================
@@ -388,7 +495,7 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
     #=====================================================================================
     #=====================================================================================
 
-    def i2c_read_word_data(self, addr, reg):
+    def i2c_read_word_data(self, addr, reg, little_endian=True):
         """
 ## i2c_read_word_data (addr, reg) - Read a two-byte word from `reg` of the target device at `addr`
 
@@ -396,30 +503,66 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`reg` (int)
-- Target device register number/address - range 0x00 to 0xFF
-- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+`reg` (int, range 0x00 to 0xff)
+- Target device register number/address
+
+`little_endian` (bool, default True)
+- If True, the first byte written is the LSB, followed by the MSB  (SMBus spec standard)
+- If False, the first byte written is the MSB, followed by the LSB
 
 
 ### Returns
-- On success, returns one composite 16-bit int value read from the target device register, e.g., int 0xAA55
+- On success, returns one 16-bit int value read from the target device register, e.g., int 0xAA55
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
 ### Behaviors and rules
-- This method is implemented by calling pi_i2c class member functions
+- For the smbus api smbus.read_word_data() is called.
+- For l/rgpio api this method is implemented by calling pi_i2c class member functions
   - `i2c_write_device(addr, [reg])` (write 1 byte to the target register of the device at `addr`), followed by
-  - `i2c_read_device(addr, 2)[1][0]` (read 1 byte from the device at `addr`).
+  - `i2c_read_device(addr, 2)` (read 2 bytes from the device at `addr`).
 - The resultant i2c bus traffic is:  `S Addr Wr [A] reg [A], S Addr Rd [A] [Byte_MSB] [A] [Byte_LSB] NA P`.
+- i2c_smbus_write_word_data / i2c_smbus_read_word_data transfer the DataLow byte as the first byte transferred, while some devices
+(eg, SHT3x and ADC121C) implement the MSB as the first byte transferred.  `little_endian` defaults to True to be consistent with
+the SMBus specification.  If `little_endian` is set False then the MSB is transfer first, followed by the LSB.
         """
 
-        self.i2c_write_device(addr, [reg])
-        count, data = self.i2c_read_device(addr, 2)
-        return (data[0] << 8 | data[1])
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_read_word_data <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        if reg < 0x00  or  reg > 0xff:
+            raise ValueError (f"i2c_read_word_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
+        if not isinstance(little_endian, bool):
+            raise ValueError (f"i2c_read_word_data <{self.bus_name}> little_endian expected to be bool - Received <{little_endian}>")
+
+        if self.api == 'smbus':
+            try:
+                word = self.smbus_handle.read_word_data(addr, reg)
+            except Exception as e:
+                raise OSError (f"i2c_read_word_data <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+            if not little_endian:
+                lsB = (word >> 8) & 0xff
+                msB = word & 0xff
+                word = msB << 8 | lsB
+        else:   # l/rgpio API
+            self.i2c_write_device(addr, [reg], quiet=True)
+            count, bytes_list = self.i2c_read_device(addr, 2, quiet=True)
+
+            if little_endian:
+                msB = bytes_list[1]
+                lsB = bytes_list[0]
+            else:
+                msB = bytes_list[0]
+                lsB = bytes_list[1]
+            word = msB << 8 | lsB
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> reg <0x{reg:0>2x}>:  <0x{word:0>4x}> / <{word}>")
+
+        return (word)
 
 
     #=====================================================================================
@@ -436,22 +579,20 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`reg` (int)
-- Target device register number/address - range 0x00 to 0xFF
-- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+`reg` (int, range 0x00 to 0xff)
+- Target device register number/address
 
 `bytes_list` (list of ints, length 1 to 32)
 - Data to be written to the target device register, e.g., [ 0x55, 0xaa ]
-- The value of each byte is checked to be an int in the range of 0x00 to 0xFF
+- Minimal data validity checking - some invalid data may result in a write failure exception
 
 
 ### Returns
-- On success, returns the length of `bytes_list` (how many bytes were written)
-- Raises ValueError if each data item is not an int in the range of 0x00 to 0xFF
+- On success, returns how many bytes written: length of bytes_list + 1 (reg)
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
@@ -460,8 +601,32 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 - The resultant i2c bus traffic is `S Addr Wr [A] reg [A] bytes_list0 [A] bytes_list1 [A] ... [A] bytes_listN [NA] P`.
         """
 
-        _data = [reg].extend(bytes_list)
-        self.i2c_write_device(addr, _data)
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_write_i2c_block_data <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        if reg < 0x00  or  reg > 0xff:
+            raise ValueError (f"i2c_write_i2c_block_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
+        if not isinstance(bytes_list, list)  or  len(bytes_list) == 0:
+            raise ValueError (f"i2c_write_i2c_block_data <{self.bus_name}> Illegal bytes_list - Received <{bytes_list}>")
+
+        _data = [reg, *bytes_list]
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}> (reg <0x{reg:0>2x}>):  <{_bytes_to_str(_data)}>")
+
+        if self.api == 'smbus':
+            self.smbus_handle.write_i2c_block_data(addr, reg, bytes_list)
+            return len(_data)
+            # self.smbus_handle.write_block_data(addr, reg, bytes_list)
+            # return 
+        else:
+            i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+            self.api.i2c_write_i2c_block_data(i2c_device_handle, reg, bytes_list)
+            return len(_data)
+
+            # return self.i2c_write_device(addr, _data, quiet=True)
+
+
+        # return self.i2c_write_device(addr, _data, quiet=True)
 
 
     #=====================================================================================
@@ -470,7 +635,7 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
     #=====================================================================================
     #=====================================================================================
 
-    def i2c_read_i2c_block_data(self, addr, reg, count):
+    def i2c_read_i2c_block_data(self, addr, reg, read_byte_count):
         """
 ## i2c_read_i2c_block_data (addr, reg, count) - Read `count` bytes from `reg` of the target device at `addr`
 
@@ -478,20 +643,19 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 
 
 ### Args
-`addr` (int)
-- i2c address of target device - range 0x00 to 0x7F
-- No validity checks in order to minimize overhead - the caller should confirm address validity
+`addr` (int, range 0x00 to 0x7F)
+- i2c address of target device
 
-`reg` (int)
-- Target device register number/address - range 0x00 to 0xFF
-- No validity checks in order to minimize overhead - the caller should confirm the register number/address validity
+`reg` (int, range 0x00 to 0xff)
+- Target device register number/address
 
-`count` (int)
-- Number of bytes to read - >= 1
+`read_byte_count` (int, range 1 to 32)
+- Number of bytes to read from the target device
 
 
 ### Returns
 - On success, returns a tuple `(actual_read_count, [bytes_list])`, e.g., `(3, [0xaa, 0x5a, 0x55])`
+- Raises ValueError for invalid args
 - On fail, raises exception (actually raised by underlying `api` call, e.g., I2C IO error, OSError, etc.).
 
 
@@ -502,9 +666,27 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
 - The resultant i2c bus traffic is:  `S Addr Wr [A] reg [A], S Addr Rd [A] [Byte_0] [A] [Byte_1] [A] [Byte_N] NA P`.
         """
 
-        self.i2c_write_device(addr, [reg])
-        rd_count, data = self.i2c_read_device(addr, count)
-        return [rd_count, data]
+        if addr < 0x00  or  addr > 0x7f:
+            raise ValueError (f"i2c_read_i2c_block_data <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        if reg < 0x00  or  reg > 0xff:
+            raise ValueError (f"i2c_read_i2c_block_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
+        if read_byte_count < 1  or  read_byte_count > 32:
+            raise ValueError (f"i2c_read_i2c_block_data <{self.bus_name}> read_byte_count expected range 1-32 - Received <{read_byte_count}>")
+
+        if self.api == 'smbus':
+            try:
+                bytes_list = self.smbus_handle.read_i2c_block_data(addr, reg, read_byte_count)
+                rd_count = read_byte_count
+            except Exception as e:
+                raise OSError (f"i2c_read_i2c_block_data <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+        else:   # l/rgpio API
+            self.i2c_write_device(addr, [reg], quiet=True)
+            rd_count, bytes_list = self.i2c_read_device(addr, read_byte_count, quiet=True)
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>, reg <0x{reg:0>2x}>:  {rd_count} bytes / <{_bytes_to_str(bytes_list)}>")
+
+        return (rd_count, bytes_list)
 
 
     #=====================================================================================

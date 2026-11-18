@@ -5,7 +5,7 @@ HTU21D Temperature/RH sensor library for Raspberry Pi
 #==========================================================
 #
 #  Chris Nelson, Copyright 2022-2026
-#   
+#
 #==========================================================
 
 import time
