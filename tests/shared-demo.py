@@ -553,50 +553,225 @@ if __name__ == '__main__':
                 i2c_bus_rgpio_h.i2c_write_word_data, 0x7f, 0xaa, 500, 0x55)
 
 
+    #-------------------------------------------------------------------------
+    # Tests for inaccessible exceptions - smbus
+
+    if cli_args.host == HOST_DEF:
+        logging.info (f"------------------- setups for the following test <14*> -------------------")
+        i2c_bus_smbus_h.i2c_write_device (PCA9548_RESBD['addr'], [0x00])
+
+
+    if check_tnum('14a'):
+        dotest ("i2c_write_device inaccessible exception - smbus api",
+                "OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_write_device, 0x75, [1])
+
+    if check_tnum('14b'):
+        dotest ("i2c_read_device inaccessible exception - smbus api",
+                "OSError: i2c_read_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_read_device, 0x75, 1)
+
+    if check_tnum('14c'):
+        dotest ("i2c_write_byte inaccessible exception - smbus api",
+                "OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_write_byte, 0x75, 1)
+
+    if check_tnum('14d'):
+        dotest ("i2c_read_byte inaccessible exception - smbus api",
+                "OSError: i2c_read_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_read_byte, 0x75)
+
+    if check_tnum('14e'):
+        dotest ("i2c_write_byte_data inaccessible exception - smbus api",
+                "OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_write_byte_data, 0x75, 1, 1)
+
+    if check_tnum('14f'):
+        dotest ("i2c_read_byte_data inaccessible exception - smbus api",
+                "OSError: i2c_read_byte_data <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 121] Remote I/O error",
+                i2c_bus_smbus_h.i2c_read_byte_data, 0x75, 1)
+
+    if check_tnum('14g'):
+        dotest ("i2c_write_word_data inaccessible exception - smbus api",
+                "OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_write_word_data, 0x75, 1, 1)
+
+    if check_tnum('14h'):
+        dotest ("i2c_read_word_data inaccessible exception - smbus api",
+                "OSError: i2c_read_word_data <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_read_word_data, 0x75, 1)
+
+    if check_tnum('14i'):
+        dotest ("i2c_write_i2c_block_data inaccessible exception - smbus api",
+                "OSError: i2c_write_i2c_block_data <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error",
+                i2c_bus_smbus_h.i2c_write_i2c_block_data, 0x75, 1, [1])
+
+    if check_tnum('14j'):
+        dotest ("i2c_read_i2c_block_data inaccessible exception - smbus api",
+                "OSError: i2c_read_i2c_block_data <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 121] Remote I/O error",
+                i2c_bus_smbus_h.i2c_read_i2c_block_data, 0x75, 1, 1)
+
+
+    #-------------------------------------------------------------------------
+    # Tests for inaccessible exceptions - lgpio
+
+    if cli_args.host == HOST_DEF:
+        logging.info (f"------------------- setups for the following test <15*> -------------------")
+        i2c_bus_lgpio_h.i2c_write_device (PCA9548_RESBD['addr'], [0x00])
+
+
+    if check_tnum('15a'):
+        dotest ("i2c_write_device inaccessible exception - lgpio api",
+                "OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_lgpio_h.i2c_write_device, 0x75, [1])
+
+    if check_tnum('15b'):
+        dotest ("i2c_read_device inaccessible exception - lgpio api",
+                "OSError: i2c_read_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'",
+                i2c_bus_lgpio_h.i2c_read_device, 0x75, 1)
+
+    if check_tnum('15c'):
+        dotest ("i2c_write_byte inaccessible exception - lgpio api",
+                "OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_lgpio_h.i2c_write_byte, 0x75, 1)
+
+    if check_tnum('15d'):
+        dotest ("i2c_read_byte inaccessible exception - lgpio api",
+                "OSError: i2c_read_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'",
+                i2c_bus_lgpio_h.i2c_read_byte, 0x75)
+
+    if check_tnum('15e'):
+        dotest ("i2c_write_byte_data inaccessible exception - lgpio api",
+                "OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_lgpio_h.i2c_write_byte_data, 0x75, 1, 1)
+
+    if check_tnum('15f'):
+        dotest ("i2c_read_byte_data inaccessible exception - lgpio api",
+                "OSError: i2c_read_byte_data <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'",
+                i2c_bus_lgpio_h.i2c_read_byte_data, 0x75, 1)
+
+    if check_tnum('15g'):
+        dotest ("i2c_write_word_data inaccessible exception - lgpio api",
+                "OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_lgpio_h.i2c_write_word_data, 0x75, 1, 1)
+
+    if check_tnum('15h'):
+        dotest ("i2c_read_word_data inaccessible exception - lgpio api",
+                "OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_lgpio_h.i2c_read_word_data, 0x75, 1)
+
+    if check_tnum('15i'):
+        dotest ("i2c_write_i2c_block_data inaccessible exception - lgpio api",
+                "OSError: i2c_write_i2c_block_data <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_lgpio_h.i2c_write_i2c_block_data, 0x75, 1, [1])
+
+    if check_tnum('15j'):
+        dotest ("i2c_read_i2c_block_data inaccessible exception - lgpio api",
+                "OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_lgpio_h.i2c_read_i2c_block_data, 0x75, 1, 1)
+
+
+    #-------------------------------------------------------------------------
+    # Tests for inaccessible exceptions - rgpio
+
+    logging.info (f"------------------- setups for the following test <16*> -------------------")
+    i2c_bus_rgpio_h.i2c_write_device (PCA9548_RESBD['addr'], [0x00])
+
+
+    if check_tnum('16a', rgpio_test=True):
+        dotest ("i2c_write_device inaccessible exception - rgpio api",
+                "OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_rgpio_h.i2c_write_device, 0x75, [1])
+
+    if check_tnum('16b', rgpio_test=True):
+        dotest ("i2c_read_device inaccessible exception - rgpio api",
+                "OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'",
+                i2c_bus_rgpio_h.i2c_read_device, 0x75, 1)
+
+    if check_tnum('16c', rgpio_test=True):
+        dotest ("i2c_write_byte inaccessible exception - rgpio api",
+                "OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_rgpio_h.i2c_write_byte, 0x75, 1)
+
+    if check_tnum('16d', rgpio_test=True):
+        dotest ("i2c_read_byte inaccessible exception - rgpio api",
+                "OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'",
+                i2c_bus_rgpio_h.i2c_read_byte, 0x75)
+
+    if check_tnum('16e', rgpio_test=True):
+        dotest ("i2c_write_byte_data inaccessible exception - rgpio api",
+                "OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_rgpio_h.i2c_write_byte_data, 0x75, 1, 1)
+
+    if check_tnum('16f', rgpio_test=True):
+        dotest ("i2c_read_byte_data inaccessible exception - rgpio api",
+                "OSError: i2c_read_byte_data <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'",
+                i2c_bus_rgpio_h.i2c_read_byte_data, 0x75, 1)
+
+    if check_tnum('16g', rgpio_test=True):
+        dotest ("i2c_write_word_data inaccessible exception - rgpio api",
+                "OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_rgpio_h.i2c_write_word_data, 0x75, 1, 1)
+
+    if check_tnum('16h', rgpio_test=True):
+        dotest ("i2c_read_word_data inaccessible exception - rgpio api",
+                "OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_rgpio_h.i2c_read_word_data, 0x75, 1)
+
+    if check_tnum('16i', rgpio_test=True):
+        dotest ("i2c_write_i2c_block_data inaccessible exception - rgpio api",
+                "OSError: i2c_write_i2c_block_data <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_rgpio_h.i2c_write_i2c_block_data, 0x75, 1, [1])
+
+    if check_tnum('16j', rgpio_test=True):
+        dotest ("i2c_read_i2c_block_data inaccessible exception - rgpio api",
+                "OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'",
+                i2c_bus_rgpio_h.i2c_read_i2c_block_data, 0x75, 1, 1)
+
 
     #-------------------------------------------------------------------------
     # Temperature functions
 
-    if check_tnum('15a'):
+    if check_tnum('20a'):
         dotest ("CtoF", "77.0", CtoF, 25)
 
 
-    if check_tnum('15b'):
+    if check_tnum('20b'):
         dotest ("FtoC", "62.22222222222222", FtoC, 144)
 
 
-    if check_tnum('15c'):
+    if check_tnum('20c'):
         dotest ("CtoK", "298.15", CtoK, 25)
 
 
-    if check_tnum('15d'):
+    if check_tnum('20d'):
         dotest ("KtoC", "26.350000000000023", KtoC, 299.5)
 
 
-    if check_tnum('15e'):
+    if check_tnum('20e'):
         dotest ("calculate_dew_point return C", "13.851583599891661", calculate_dew_point, 25.0, 50.0)
 
 
-    if check_tnum('15f'):
+    if check_tnum('20f'):
         def func():
             return CtoF(calculate_dew_point(25, 50))
         dotest ("calculate_dew_point, return F", "56.93285047980499", func)
 
 
-    if check_tnum('15m'):
+    if check_tnum('20m'):
         dotest ("CtoF arg error str", "TypeError: can't multiply sequence by non-int of type 'float'", CtoF, '25')
 
 
-    if check_tnum('15n'):
+    if check_tnum('20n'):
         dotest ("CtoF arg error list", "TypeError: can't multiply sequence by non-int of type 'float'", CtoF, [25])
 
 
-    if check_tnum('15o'):
+    if check_tnum('20o'):
         dotest ("calculate_dew_point invalid tempC", "TypeError: can't multiply sequence by non-int of type 'float'",
                 calculate_dew_point, [25], 50)
 
 
-    if check_tnum('15p'):
+    if check_tnum('20p'):
         dotest ("calculate_dew_point invalid RH", "TypeError: can't multiply sequence by non-int of type 'float'",
                 calculate_dew_point, 25, '50')
 

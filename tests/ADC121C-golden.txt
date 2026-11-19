@@ -6,61 +6,61 @@
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_rgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
                             PCA9548.__init__                       -    DEBUG:  <PCA9548_Res> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x71>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                             PCA9548.__init__                       -    DEBUG:  <PCA9548_Irr> New PCA9548 device defined at addr <0x75> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.initialize                     -    DEBUG:  <MCP23008_IO> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x00>:  <0xf0>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x00>:  <0xf0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x01>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x03>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x04>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x05>:  <0x20>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x06>:  <0xf0>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x06>:  <0xf0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x07>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x08>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x09>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x0a>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.registers_dump                 -    DEBUG:  <MCP23008_IO> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xf0>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0xf0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x20>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0xf0>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0xf0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0xf0>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0xf0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x00>
                            MCP23008.__init__                       -    DEBUG:  <MCP23008_IO> initialized registers:
   IODIR   :  Init value: 0b11110000, Cached value: 0b11110000, Read value: 0b11110000
   IPOL    :  Init value: 0b00000000, Cached value: 0b00000000, Read value: 0b00000000
@@ -75,31 +75,31 @@
   OLAT    :  Init value: 0b00000000, Cached value: 0b00000000, Read value: 0b00000000
                            MCP23008.__init__                       -    DEBUG:  <MCP23008_IO> New MCP23008 device defined at addr <0x20> using api <l/rgpio> on i2c bus <1>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_50> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                             ADC121C.__init__                       -    DEBUG:  <ADC121C_50> New ADC121C device defined at addr <0x50> using api <smbus> on i2c bus <1>
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x51> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x51> reg <0x02>:  <0x00>
                             ADC121C.__init__                       -    DEBUG:  <ADC121C_51> New ADC121C device defined at addr <0x51> using api <smbus> on i2c bus <1>
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_50> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.__init__                       -    DEBUG:  <ADC121C_50> New ADC121C device defined at addr <0x50> using api <l/rgpio> on i2c bus <1>
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.__init__                       -    DEBUG:  <ADC121C_51> New ADC121C device defined at addr <0x51> using api <l/rgpio> on i2c bus <1>
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_50> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
                             ADC121C.__init__                       -    DEBUG:  <ADC121C_50> New ADC121C device defined at addr <0x50> using api <l/rgpio> on i2c bus <1>
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x51> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x51> for bus handle <i2c_bus_rgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x51> for bus handle <i2c_bus_rgpio_h> 
                             ADC121C.__init__                       -    DEBUG:  <ADC121C_51> New ADC121C device defined at addr <0x51> using api <l/rgpio> on i2c bus <1>
@@ -110,11 +110,11 @@ Test 1a - read_conversion_result smbus api
   GIVEN:      (), {}
   EXPECT:     (0, voltage value)
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50>:  <[ 0x00 ]>
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x08 0x0e ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x08 0x0e) = <2.114V>, Alert flag <0>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>:  <[ 0x00 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>:  2 bytes / <[ 0x08 0x05 ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x08 0x05) = <2.105V>, Alert flag <0>
                        ADC121C-demo.dotest                         -  WARNING:  
-  RETURNED:   (0, 2.11435546875)
+  RETURNED:   (0, 2.105126953125)
                        ADC121C-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -122,13 +122,13 @@ Test 1b - read_conversion_result lgpio api
   GIVEN:      (), {}
   EXPECT:     (0, voltage value)
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x07 0xfe ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  2 bytes / <[ 0x07 0xff ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xff) = <2.099V>, Alert flag <0>
                        ADC121C-demo.dotest                         -  WARNING:  
-  RETURNED:   (0, 2.09794921875)
+  RETURNED:   (0, 2.098974609375)
                        ADC121C-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -136,13 +136,13 @@ Test 1c - read_conversion_result rgpio api
   GIVEN:      (), {}
   EXPECT:     (0, voltage value)
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x50>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x07 0xfe ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50>:  2 bytes / <[ 0x07 0xfd ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfd) = <2.097V>, Alert flag <0>
                        ADC121C-demo.dotest                         -  WARNING:  
-  RETURNED:   (0, 2.09794921875)
+  RETURNED:   (0, 2.096923828125)
                        ADC121C-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -150,47 +150,47 @@ Test 1d - read_conversion_result without redundant write register select
   GIVEN:      (), {}
   EXPECT:     (0, voltage value)
                             ADC121C.write_vhigh_alert_limit        -    DEBUG:  <ADC121C_50> ***** write_vhigh_alert_limit() <4.100V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x04>):  <[ 0x04 0x0f 0x9d ]> / <3997>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x04>):  <[ 0x04 0x0f 0x9d ]> / <3997>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_vlow_alert_limit         -    DEBUG:  <ADC121C_50> ***** write_vlow_alert_limit() <0.000V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x03>):  <[ 0x03 0x00 0x00 ]> / <0>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x03>):  <[ 0x03 0x00 0x00 ]> / <0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_alert_hysteresis         -    DEBUG:  <ADC121C_50> ***** write_alert_hysteresis() <0.000V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x05>):  <[ 0x05 0x00 0x00 ]> / <0>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x05>):  <[ 0x05 0x00 0x00 ]> / <0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_alert_status             -    DEBUG:  <ADC121C_50> ***** write_alert_status() <0b00000011>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> reg <0x01>:  <0x03>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x01>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_50> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_50> over_range_alert: <0>, under_range_alert: <0>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x07 0xfe ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  2 bytes / <[ 0x07 0xfd ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfd) = <2.097V>, Alert flag <0>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> ***** read_conversion_result()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x07 0xfe ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  2 bytes / <[ 0x07 0xfd ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfd) = <2.097V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_50> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_50> over_range_alert: <0>, under_range_alert: <0>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x08 0x02 ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x08 0x02) = <2.102V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  2 bytes / <[ 0x07 0xfe ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> ***** read_conversion_result()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x07 0xf5 ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xf5) = <2.089V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  2 bytes / <[ 0x07 0xf9 ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_50> Conversion result:  (0x07 0xf9) = <2.093V>, Alert flag <0>
                        ADC121C-demo.dotest                         -  WARNING:  
-  RETURNED:   (0, 2.088720703125)
+  RETURNED:   (0, 2.092822265625)
                        ADC121C-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -198,16 +198,16 @@ Test 1e - lgpio mode exercise all apis
   GIVEN:      (), {}
   EXPECT:     None
                             ADC121C.write_config                   -    DEBUG:  <ADC_lp> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.__init__                       -    DEBUG:  <ADC_lp> New ADC121C device defined at addr <0x50> using api <l/rgpio> on i2c bus <1>
                             ADC121C.write_config                   -    DEBUG:  <ADC_lp> ***** write_config() <0b00001100>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> reg <0x02>:  <0x0c>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x02>:  <0x0c>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                             ADC121C.read_config                    -    DEBUG:  <ADC_lp> ***** read_config()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>, reg <0x02>:  <0x0c>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>, reg <0x02>:  <0x0c>
                             ADC121C.read_config                    -    DEBUG:  <ADC_lp> configuration register <0b00001100> settings:
   cycle_time:     <0b000>
   alert_hold:     <0>
@@ -216,90 +216,90 @@ Test 1e - lgpio mode exercise all apis
   polarity:       <0>
 12
                             ADC121C.write_vlow_alert_limit         -    DEBUG:  <ADC_lp> ***** write_vlow_alert_limit() <3.100V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x03>):  <[ 0x03 0x0b 0xcf ]> / <3023>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x03>):  <[ 0x03 0x0b 0xcf ]> / <3023>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC_lp> ***** read_vlow_alert_limit()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50> reg <0x03>:  <0x0bcf> / <3023>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x03>:  <0x0bcf> / <3023>
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC_lp> VLow limit:  <3.100V>
 3.099755859375
                             ADC121C.write_vhigh_alert_limit        -    DEBUG:  <ADC_lp> ***** write_vhigh_alert_limit() <1.100V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x04>):  <[ 0x04 0x04 0x2f ]> / <1071>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x04>):  <[ 0x04 0x04 0x2f ]> / <1071>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC_lp> ***** read_vhigh_alert_limit()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50> reg <0x04>:  <0x042f> / <1071>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x04>:  <0x042f> / <1071>
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC_lp> VHigh limit:  <1.098V>
 1.098193359375
                             ADC121C.write_alert_hysteresis         -    DEBUG:  <ADC_lp> ***** write_alert_hysteresis() <0.200V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x05>):  <[ 0x05 0x00 0xc3 ]> / <195>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x05>):  <[ 0x05 0x00 0xc3 ]> / <195>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC_lp> ***** read_alert_hysteresis()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50> reg <0x05>:  <0x00c3> / <195>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x05>:  <0x00c3> / <195>
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC_lp> Vhyst value:  <0.200V>
 0.199951171875
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC_lp> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x07 0xfd ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC_lp> Conversion result:  (0x07 0xfd) = <2.097V>, Alert flag <0>
-(0, 2.096923828125)
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>:  2 bytes / <[ 0x07 0xff ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC_lp> Conversion result:  (0x07 0xff) = <2.099V>, Alert flag <0>
+(0, 2.098974609375)
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_lp> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>, reg <0x01>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>, reg <0x01>:  <0x03>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_lp> over_range_alert: <1>, under_range_alert: <1>
 (1, 1)
                             ADC121C.write_alert_status             -    DEBUG:  <ADC_lp> ***** write_alert_status() <0b00000011>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> reg <0x01>:  <0x03>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x01>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_lp> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_lp> over_range_alert: <0>, under_range_alert: <0>
 (0, 0)
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC_lp> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50> reg <0x07>:  <0x080e> / <2062>
-                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC_lp> Vmax value:  <2.114V>
-2.11435546875
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x07>:  <0x084d> / <2125>
+                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC_lp> Vmax value:  <2.179V>
+2.178955078125
                             ADC121C.write_highest_conversion       -    DEBUG:  <ADC_lp> ***** write_highest_conversion() <0.000V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC_lp> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50> reg <0x07>:  <0x0000> / <0>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x07>:  <0x0000> / <0>
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC_lp> Vmax value:  <0.000V>
 0.0
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_lp> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50> reg <0x06>:  <0x07e0> / <2016>
-                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_lp> Vmin value:  <2.067V>
-2.0671875
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x06>:  <0x0000> / <0>
+                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_lp> Vmin value:  <0.000V>
+0.0
                             ADC121C.write_lowest_conversion        -    DEBUG:  <ADC_lp> ***** write_lowest_conversion()  code <code 0x0fff>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_lp> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50> reg <0x06>:  <0x0fff> / <4095>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x06>:  <0x0fff> / <4095>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_lp> Vmin value:  <4.199V>
 4.198974609375
                             ADC121C.write_config                   -    DEBUG:  <ADC_lp> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
 0
                        ADC121C-demo.dotest                         -  WARNING:  
@@ -311,13 +311,13 @@ Test 1f - smbus mode exercise all apis
   GIVEN:      (), {}
   EXPECT:     None
                             ADC121C.write_config                   -    DEBUG:  <ADC_sm> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                             ADC121C.__init__                       -    DEBUG:  <ADC_sm> New ADC121C device defined at addr <0x50> using api <smbus> on i2c bus <1>
                             ADC121C.write_config                   -    DEBUG:  <ADC_sm> ***** write_config() <0b00001000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x08>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x08>
 0
                             ADC121C.read_config                    -    DEBUG:  <ADC_sm> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0x08>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0x08>
                             ADC121C.read_config                    -    DEBUG:  <ADC_sm> configuration register <0b00001000> settings:
   cycle_time:     <0b000>
   alert_hold:     <0>
@@ -326,66 +326,66 @@ Test 1f - smbus mode exercise all apis
   polarity:       <0>
 8
                             ADC121C.write_vlow_alert_limit         -    DEBUG:  <ADC_sm> ***** write_vlow_alert_limit() <3.100V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> (reg <0x03>):  <[ 0x03 0x0b 0xcf ]> / <3023>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> (reg <0x03>):  <[ 0x03 0x0b 0xcf ]> / <3023>
 0
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC_sm> ***** read_vlow_alert_limit()
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50> reg <0x03>:  <0x0bcf> / <3023>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x03>:  <0x0bcf> / <3023>
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC_sm> VLow limit:  <3.100V>
 3.099755859375
                             ADC121C.write_vhigh_alert_limit        -    DEBUG:  <ADC_sm> ***** write_vhigh_alert_limit() <1.100V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> (reg <0x04>):  <[ 0x04 0x04 0x2f ]> / <1071>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> (reg <0x04>):  <[ 0x04 0x04 0x2f ]> / <1071>
 0
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC_sm> ***** read_vhigh_alert_limit()
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50> reg <0x04>:  <0x042f> / <1071>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x04>:  <0x042f> / <1071>
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC_sm> VHigh limit:  <1.098V>
 1.098193359375
                             ADC121C.write_alert_hysteresis         -    DEBUG:  <ADC_sm> ***** write_alert_hysteresis() <0.200V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> (reg <0x05>):  <[ 0x05 0x00 0xc3 ]> / <195>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> (reg <0x05>):  <[ 0x05 0x00 0xc3 ]> / <195>
 0
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC_sm> ***** read_alert_hysteresis()
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50> reg <0x05>:  <0x00c3> / <195>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x05>:  <0x00c3> / <195>
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC_sm> Vhyst value:  <0.200V>
 0.199951171875
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC_sm> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50>:  <[ 0x00 ]>
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>:  2 bytes / <[ 0x07 0xff ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC_sm> Conversion result:  (0x07 0xff) = <2.099V>, Alert flag <0>
-(0, 2.098974609375)
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>:  <[ 0x00 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>:  2 bytes / <[ 0x08 0x00 ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC_sm> Conversion result:  (0x08 0x00) = <2.100V>, Alert flag <0>
+(0, 2.1)
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_sm> ***** read_alert_status()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x01>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x01>:  <0x03>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_sm> over_range_alert: <1>, under_range_alert: <1>
 (1, 1)
                             ADC121C.write_alert_status             -    DEBUG:  <ADC_sm> ***** write_alert_status() <0b00000011>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x01>:  <0x03>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x01>:  <0x03>
 0
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_sm> ***** read_alert_status()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC_sm> over_range_alert: <0>, under_range_alert: <0>
 (0, 0)
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC_sm> ***** read_highest_conversion()
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50> reg <0x07>:  <0x07ff> / <2047>
-                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC_sm> Vmax value:  <2.099V>
-2.098974609375
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x07>:  <0x0800> / <2048>
+                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC_sm> Vmax value:  <2.100V>
+2.1
                             ADC121C.write_highest_conversion       -    DEBUG:  <ADC_sm> ***** write_highest_conversion() <0.000V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
 0
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC_sm> ***** read_highest_conversion()
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50> reg <0x07>:  <0x0000> / <0>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x07>:  <0x0000> / <0>
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC_sm> Vmax value:  <0.000V>
 0.0
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_sm> ***** read_lowest_conversion()
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50> reg <0x06>:  <0x07ff> / <2047>
-                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_sm> Vmin value:  <2.099V>
-2.098974609375
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x06>:  <0x0800> / <2048>
+                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_sm> Vmin value:  <2.100V>
+2.1
                             ADC121C.write_lowest_conversion        -    DEBUG:  <ADC_sm> ***** write_lowest_conversion()  code <code 0x0fff>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
 0
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_sm> ***** read_lowest_conversion()
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50> reg <0x06>:  <0x0fff> / <4095>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x06>:  <0x0fff> / <4095>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC_sm> Vmin value:  <4.199V>
 4.198974609375
                             ADC121C.write_config                   -    DEBUG:  <ADC_sm> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
 0
                        ADC121C-demo.dotest                         -  WARNING:  
   RETURNED:   None
@@ -396,35 +396,35 @@ Test 2a - demo low limit alert and recover
   GIVEN:      (), {}
   EXPECT:     (0, voltage value)
                             ADC121C.write_vlow_alert_limit         -    DEBUG:  <ADC121C_51> ***** write_vlow_alert_limit() <1.500V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x03>):  <[ 0x03 0x05 0xb6 ]> / <1462>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x03>):  <[ 0x03 0x05 0xb6 ]> / <1462>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC121C_51> ***** read_vlow_alert_limit()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x03>:  <0x05b6> / <1462>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x03>:  <0x05b6> / <1462>
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC121C_51> VLow limit:  <1.499V>
                             ADC121C.write_vhigh_alert_limit        -    DEBUG:  <ADC121C_51> ***** write_vhigh_alert_limit() <4.200V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x04>):  <[ 0x04 0x0f 0xff ]> / <4095>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x04>):  <[ 0x04 0x0f 0xff ]> / <4095>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC121C_51> ***** read_vhigh_alert_limit()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x04>:  <0x0fff> / <4095>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x04>:  <0x0fff> / <4095>
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC121C_51> VHigh limit:  <4.199V>
                             ADC121C.write_alert_hysteresis         -    DEBUG:  <ADC121C_51> ***** write_alert_hysteresis() <0.700V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x05>):  <[ 0x05 0x02 0xaa ]> / <682>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x05>):  <[ 0x05 0x02 0xaa ]> / <682>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC121C_51> ***** read_alert_hysteresis()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x05>:  <0x02aa> / <682>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x05>:  <0x02aa> / <682>
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC121C_51> Vhyst value:  <0.699V>
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b11101000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0xe8>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0xe8>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> ***** read_config()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x02>:  <0xe8>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x02>:  <0xe8>
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> configuration register <0b11101000> settings:
   cycle_time:     <0b111>
   alert_hold:     <0>
@@ -432,118 +432,118 @@ Test 2a - demo low limit alert and recover
   alert_pin_en:   <0>
   polarity:       <0>
                             ADC121C.write_alert_status             -    DEBUG:  <ADC121C_51> ***** write_alert_status() <0b00000011>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x01>:  <0x03>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x01>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                        ADC121C-demo.func                           -     INFO:  
 Initial state.  VIN = ~2.1V.  No alerts.
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xe7 ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xe7) = <2.074V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x08 0x18 ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x08 0x18) = <2.125V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Enable pulldown.  VIN = ~1.4V.  Low alert.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x02 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000010>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x85 0x55 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x85 0x55 ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x85 0x55) = <1.400V>, Alert flag <1>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x01>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x01>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <1>
                        ADC121C-demo.func                           -     INFO:  
 Disable pulldown.  VIN = ~2.1V.  Still in low alert due to hysteresis 0.7V.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000000>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x87 0xfd ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x87 0xfd ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x87 0xfd) = <2.097V>, Alert flag <1>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x01>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x01>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <1>
                        ADC121C-demo.func                           -     INFO:  
 Enable pullup.  VIN = ~2.8V.  Low alert clears.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x04 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x04 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000100>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x0a 0xa8 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x0a 0xa8 ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x0a 0xa8) = <2.797V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Disable pullup.  VIN = ~2.1V.  No alert.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000000>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xff ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xff) = <2.099V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xfc ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xfc) = <2.096V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Stop Auto Conversion
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xff ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xff ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xff) = <2.099V>, Alert flag <0>
                        ADC121C-demo.dotest                         -  WARNING:  
   RETURNED:   (0, 2.098974609375)
@@ -554,35 +554,35 @@ Test 2b - demo high limit alert and recover
   GIVEN:      (), {}
   EXPECT:     (0, voltage value)
                             ADC121C.write_vlow_alert_limit         -    DEBUG:  <ADC121C_51> ***** write_vlow_alert_limit() <0.000V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x03>):  <[ 0x03 0x00 0x00 ]> / <0>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x03>):  <[ 0x03 0x00 0x00 ]> / <0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC121C_51> ***** read_vlow_alert_limit()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x03>:  <0x0000> / <0>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x03>:  <0x0000> / <0>
                             ADC121C.read_vlow_alert_limit          -    DEBUG:  <ADC121C_51> VLow limit:  <0.000V>
                             ADC121C.write_vhigh_alert_limit        -    DEBUG:  <ADC121C_51> ***** write_vhigh_alert_limit() <2.700V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x04>):  <[ 0x04 0x0a 0x48 ]> / <2632>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x04>):  <[ 0x04 0x0a 0x48 ]> / <2632>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC121C_51> ***** read_vhigh_alert_limit()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x04>:  <0x0a48> / <2632>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x04>:  <0x0a48> / <2632>
                             ADC121C.read_vhigh_alert_limit         -    DEBUG:  <ADC121C_51> VHigh limit:  <2.699V>
                             ADC121C.write_alert_hysteresis         -    DEBUG:  <ADC121C_51> ***** write_alert_hysteresis() <0.700V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x05>):  <[ 0x05 0x02 0xaa ]> / <682>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x05>):  <[ 0x05 0x02 0xaa ]> / <682>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC121C_51> ***** read_alert_hysteresis()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x05>:  <0x02aa> / <682>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x05>:  <0x02aa> / <682>
                             ADC121C.read_alert_hysteresis          -    DEBUG:  <ADC121C_51> Vhyst value:  <0.699V>
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b11101000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0xe8>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0xe8>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> ***** read_config()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x02>:  <0xe8>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x02>:  <0xe8>
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> configuration register <0b11101000> settings:
   cycle_time:     <0b111>
   alert_hold:     <0>
@@ -590,116 +590,116 @@ Test 2b - demo high limit alert and recover
   alert_pin_en:   <0>
   polarity:       <0>
                             ADC121C.write_alert_status             -    DEBUG:  <ADC121C_51> ***** write_alert_status() <0b00000011>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x01>:  <0x03>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x01>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xfd ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xfd) = <2.097V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xfe ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Enable pullup.  VIN = ~2.8V.  High alert.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x04 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x04 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000100>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x8a 0xa8 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x8a 0xa8 ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x8a 0xa8) = <2.797V>, Alert flag <1>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x02>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x02>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <1>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Disable pullup.  VIN = ~2.1V.  Still in high alert due to hysteresis 0.7V.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000000>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x87 0xfa ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x87 0xfa) = <2.094V>, Alert flag <1>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x87 0xfd ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x87 0xfd) = <2.097V>, Alert flag <1>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x02>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x02>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <1>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Enable pulldown.  VIN = ~1.4V.  High alert clears.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x02 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000010>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x05 0x55 ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x05 0x55) = <1.400V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x05 0x56 ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x05 0x56) = <1.401V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Disable pulldown.  VIN = ~2.1V.  No alert.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000000>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xfe ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xfc ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xfc) = <2.096V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Stop Auto Conversion
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xfe ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xfe ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xfe) = <2.098V>, Alert flag <0>
                        ADC121C-demo.dotest                         -  WARNING:  
   RETURNED:   (0, 2.09794921875)
@@ -710,20 +710,20 @@ Test 2c - demo high limit alert with Alert Hold
   GIVEN:      (), {}
   EXPECT:     (0, voltage value)
                             ADC121C.write_vlow_alert_limit         -    DEBUG:  <ADC121C_51> ***** write_vlow_alert_limit() <1.500V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x03>):  <[ 0x03 0x05 0xb6 ]> / <1462>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x03>):  <[ 0x03 0x05 0xb6 ]> / <1462>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_vhigh_alert_limit        -    DEBUG:  <ADC121C_51> ***** write_vhigh_alert_limit() <2.700V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x04>):  <[ 0x04 0x0a 0x48 ]> / <2632>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x04>):  <[ 0x04 0x0a 0x48 ]> / <2632>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_alert_hysteresis         -    DEBUG:  <ADC121C_51> ***** write_alert_hysteresis() <0.100V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x05>):  <[ 0x05 0x00 0x61 ]> / <97>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x05>):  <[ 0x05 0x00 0x61 ]> / <97>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b11111000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0xf8>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0xf8>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> ***** read_config()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x02>:  <0xf8>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x02>:  <0xf8>
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> configuration register <0b11111000> settings:
   cycle_time:     <0b111>
   alert_hold:     <1>
@@ -731,108 +731,108 @@ Test 2c - demo high limit alert with Alert Hold
   alert_pin_en:   <0>
   polarity:       <0>
                             ADC121C.write_alert_status             -    DEBUG:  <ADC121C_51> ***** write_alert_status() <0b00000011>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x01>:  <0x03>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x01>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x08 0x00 ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x08 0x00) = <2.100V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xff ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xff) = <2.099V>, Alert flag <0>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Enable pullup.  VIN = ~2.8V.  High alert.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x04 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x04 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000100>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x8a 0xa8 ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x8a 0xa8) = <2.797V>, Alert flag <1>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x8a 0xab ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x8a 0xab) = <2.800V>, Alert flag <1>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x02>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x02>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <1>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Enable pulldown.  VIN = ~1.4V.  Low alert.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x02 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000010>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x85 0x55 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x85 0x55 ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x85 0x55) = <1.400V>, Alert flag <1>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x03>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <1>, under_range_alert: <1>
                        ADC121C-demo.func                           -     INFO:  
  Disable pulldown.  VIN = ~2.1V.  Both alerts still set.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000000>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x87 0xfe ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x87 0xfe ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x87 0xfe) = <2.098V>, Alert flag <1>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x03>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <1>, under_range_alert: <1>
                             ADC121C.write_alert_status             -    DEBUG:  <ADC121C_51> ***** write_alert_status() <0b00000010>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x01>:  <0x02>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x01>:  <0x02>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x01>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x01>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <1>
                             ADC121C.write_alert_status             -    DEBUG:  <ADC121C_51> ***** write_alert_status() <0b00000001>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x01>:  <0x01>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x01>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> ***** read_alert_status()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x01>:  <0x00>
                             ADC121C.read_alert_status              -    DEBUG:  <ADC121C_51> over_range_alert: <0>, under_range_alert: <0>
                        ADC121C-demo.func                           -     INFO:  
 Stop Auto Conversion
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xff ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xff ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xff) = <2.099V>, Alert flag <0>
                        ADC121C-demo.dotest                         -  WARNING:  
   RETURNED:   (0, 2.098974609375)
@@ -843,11 +843,11 @@ Test 3 - demo capture lowest and highest readings
   GIVEN:      (), {}
   EXPECT:     None
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b11100000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0xe0>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0xe0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> ***** read_config()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>, reg <0x02>:  <0xe0>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>, reg <0x02>:  <0xe0>
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_51> configuration register <0b11100000> settings:
   cycle_time:     <0b111>
   alert_hold:     <0>
@@ -855,159 +855,159 @@ Test 3 - demo capture lowest and highest readings
   alert_pin_en:   <0>
   polarity:       <0>
                             ADC121C.write_highest_conversion       -    DEBUG:  <ADC121C_51> ***** write_highest_conversion() <0.000V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_lowest_conversion        -    DEBUG:  <ADC121C_51> ***** write_lowest_conversion()  code <code 0x0fff>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x07>:  <0x07fe> / <2046>
-                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.098V>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x07>:  <0x07ff> / <2047>
+                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.099V>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x06>:  <0x07fe> / <2046>
-                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <2.098V>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x06>:  <0x0800> / <2048>
+                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <2.100V>
                        ADC121C-demo.func                           -     INFO:  
 Enable pulldown.  VIN = ~1.4V.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x02 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000010>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x07>:  <0x07fe> / <2046>
-                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.098V>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x07>:  <0x0800> / <2048>
+                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.100V>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x06>:  <0x0553> / <1363>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x06>:  <0x0553> / <1363>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <1.398V>
                        ADC121C-demo.func                           -     INFO:  
 Disable pulldown, Enable pullup.  VIN = ~2.8V.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x04 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x04 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000100>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x07>:  <0x0aab> / <2731>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x07>:  <0x0aab> / <2731>
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.800V>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x06>:  <0x0553> / <1363>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x06>:  <0x0553> / <1363>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <1.398V>
                        ADC121C-demo.func                           -     INFO:  
 Disable pullup.  VIN = ~2.1V.
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000000>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x07>:  <0x0aab> / <2731>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x07>:  <0x0aab> / <2731>
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.800V>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x06>:  <0x0553> / <1363>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x06>:  <0x0553> / <1363>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <1.398V>
                        ADC121C-demo.func                           -     INFO:  
 Stop Auto Conversion
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_51> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x07>:  <0x0aab> / <2731>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x07>:  <0x0aab> / <2731>
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.800V>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x06>:  <0x0553> / <1363>
-                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <1.398V>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x06>:  <0x0400> / <1024>
+                            ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <1.050V>
                             ADC121C.write_highest_conversion       -    DEBUG:  <ADC121C_51> ***** write_highest_conversion() <0.000V>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x07>):  <[ 0x07 0x00 0x00 ]> / <0>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_lowest_conversion        -    DEBUG:  <ADC121C_51> ***** write_lowest_conversion()  code <code 0x0fff>
-                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> (reg <0x06>):  <[ 0x06 0xff 0x0f ]> / <4095>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x07>:  <0x0000> / <0>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x07>:  <0x0000> / <0>
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <0.000V>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x06>:  <0x0fff> / <4095>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x06>:  <0x0fff> / <4095>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <4.199V>
                        ADC121C-demo.func                           -     INFO:  
 Capture highest/lowest in Normal mode
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x07 0xfc ]>
-                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xfc) = <2.096V>, Alert flag <0>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x07 0xf8 ]>
+                            ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x07 0xf8) = <2.092V>, Alert flag <0>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x02 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000010>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51>:  2 bytes / <[ 0x05 0x6b ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  2 bytes / <[ 0x05 0x6b ]>
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> Conversion result:  (0x05 0x6b) = <1.422V>, Alert flag <0>
                             ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> ***** read_highest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x07>:  <0x07fc> / <2044>
-                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.096V>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x07>:  <0x07f8> / <2040>
+                            ADC121C.read_highest_conversion        -    DEBUG:  <ADC121C_51> Vmax value:  <2.092V>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> ***** read_lowest_conversion()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x51> reg <0x06>:  <0x056b> / <1387>
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51> reg <0x06>:  <0x056b> / <1387>
                             ADC121C.read_lowest_conversion         -    DEBUG:  <ADC121C_51> Vmin value:  <1.422V>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <MCP23008_IO> Reg <OLAT> set to <0b00000000>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                        ADC121C-demo.dotest                         -  WARNING:  
   RETURNED:   None
@@ -1018,11 +1018,11 @@ Test 4a - write_config with config_byte wins over individual settings and defaul
   GIVEN:      (), {}
   EXPECT:     169 (0b10101001)
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_50> ***** write_config() <0b10101001>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x50> reg <0x02>:  <0xa9>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50> reg <0x02>:  <0xa9>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_50> ***** read_config()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x50> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x50>, reg <0x02>:  <0xa9>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x50>, reg <0x02>:  <0xa9>
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_50> configuration register <0b10101001> settings:
   cycle_time:     <0b101>
   alert_hold:     <0>
@@ -1039,10 +1039,10 @@ Test 4b - config instantiation defaults from config_byte
   EXPECT:     189 (0b10111101)
                        ADC121C-demo.func                           -     INFO:  Instantiation with both config_byte and individuals (ignored)
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b10111101>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0xbd>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0xbd>
                             ADC121C.__init__                       -    DEBUG:  <ADC_xx> New ADC121C device defined at addr <0x50> using api <smbus> on i2c bus <1>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0xbd>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0xbd>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b10111101> settings:
   cycle_time:     <0b101>
   alert_hold:     <1>
@@ -1051,9 +1051,9 @@ Test 4b - config instantiation defaults from config_byte
   polarity:       <1>
                        ADC121C-demo.func                           -     INFO:  write_config with new config_byte overriding defaults from config_byte at instantiation
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b11000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0xc0>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0xc0>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0xc0>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0xc0>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b11000000> settings:
   cycle_time:     <0b110>
   alert_hold:     <0>
@@ -1062,9 +1062,9 @@ Test 4b - config instantiation defaults from config_byte
   polarity:       <0>
                        ADC121C-demo.func                           -     INFO:  write_config with individuals overriding defaults from config_byte at instantiation
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b01000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x40>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x40>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0x40>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0x40>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b01000000> settings:
   cycle_time:     <0b010>
   alert_hold:     <0>
@@ -1073,9 +1073,9 @@ Test 4b - config instantiation defaults from config_byte
   polarity:       <0>
                        ADC121C-demo.func                           -     INFO:  write_config using instantiation defaults
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b10111101>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0xbd>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0xbd>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0xbd>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0xbd>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b10111101> settings:
   cycle_time:     <0b101>
   alert_hold:     <1>
@@ -1092,10 +1092,10 @@ Test 4c - config instantiation defaults from indiv settings
   EXPECT:     61 (0b00111101)
                        ADC121C-demo.func                           -     INFO:  Instantiation with individuals
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b00111101>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x3d>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x3d>
                             ADC121C.__init__                       -    DEBUG:  <ADC_xx> New ADC121C device defined at addr <0x50> using api <smbus> on i2c bus <1>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0x3d>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0x3d>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b00111101> settings:
   cycle_time:     <0b001>
   alert_hold:     <1>
@@ -1104,9 +1104,9 @@ Test 4c - config instantiation defaults from indiv settings
   polarity:       <1>
                        ADC121C-demo.func                           -     INFO:  write_config with config_byte overriding defaults from instantiation
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b11111101>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0xfd>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0xfd>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0xfd>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0xfd>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b11111101> settings:
   cycle_time:     <0b111>
   alert_hold:     <1>
@@ -1115,9 +1115,9 @@ Test 4c - config instantiation defaults from indiv settings
   polarity:       <1>
                        ADC121C-demo.func                           -     INFO:  write_config with individuals overriding defaults from instantiation
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b11000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0xc0>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0xc0>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0xc0>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0xc0>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b11000000> settings:
   cycle_time:     <0b110>
   alert_hold:     <0>
@@ -1126,9 +1126,9 @@ Test 4c - config instantiation defaults from indiv settings
   polarity:       <0>
                        ADC121C-demo.func                           -     INFO:  write_config using instantiation defaults
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b00111101>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x3d>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x3d>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0x3d>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0x3d>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b00111101> settings:
   cycle_time:     <0b001>
   alert_hold:     <1>
@@ -1145,10 +1145,10 @@ Test 4d - config instantiation default defaults
   EXPECT:     0 (0b00000000)
                        ADC121C-demo.func                           -     INFO:  Instantiation with defaults
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                             ADC121C.__init__                       -    DEBUG:  <ADC_xx> New ADC121C device defined at addr <0x50> using api <smbus> on i2c bus <1>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0x00>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b00000000> settings:
   cycle_time:     <0b000>
   alert_hold:     <0>
@@ -1157,9 +1157,9 @@ Test 4d - config instantiation default defaults
   polarity:       <0>
                        ADC121C-demo.func                           -     INFO:  write_config with individuals overriding defaults from instantiation
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b11011101>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0xdd>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0xdd>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0xdd>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0xdd>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b11011101> settings:
   cycle_time:     <0b110>
   alert_hold:     <1>
@@ -1168,9 +1168,9 @@ Test 4d - config instantiation default defaults
   polarity:       <1>
                        ADC121C-demo.func                           -     INFO:  write_config using instantiation defaults
                             ADC121C.write_config                   -    DEBUG:  <ADC_xx> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x50> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50> reg <0x02>:  <0x00>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> ***** read_config()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x50>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x50>, reg <0x02>:  <0x00>
                             ADC121C.read_config                    -    DEBUG:  <ADC_xx> configuration register <0b00000000> settings:
   cycle_time:     <0b000>
   alert_hold:     <0>
@@ -1183,7 +1183,7 @@ Test 4d - config instantiation default defaults
 
 ==============================================================================================
 Test 13a - Slave address out of range
-  GIVEN:      ('ADC121C_50', 96, <cjn_PiTools.shared.pi_i2c object at 0x7f81123110>), {'Vref': 4.2}
+  GIVEN:      ('ADC121C_50', 96, <cjn_PiTools.shared.pi_i2c object at 0x7fa2202e90>), {'Vref': 4.2}
   EXPECT:     ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <0x60>
                        ADC121C-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <0x60>
@@ -1191,7 +1191,7 @@ Test 13a - Slave address out of range
 
 ==============================================================================================
 Test 13b - Invalid slave address
-  GIVEN:      ('ADC121C_50', 'Hello', <cjn_PiTools.shared.pi_i2c object at 0x7f81123110>), {'Vref': 4.2}
+  GIVEN:      ('ADC121C_50', 'Hello', <cjn_PiTools.shared.pi_i2c object at 0x7fa2202e90>), {'Vref': 4.2}
   EXPECT:     ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <Hello>
                        ADC121C-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <Hello>
@@ -1202,14 +1202,14 @@ Test 13c - Device inaccessible during init
   GIVEN:      (), {}
   EXPECT:     -256 (Later accesses return I2C_ERROR)
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_5a> ***** write_config() <0b00000000>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x5a> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x5a> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <6> / addr <0x5a> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <6> / addr <0x5a> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.write_config                   -    DEBUG:  <ADC121C_5a> exception:  OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x5a> ERROR:  error: 'i2c write failed'
                             ADC121C.__init__                       -    DEBUG:  <ADC121C_5a> New ADC121C device defined at addr <0x5a> using api <l/rgpio> on i2c bus <1>
                             ADC121C.read_config                    -    DEBUG:  <ADC121C_5a> ***** read_config()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <6> / addr <0x5a> for bus handle <i2c_bus_lgpio_h> 
-                            ADC121C.read_config                    -    DEBUG:  <ADC121C_5a> exception:  error: 'i2c read failed'
+                            ADC121C.read_config                    -    DEBUG:  <ADC121C_5a> exception:  OSError: i2c_read_byte_data <i2c_bus_lgpio_h> bus <1> addr <0x5a> ERROR:  error: 'i2c read failed'
                        ADC121C-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                        ADC121C-demo.dotest                         -  WARNING:  
@@ -1219,16 +1219,16 @@ Test 13d - Device inaccessible after successful init
   GIVEN:      (), {}
   EXPECT:     (-256, -256)
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> ***** read_conversion_result()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x51>:  <[ 0x00 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x51>:  <[ 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <5> / addr <0x51> for bus handle <i2c_bus_lgpio_h> 
                             ADC121C.read_conversion_result         -    DEBUG:  <ADC121C_51> exception:  OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x51> ERROR:  error: 'i2c write failed'
                        ADC121C-demo.dotest                         -  WARNING:  
   RETURNED:   (-256, -256)
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00001000>, channels <3>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x08>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                        ADC121C-demo.dotest                         -  WARNING:  
 
@@ -1282,7 +1282,7 @@ Test 13j - Invalid config_byte to write_config
 
 ==============================================================================================
 Test 13k - Invalid config_byte in init
-  GIVEN:      ('ADC121C_50', 80, <cjn_PiTools.shared.pi_i2c object at 0x7f81123110>), {'Vref': 4.2, 'config_byte': 4095}
+  GIVEN:      ('ADC121C_50', 80, <cjn_PiTools.shared.pi_i2c object at 0x7fa2202e90>), {'Vref': 4.2, 'config_byte': 4095}
   EXPECT:     ValueError: <ADC121C_50> config_byte must be int in range 0x00 to 0xFF - Received <4095>
                        ADC121C-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <ADC121C_50> config_byte must be int in range 0x00 to 0xFF - Received <4095>
@@ -1290,7 +1290,7 @@ Test 13k - Invalid config_byte in init
 
 ==============================================================================================
 Test 13l - Invalid name at instantiation
-  GIVEN:      ([5], 80, <cjn_PiTools.shared.pi_i2c object at 0x7f81123110>), {'Vref': 4.2}
+  GIVEN:      ([5], 80, <cjn_PiTools.shared.pi_i2c object at 0x7fa2202e90>), {'Vref': 4.2}
   EXPECT:     ValueError: ADC121C device_name must be str - Received <[5]>
                        ADC121C-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: ADC121C device_name must be str - Received <[5]>

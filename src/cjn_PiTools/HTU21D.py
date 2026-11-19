@@ -54,6 +54,11 @@ Create an HTU21D device instance
 - If True, issue a soft reset as part of instantiation
 - Set to False if the device is not available at instantiation time, and reset the device before reading values
 
+`dummy_read_user_reg` (bool, default False)
+- If True, a dummy read_user_reg() call is made before triggering temperature and RH measurements in order to 
+have a reliable trigger/measure
+- If False, the dummy dummy read_user_reg() call is not made
+
 
 ### Class instance variables - as passed in at instantiation
 - `device_name` (str)
@@ -71,16 +76,17 @@ Create an HTU21D device instance
 
         logging.getLogger('cjn_PiTools.HTU21D').setLevel(logging.DEBUG)
 """
-    def __init__(self, device_name, pi_i2c_bus_handle, do_reset=True):
+    def __init__(self, device_name, pi_i2c_bus_handle, do_reset=True, dummy_read_user_reg=False):
         self.device_name =          device_name
         self.device_addr =          HTU21D_ADDR
         self.pi_i2c_bus_handle =    pi_i2c_bus_handle
+        self.dummy_read_user_reg =  dummy_read_user_reg
 
         if not isinstance(self.device_name, str):
-            raise ValueError (f"HTU21D device_name must be a str.  Received <{device_name}>")
+            raise ValueError (f"HTU21D device_name must be a str - Received <{device_name}>")
 
         if not isinstance(do_reset, bool):
-            raise ValueError (f"<{self.device_name}> do_reset must be a bool.  Received <{do_reset}>")
+            raise ValueError (f"<{self.device_name}> do_reset must be a bool - Received <{do_reset}>")
 
 
         if do_reset:
@@ -125,59 +131,6 @@ of the heater bit in the user register".  Test 4b demonstrates that the heater e
         except Exception as e:
             htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
             return I2C_ERROR
-
-
-    #=====================================================================================
-    #=====================================================================================
-    #  r e a d _ u s e r _ r e g
-    #=====================================================================================
-    #=====================================================================================
-
-    def read_user_reg(self, quiet=False):
-        """
-## read_user_reg () - Return the content of the user register
-
-***HTU21D class member function***
-
-The user register is the configuration and status register
-
-
-### Returns
-- User register content for successful operation
-- I2C_ERROR on I2C IO error
-
-
-### Behaviors and rules
-- If debug logging is enabled the register content is decoded and logged
-"""
-        if not quiet:
-            htu21d_logger.debug (f"<{self.device_name}> ***** read_user_reg()")
-        try:
-            self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, READ_USER_REG)
-            (count, byte1) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
-            user_reg_value = byte1[0]
-        except Exception as e:
-            htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
-            return I2C_ERROR
-
-        if count != 1:
-            htu21d_logger.debug (f"<{self.device_name}> read_user_reg failed - bad byte count returned: <{count}")
-            return I2C_ERROR
-        htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{byte1[0]:0>2x}")
-
-        if not quiet:
-            measurement_resolution_code = (user_reg_value & 0b10000000) >> 6 | (user_reg_value & 0b00000001)
-            desc = {0b00: 'RH 12 bits, Temp 14 bits',
-                    0b01: 'RH  8 bits, Temp 12 bits',
-                    0b10: 'RH 10 bits, Temp 13 bits',
-                    0b11: 'RH 11 bits, Temp 11 bits'}[measurement_resolution_code]
-            
-            htu21d_logger.info (f"  Measurement resolution: <0b{measurement_resolution_code:0>2b} - {desc}>")
-            htu21d_logger.info (f"  End of Battery:         <{(user_reg_value & 0b01000000) >> 6}>")
-            htu21d_logger.info (f"  On-chip heater enabled: <{(user_reg_value & 0b00000100) >> 2}>")
-            htu21d_logger.info (f"  OTP reload disabled:    <{(user_reg_value & 0b00000010) >> 1}>")
-
-        return user_reg_value
 
 
     #=====================================================================================
@@ -230,25 +183,110 @@ for Non-specified values remain unchanged.
         
         if resolution is not None:
             if resolution not in [0b00, 0b01, 0b10, 0b11]:
-                raise ValueError (f"<{self.device_name}> resolution value must be in range 0 to 3 - received <{resolution}>")
+                raise ValueError (f"<{self.device_name}> resolution value must be in range 0 to 3 - Received <{resolution}>")
             new_user_reg_value = new_user_reg_value & 0b01111110 | ((resolution & 0b10) << 6 | (resolution & 0b01))
 
         if heater_enable is not None:
             if heater_enable not in [0b0, 0b1]:
-                raise ValueError (f"<{self.device_name}> heater_enable value must be in range 0 or 1 - received <{heater_enable}>")
+                raise ValueError (f"<{self.device_name}> heater_enable value must be in range 0 or 1 - Received <{heater_enable}>")
             new_user_reg_value = new_user_reg_value & 0b11111011 | heater_enable << 2
 
         if OTP_reload_disable is not None:
             if OTP_reload_disable not in [0b0, 0b1]:
-                raise ValueError (f"<{self.device_name}> OTP_reload_disable value must be in range 0 or 1 - received <{OTP_reload_disable}>")
+                raise ValueError (f"<{self.device_name}> OTP_reload_disable value must be in range 0 or 1 - Received <{OTP_reload_disable}>")
             new_user_reg_value = new_user_reg_value & 0b11111101 | OTP_reload_disable << 1
 
         try:
-            self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [WRITE_USER_REG, new_user_reg_value])
+            self.pi_i2c_bus_handle.i2c_write_byte_data(self.device_addr, WRITE_USER_REG, new_user_reg_value)
+            # self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [WRITE_USER_REG, new_user_reg_value])
         except Exception as e:
             htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
             return I2C_ERROR
         return 0
+
+
+    #=====================================================================================
+    #=====================================================================================
+    #  r e a d _ u s e r _ r e g
+    #=====================================================================================
+    #=====================================================================================
+
+    def read_user_reg(self, quiet=False):
+        """
+## read_user_reg () - Return the content of the user register
+
+***HTU21D class member function***
+
+The user register is the configuration and status register
+
+
+### Returns
+- User register content for successful operation
+- I2C_ERROR on I2C IO error
+
+
+### Behaviors and rules
+- If debug logging is enabled the register content is decoded and logged
+"""
+        if not quiet:
+            htu21d_logger.debug (f"<{self.device_name}> ***** read_user_reg()")
+        try:
+            user_reg_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, READ_USER_REG)
+            # self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, READ_USER_REG)
+            # user_reg_value = self.pi_i2c_bus_handle.i2c_read_byte(self.device_addr)
+            # user_reg_value = byte1[0]
+        except Exception as e:
+            htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
+            return I2C_ERROR
+
+        # if count != 1:
+        #     htu21d_logger.debug (f"<{self.device_name}> read_user_reg failed - bad byte count returned: <{count}")
+        #     return I2C_ERROR
+        # htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{user_reg_value:0>2x}")
+
+        if not quiet:
+            htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{user_reg_value:0>2x}")
+            measurement_resolution_code = (user_reg_value & 0b10000000) >> 6 | (user_reg_value & 0b00000001)
+            desc = {0b00: 'RH 12 bits, Temp 14 bits',
+                    0b01: 'RH  8 bits, Temp 12 bits',
+                    0b10: 'RH 10 bits, Temp 13 bits',
+                    0b11: 'RH 11 bits, Temp 11 bits'}[measurement_resolution_code]
+            
+            htu21d_logger.info (f"  Measurement resolution: <0b{measurement_resolution_code:0>2b} - {desc}>")
+            htu21d_logger.info (f"  End of Battery:         <{(user_reg_value & 0b01000000) >> 6}>")
+            htu21d_logger.info (f"  On-chip heater enabled: <{(user_reg_value & 0b00000100) >> 2}>")
+            htu21d_logger.info (f"  OTP reload disabled:    <{(user_reg_value & 0b00000010) >> 1}>")
+
+        return user_reg_value
+
+        # if not quiet:
+        #     htu21d_logger.debug (f"<{self.device_name}> ***** read_user_reg()")
+        # try:
+        #     self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, READ_USER_REG)
+        #     (count, byte1) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
+        #     user_reg_value = byte1[0]
+        # except Exception as e:
+        #     htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
+        #     return I2C_ERROR
+
+        # if count != 1:
+        #     htu21d_logger.debug (f"<{self.device_name}> read_user_reg failed - bad byte count returned: <{count}")
+        #     return I2C_ERROR
+        # htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{byte1[0]:0>2x}")
+
+        # if not quiet:
+        #     measurement_resolution_code = (user_reg_value & 0b10000000) >> 6 | (user_reg_value & 0b00000001)
+        #     desc = {0b00: 'RH 12 bits, Temp 14 bits',
+        #             0b01: 'RH  8 bits, Temp 12 bits',
+        #             0b10: 'RH 10 bits, Temp 13 bits',
+        #             0b11: 'RH 11 bits, Temp 11 bits'}[measurement_resolution_code]
+            
+        #     htu21d_logger.info (f"  Measurement resolution: <0b{measurement_resolution_code:0>2b} - {desc}>")
+        #     htu21d_logger.info (f"  End of Battery:         <{(user_reg_value & 0b01000000) >> 6}>")
+        #     htu21d_logger.info (f"  On-chip heater enabled: <{(user_reg_value & 0b00000100) >> 2}>")
+        #     htu21d_logger.info (f"  OTP reload disabled:    <{(user_reg_value & 0b00000010) >> 1}>")
+
+        # return user_reg_value
 
 
     #=====================================================================================
@@ -269,10 +307,11 @@ Calls `fetch_temperature()` after triggering the hold mode temperature measureme
 Args, Returns, and Behaviors info.  
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** read_temperature()")
-        try:
-            self.read_user_reg(quiet=True)
-        except:
-            pass
+        if self.dummy_read_user_reg:
+            try:
+                self.read_user_reg(quiet=True)
+            except:
+                pass
         try:
             self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, TRIGGER_TEMP_MEASURE_HOLD)
         except Exception as e:
@@ -309,10 +348,11 @@ obtain the measured result after an appropriate delay. See the datasheet for mea
 - If the measurement is still in progress then I2C_ERROR is returned, and `fetch_temperature()` should be called again later.
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** trigger_temperature_nohold()")
-        try:
-            self.read_user_reg(quiet=True)
-        except:
-            pass
+        if self.dummy_read_user_reg:
+            try:
+                self.read_user_reg(quiet=True)
+            except:
+                pass
         try:
             self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, TRIGGER_TEMP_MEASURE_NOHOLD)
             return 0
@@ -382,7 +422,7 @@ code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from t
 
         _tempunits = tempunits.lower()
         if _tempunits not in ['c', 'f', 'k']:
-            raise ValueError (F"<{self.device_name}> tempunits must be 'C', 'F', or 'K' - received <{tempunits}>")
+            raise ValueError (F"<{self.device_name}> tempunits must be 'C', 'F', or 'K' - Received <{tempunits}>")
 
         if _tempunits == 'f':
             temp = CtoF(temp)
@@ -411,10 +451,11 @@ Calls `fetch_RH()` after triggering the hold mode RH measurement.  See `fetch_RH
 Args, Returns, and Behaviors info.
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** read_RH()")
-        try:
-            self.read_user_reg(quiet=True)
-        except:
-            pass
+        if self.dummy_read_user_reg:
+            try:
+                self.read_user_reg(quiet=True)
+            except:
+                pass
         try:
             self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, TRIGGER_RH_MEASURE_HOLD)
         except Exception as e:
@@ -450,10 +491,11 @@ obtain the measured result after an appropriate delay. See the datasheet for mea
 - If the measurement is still in progress then I2C_ERROR is returned, and `fetch_RH()` should be called again later.
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** trigger_RH_nohold()")
-        try:
-            self.read_user_reg(quiet=True)
-        except:
-            pass
+        if self.dummy_read_user_reg:
+            try:
+                self.read_user_reg(quiet=True)
+            except:
+                pass
         try:
             self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, TRIGGER_RH_MEASURE_NOHOLD)
             return 0

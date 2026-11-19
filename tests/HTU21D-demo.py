@@ -121,6 +121,8 @@ if __name__ == '__main__':
     if check_tnum('1a'):
         def func():
             htu21d_smbus_h.soft_reset()         # Included in all tests to avoid impact of any prior test settings
+            htu21d_smbus_h.read_user_reg()
+            htu21d_smbus_h.write_user_reg()     # No changes
             trigger_time = time.time()
             temp = htu21d_smbus_h.read_temperature()
             logging.info (f"Temperature measure total execution time: {(time.time() - trigger_time)*1000:5.3f} ms")
@@ -134,6 +136,8 @@ if __name__ == '__main__':
     if check_tnum('1b'):
         def func():
             htu21d_lgpio_h.soft_reset()
+            htu21d_lgpio_h.read_user_reg()
+            htu21d_lgpio_h.write_user_reg()
             trigger_time = time.time()
             temp = htu21d_lgpio_h.read_temperature(tempunits='f')
             logging.info (f"Temperature measure total execution time: {(time.time() - trigger_time)*1000:5.3f} ms")
@@ -147,6 +151,8 @@ if __name__ == '__main__':
     if check_tnum('1c'):
         def func():
             htu21d_rgpio_h.soft_reset()
+            htu21d_rgpio_h.read_user_reg()
+            htu21d_rgpio_h.write_user_reg()
             trigger_time = time.time()
             temp = htu21d_rgpio_h.read_temperature(tempunits='f')
             logging.info (f"Temperature measure total execution time: {(time.time() - trigger_time)*1000:5.3f} ms")
@@ -362,6 +368,7 @@ if __name__ == '__main__':
     #-------------------------------------------------------------------------
     # Error cases
     if check_tnum('13a'):
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_resBd_lgpio_h.write_control_reg('5')
         def func():
             logging.info (f"soft_reset() returned:                  {htu21d_lgpio_h.soft_reset()}\n")
@@ -404,6 +411,7 @@ if __name__ == '__main__':
 
 
     if check_tnum('13g'):
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         pca9548_resBd_lgpio_h.write_control_reg('5')
         dotest ("Instantiate unavailable sensor", "RuntimeError: <Unavailable> soft_reset during instantiation failed",
                 HTU21D, 'Unavailable', i2c_bus_lgpio_h)

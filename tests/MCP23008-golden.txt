@@ -6,38 +6,38 @@
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_rgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
                             PCA9548.__init__                       -    DEBUG:  <PCA9548_Res> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x71>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                             PCA9548.__init__                       -    DEBUG:  <PCA9548_Irr> New PCA9548 device defined at addr <0x75> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.initialize                     -    DEBUG:  <IO_device> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x01>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x02>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x03>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x04>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x05>:  <0x20>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x06>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x07>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x08>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x09>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x01>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x03>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x04>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x05>:  <0x20>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x06>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x07>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x08>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x09>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x0a>:  <0x00>
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xff>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x20>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x00>:  <0xff>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x03>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x04>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x05>:  <0x20>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x06>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x09>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x0a>:  <0x00>
                            MCP23008.__init__                       -    DEBUG:  <IO_device> initialized registers:
   IODIR   :  Init value: 0b11111111, Cached value: 0b11111111, Read value: 0b11111111
   IPOL    :  Init value: 0b00000000, Cached value: 0b00000000, Read value: 0b00000000
@@ -52,52 +52,52 @@
   OLAT    :  Init value: 0b00000000, Cached value: 0b00000000, Read value: 0b00000000
                            MCP23008.__init__                       -    DEBUG:  <IO_device> New MCP23008 device defined at addr <0x20> using api <smbus> on i2c bus <1>
                            MCP23008.initialize                     -    DEBUG:  <IO_device> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x01>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x03>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x04>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x05>:  <0x20>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x06>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x07>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x08>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x09>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x0a>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xff>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x20>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x00>
                            MCP23008.__init__                       -    DEBUG:  <IO_device> initialized registers:
   IODIR   :  Init value: 0b11111111, Cached value: 0b11111111, Read value: 0b11111111
   IPOL    :  Init value: 0b00000000, Cached value: 0b00000000, Read value: 0b00000000
@@ -112,52 +112,52 @@
   OLAT    :  Init value: 0b00000000, Cached value: 0b00000000, Read value: 0b00000000
                            MCP23008.__init__                       -    DEBUG:  <IO_device> New MCP23008 device defined at addr <0x20> using api <l/rgpio> on i2c bus <1>
                            MCP23008.initialize                     -    DEBUG:  <IO_device> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x01>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x03>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x04>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x05>:  <0x20>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x06>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x07>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x08>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x09>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x0a>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xff>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x20>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x00>
                            MCP23008.__init__                       -    DEBUG:  <IO_device> initialized registers:
   IODIR   :  Init value: 0b11111111, Cached value: 0b11111111, Read value: 0b11111111
   IPOL    :  Init value: 0b00000000, Cached value: 0b00000000, Read value: 0b00000000
@@ -180,40 +180,40 @@ Test 1a - Unique value in each register with smbus api
                       MCP23008-demo.func                           -     INFO:  
 Set unique value in each register
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> ***** set_registers()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x00 0x01 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x00 0x01 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IODIR> set to <0b00000001>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x01 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x01 0x02 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IPOL> set to <0b00000010>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x02 0x03 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x02 0x03 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPINTEN> set to <0b00000011>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x03 0x04 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x03 0x04 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <DEFVAL> set to <0b00000100>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x04 0x05 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x04 0x05 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTCON> set to <0b00000101>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x05 0x06 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x05 0x06 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IOCON> set to <0b00000110>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x06 0x07 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x06 0x07 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPPU> set to <0b00000111>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x07 0x08 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x07 0x08 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTF> set to <0b00001000>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x08 0x09 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x08 0x09 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTCAP> set to <0b00001001>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x09 0x0a ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x09 0x0a ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPIO> set to <0b00001010>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x0b ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x0a 0x0b ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <OLAT> set to <0b00001011>
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x00>:  <0x01>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x02>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x03>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x04>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x05>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x06>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x07>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x0a>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x0b>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x00>:  <0x01>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x01>:  <0x02>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x02>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x03>:  <0x04>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x04>:  <0x05>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x05>:  <0x06>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x06>:  <0x07>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x09>:  <0x0a>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x0a>:  <0x0b>
                       MCP23008-demo.func                           -     INFO:  
 Registers with unique values:
   IODIR   :  Init value: 0b11111111, Cached value: 0b00000001, Read value: 0b00000001
@@ -230,29 +230,29 @@ Registers with unique values:
                       MCP23008-demo.func                           -     INFO:  
 Reinitialize
                            MCP23008.initialize                     -    DEBUG:  <IO_device> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x01>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x02>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x03>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x04>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x05>:  <0x20>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x06>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x07>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x08>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x09>:  <0x00>
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x01>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x03>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x04>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x05>:  <0x20>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x06>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x07>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x08>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x09>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x0a>:  <0x00>
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xff>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x20>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x00>
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x00>:  <0xff>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x03>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x04>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x05>:  <0x20>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x06>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x09>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x0a>:  <0x00>
                       MCP23008-demo.func                           -     INFO:  
 Registers after reinitialize:
   IODIR   :  Init value: 0b11111111, Cached value: 0b11111111, Read value: 0b11111111
@@ -269,10 +269,10 @@ Registers after reinitialize:
                       MCP23008-demo.func                           -     INFO:  
 Set bits in IODIR reg - Expect 11001111
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x00 0xcf ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x00 0xcf ]>
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> Reg <IODIR> set to <0b11001111>
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> ***** read_reg()
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xcf>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>, reg <0x00>:  <0xcf>
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> Reg <IODIR> value <0b11001111>
                       MCP23008-demo.func                           -     INFO:  
 Read IODIR reg: 0b11001111
@@ -287,62 +287,62 @@ Test 1b - Unique value in each register with lgpio api
                       MCP23008-demo.func                           -     INFO:  
 Set unique value in each register
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> ***** set_registers()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x00 0x01 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x00 0x01 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IODIR> set to <0b00000001>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x01 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x01 0x02 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IPOL> set to <0b00000010>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x02 0x03 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x02 0x03 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPINTEN> set to <0b00000011>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x03 0x04 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x03 0x04 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <DEFVAL> set to <0b00000100>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x04 0x05 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x04 0x05 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTCON> set to <0b00000101>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x05 0x06 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x05 0x06 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IOCON> set to <0b00000110>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x06 0x07 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x06 0x07 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPPU> set to <0b00000111>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x07 0x08 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x07 0x08 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTF> set to <0b00001000>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x08 0x09 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x08 0x09 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTCAP> set to <0b00001001>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x09 0x0a ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x09 0x0a ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPIO> set to <0b00001010>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x0b ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x0b ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <OLAT> set to <0b00001011>
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0x01>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x02>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x02>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x04>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x04>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x05>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x05>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x06>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x07>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0x07>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x0a>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0x0a>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x0b>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x0b>
                       MCP23008-demo.func                           -     INFO:  
 Registers with unique values:
   IODIR   :  Init value: 0b11111111, Cached value: 0b00000001, Read value: 0b00000001
@@ -359,51 +359,51 @@ Registers with unique values:
                       MCP23008-demo.func                           -     INFO:  
 Reinitialize
                            MCP23008.initialize                     -    DEBUG:  <IO_device> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x01>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x03>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x04>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x05>:  <0x20>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x06>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x07>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x08>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x09>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x0a>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xff>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x20>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x00>
                       MCP23008-demo.func                           -     INFO:  
 Registers after reinitialize:
   IODIR   :  Init value: 0b11111111, Cached value: 0b11111111, Read value: 0b11111111
@@ -420,12 +420,12 @@ Registers after reinitialize:
                       MCP23008-demo.func                           -     INFO:  
 Set bits in IODIR reg - Expect 11001111
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x00 0xcf ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x00 0xcf ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> Reg <IODIR> set to <0b11001111>
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> ***** read_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xcf>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0xcf>
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> Reg <IODIR> value <0b11001111>
                       MCP23008-demo.func                           -     INFO:  
 Read IODIR reg: 0b11001111
@@ -440,62 +440,62 @@ Test 1c - Unique value in each register with rgpio api
                       MCP23008-demo.func                           -     INFO:  
 Set unique value in each register
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> ***** set_registers()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x00 0x01 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x00 0x01 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IODIR> set to <0b00000001>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x01 0x02 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x01 0x02 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IPOL> set to <0b00000010>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x02 0x03 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x02 0x03 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPINTEN> set to <0b00000011>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x03 0x04 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x03 0x04 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <DEFVAL> set to <0b00000100>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x04 0x05 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x04 0x05 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTCON> set to <0b00000101>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x05 0x06 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x05 0x06 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <IOCON> set to <0b00000110>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x06 0x07 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x06 0x07 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPPU> set to <0b00000111>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x07 0x08 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x07 0x08 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTF> set to <0b00001000>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x08 0x09 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x08 0x09 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <INTCAP> set to <0b00001001>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x09 0x0a ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x09 0x0a ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <GPIO> set to <0b00001010>
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x0a 0x0b ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x0a 0x0b ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> Reg <OLAT> set to <0b00001011>
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0x01>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x02>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x02>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x04>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x04>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x05>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x05>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x06>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x07>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0x07>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x0a>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0x0a>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x0b>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x0b>
                       MCP23008-demo.func                           -     INFO:  
 Registers with unique values:
   IODIR   :  Init value: 0b11111111, Cached value: 0b00000001, Read value: 0b00000001
@@ -512,51 +512,51 @@ Registers with unique values:
                       MCP23008-demo.func                           -     INFO:  
 Reinitialize
                            MCP23008.initialize                     -    DEBUG:  <IO_device> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x01>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x02>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x03>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x04>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x05>:  <0x20>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x06>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x07>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x08>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x09>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x00>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20> reg <0x0a>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xff>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x20>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x00>
                       MCP23008-demo.func                           -     INFO:  
 Registers after reinitialize:
   IODIR   :  Init value: 0b11111111, Cached value: 0b11111111, Read value: 0b11111111
@@ -573,12 +573,12 @@ Registers after reinitialize:
                       MCP23008-demo.func                           -     INFO:  
 Set bits in IODIR reg - Expect 11001111
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> write bus <1> to addr <0x20>:  <[ 0x00 0xcf ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>:  <[ 0x00 0xcf ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> Reg <IODIR> set to <0b11001111>
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> ***** read_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x20> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0xcf>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0xcf>
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> Reg <IODIR> value <0b11001111>
                       MCP23008-demo.func                           -     INFO:  
 Read IODIR reg: 0b11001111
@@ -591,51 +591,51 @@ Test 2a - Instantiation with unique values per reg with lgpio api
   GIVEN:      (), {}
   EXPECT:     None
                            MCP23008.initialize                     -    DEBUG:  <MyXX> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x00>:  <0x01>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x00>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x01>:  <0x02>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x01>:  <0x02>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x02>:  <0x03>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x02>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x03>:  <0x04>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x03>:  <0x04>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x04>:  <0x05>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x04>:  <0x05>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x05>:  <0x06>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x05>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x06>:  <0x07>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x06>:  <0x07>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x07>:  <0x08>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x07>:  <0x08>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x08>:  <0x09>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x08>:  <0x09>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x09>:  <0x0a>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x09>:  <0x0a>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x0a>:  <0x0b>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x0a>:  <0x0b>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.registers_dump                 -    DEBUG:  <MyXX> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x00>:  <0x01>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x00>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x01>:  <0x02>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x01>:  <0x02>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x02>:  <0x03>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x02>:  <0x03>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x03>:  <0x04>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x03>:  <0x04>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x04>:  <0x05>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x04>:  <0x05>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x05>:  <0x06>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x05>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x06>:  <0x07>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x06>:  <0x07>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x07>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x07>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x08>:  <0x00>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x08>:  <0x00>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x09>:  <0x0a>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x09>:  <0x0a>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> read bus <1> from addr <0x20>, reg <0x0a>:  <0x0b>
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>, reg <0x0a>:  <0x0b>
                            MCP23008.__init__                       -    DEBUG:  <MyXX> initialized registers:
   IODIR   :  Init value: 0b00000001, Cached value: 0b00000001, Read value: 0b00000001
   IPOL    :  Init value: 0b00000010, Cached value: 0b00000010, Read value: 0b00000010
@@ -658,7 +658,7 @@ Test 2a - Instantiation with unique values per reg with lgpio api
 
 ==============================================================================================
 Test 13a - Instantiation with illegal device name
-  GIVEN:      ({'whatever': 5}, 32, <cjn_PiTools.shared.pi_i2c object at 0x7f98e7afd0>), {}
+  GIVEN:      ({'whatever': 5}, 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {}
   EXPECT:     ValueError: device_name must be str - Received <{'whatever': 5}>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: device_name must be str - Received <{'whatever': 5}>
@@ -666,7 +666,7 @@ Test 13a - Instantiation with illegal device name
 
 ==============================================================================================
 Test 13b - Instantiation with illegal device addr
-  GIVEN:      ('MyXX', 48, <cjn_PiTools.shared.pi_i2c object at 0x7f98e7afd0>), {}
+  GIVEN:      ('MyXX', 48, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {}
   EXPECT:     ValueError: <MyXX> Device address must be in range of 0x20 to 0x27.  Received <48>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> Device address must be in range of 0x20 to 0x27 - Received <48>
@@ -674,7 +674,7 @@ Test 13b - Instantiation with illegal device addr
 
 ==============================================================================================
 Test 13c - Instantiation with malformed init_settings
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f98e7afd0>), {'init_settings': 'whatever'}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': 'whatever'}
   EXPECT:     ValueError: <MyXX> Malformed init_settings - Received <whatever>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> Malformed init_settings - Received <whatever>
@@ -682,7 +682,7 @@ Test 13c - Instantiation with malformed init_settings
 
 ==============================================================================================
 Test 13d - Instantiation with invalid register name
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f98e7afd0>), {'init_settings': {'IODIRx': 511}}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': {'IODIRx': 511}}
   EXPECT:     ValueError: <MyXX> Invalid register name - Received <IODIRx>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> Invalid register name - Received <IODIRx>
@@ -690,7 +690,7 @@ Test 13d - Instantiation with invalid register name
 
 ==============================================================================================
 Test 13e - Instantiation with illegal register value
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f98e7afd0>), {'init_settings': {'IODIR': 511}}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': {'IODIR': 511}}
   EXPECT:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <511>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <511>
@@ -698,42 +698,42 @@ Test 13e - Instantiation with illegal register value
 
 ==============================================================================================
 Test 13f - Instantiation with illegal register value
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f98e7afd0>), {'init_settings': {'IODIR': [5]}}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': {'IODIR': [5]}}
   EXPECT:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <[5]>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <[5]>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <13g> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 13g - Instantiate unavailable device - smbus
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f98edd2b0>), {}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb72ed2b0>), {}
   EXPECT:     OSError: <MyXX> I2C communication error
                            MCP23008.initialize                     -    DEBUG:  <MyXX> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
                            MCP23008.initialize                     -    DEBUG:  <MyXX> exception:
   OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x20> ERROR:  OSError: [Errno 5] Input/output error
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     OSError: <MyXX> I2C communication error
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <13g> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <13h> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 13h - Instantiate unavailable device - lgpio
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f98e7afd0>), {}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {}
   EXPECT:     OSError: <MyXX> I2C communication error
                            MCP23008.initialize                     -    DEBUG:  <MyXX> ***** initialize()
-                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20> reg <0x00>:  <0xff>
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.initialize                     -    DEBUG:  <MyXX> exception:
   OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x20> ERROR:  error: 'i2c write failed'
@@ -741,7 +741,7 @@ Test 13h - Instantiate unavailable device - lgpio
   RAISED:     OSError: <MyXX> I2C communication error
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <13h> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -781,7 +781,7 @@ Test 14d - Illegal register value
   RAISED:     ValueError: <IO_device> <IODIR> illegal value - Received <[5]>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <14e> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -790,18 +790,18 @@ Test 14e - Unavailable device - smbus
   GIVEN:      (), {'reg_dict': {'IODIR': 85}}
   EXPECT:     -256
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> ***** set_registers()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x00 0x55 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x00 0x55 ]>
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> exception:
   OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x20> ERROR:  OSError: [Errno 5] Input/output error
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <14e> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <14f> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -810,7 +810,7 @@ Test 14f - Unavailable device - lgpio
   GIVEN:      (), {'reg_dict': {'IODIR': 85}}
   EXPECT:     -256
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> ***** set_registers()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x00 0x55 ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x00 0x55 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_registers                  -    DEBUG:  <IO_device> exception:
   OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x20> ERROR:  error: 'i2c write failed'
@@ -818,7 +818,7 @@ Test 14f - Unavailable device - lgpio
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <14f> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -849,7 +849,7 @@ Test 15c - Illegal mask value
   RAISED:     ValueError: <IO_device> Invalid mask value - Received <511>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <15d> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -858,18 +858,18 @@ Test 15d - Unavailable device - smbus
   GIVEN:      (), {'reg_name': 'IODIR', 'bits': 255, 'mask': 255}
   EXPECT:     -256
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> write bus <1> to addr <0x20>:  <[ 0x00 0xff ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20>:  <[ 0x00 0xff ]>
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> exception:
   OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x20> ERROR:  OSError: [Errno 5] Input/output error
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <15d> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <15e> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -878,7 +878,7 @@ Test 15e - Unavailable device - lgpio
   GIVEN:      (), {'reg_name': 'IODIR', 'bits': 255, 'mask': 255}
   EXPECT:     -256
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> ***** set_bits()
-                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x20>:  <[ 0x00 0xff ]>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20>:  <[ 0x00 0xff ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.set_bits                       -    DEBUG:  <IO_device> exception:
   OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x20> ERROR:  error: 'i2c write failed'
@@ -886,11 +886,11 @@ Test 15e - Unavailable device - lgpio
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <15e> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <16a> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -900,16 +900,16 @@ Test 16a - registers_dump() Unavailable device - smbus
   EXPECT:     -256
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> exception:
-  OSError: i2c_read_byte_data <i2c_bus_smbus_h> read bus <1> from addr <0x20> ERROR:  OSError: [Errno 121] Remote I/O error
+  OSError: i2c_read_byte_data <i2c_bus_smbus_h> bus <1> addr <0x20> ERROR:  OSError: [Errno 121] Remote I/O error
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <16a> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <16b> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -920,12 +920,12 @@ Test 16b - registers_dump() Unavailable device - lgpio
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> ***** registers_dump()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.registers_dump                 -    DEBUG:  <IO_device> exception:
-  error: 'i2c read failed'
+  OSError: i2c_read_byte_data <i2c_bus_lgpio_h> bus <1> addr <0x20> ERROR:  error: 'i2c read failed'
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <16b> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -938,7 +938,7 @@ Test 17a - Invalid register name
   RAISED:     ValueError: <IO_device> Invalid register name - Received <IODIRx>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <17b> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -948,16 +948,16 @@ Test 17b - read_reg() Unavailable device - smbus
   EXPECT:     -256
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> ***** read_reg()
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> exception:
-  OSError: i2c_read_byte_data <i2c_bus_smbus_h> read bus <1> from addr <0x20> ERROR:  OSError: [Errno 121] Remote I/O error
+  OSError: i2c_read_byte_data <i2c_bus_smbus_h> bus <1> addr <0x20> ERROR:  OSError: [Errno 121] Remote I/O error
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <17b> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <17c> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x01>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
@@ -968,12 +968,12 @@ Test 17c - registers_dump() Unavailable device - lgpio
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> ***** read_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x20> for bus handle <i2c_bus_lgpio_h> 
                            MCP23008.read_reg                       -    DEBUG:  <IO_device> exception:
-  error: 'i2c read failed'
+  OSError: i2c_read_byte_data <i2c_bus_lgpio_h> bus <1> addr <0x20> ERROR:  error: 'i2c read failed'
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <17c> -------------------
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> write bus <1> to addr <0x75>:  <0x10>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -  WARNING:  
 

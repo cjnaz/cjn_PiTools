@@ -1,0 +1,377 @@
+                        shared-demo.<module>                       -  WARNING:  
+
+---- Test Init ------------------------------------------------------
+                             shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_rgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 3a - i2c_write_device write 1 byte - rgpio api
+  GIVEN:      (113, [85]), {}
+  EXPECT:     1
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x55 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   1
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 3b - i2c_write_device empty bytes_list - rgpio api
+  GIVEN:      (113, []), {}
+  EXPECT:     ValueError: i2c_write_device <i2c_bus_rgpio_h> Illegal bytes_list - Received <[]>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_device <i2c_bus_rgpio_h> Illegal bytes_list - Received <[]>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 3c - i2c_write_device invalid bytes_list - rgpio api
+  GIVEN:      (113, ['help']), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x71> ERROR:  TypeError: 'str' object cannot be interpreted as an integer
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <['help']>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x71> ERROR:  TypeError: 'str' object cannot be interpreted as an integer
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 3d - i2c_write_device target inaccessible - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+1
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <[ 0x55 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test <6a> -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <[ 0x50 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 6a - i2c_read_device - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     (1, [80]) (0x50)
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  1 bytes / <[ 0x50 ]>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   (1, [80])
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test <6b> -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x80 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 6b - i2c_read_device target inaccessible - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_rgpio_h> read bus <1> from addr <0x75> ERROR:  error: 'i2c read failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 9a - i2c_write_byte / i2c_read_byte - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     165 (0xA5)
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xa5>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+1
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xa5>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   165
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 9b - i2c_read_byte target inaccessible - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_rgpio_h> read bus <1> from addr <0x75> ERROR:  error: 'i2c read failed'
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+1
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test <10c> -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <[ 0x08 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 10c - i2c_write_byte_data / i2c_read_byte_data - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     73 (0x49)
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50> reg <0x02>:  <0xb4>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+2
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50>, reg <0x02>:  <0xb4>
+180
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50> reg <0x02>:  <0x49>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+2
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50>, reg <0x02>:  <0x49>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   73
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test <11c> -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <[ 0x08 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 11c - i2c_write_word_data / i2c_read_word_data - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     1365 (0x0555)
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50> (reg <0x03>):  <[ 0x03 0x0a 0xaa ]> / <2730>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+3
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50> reg <0x03>:  <0x0aaa> / <2730>
+2730
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50> (reg <0x03>):  <[ 0x03 0x05 0x55 ]> / <1365>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+3
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x50> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_word_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x50> reg <0x03>:  <0x0555> / <1365>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   1365
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test <12c> -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <[ 0x10 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x00>:  <0xff>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x01>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x02>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x03>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x04>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x05>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x06>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x07>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x08>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x09>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> reg <0x0a>:  <0x00>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 12c - i2c_write_i2c_block_data / i2c_read_i2c_block_data - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     (11, [0, 17, 34, 51, 68, 0, 102, 0, 255, 170, 170])
+                             shared.i2c_write_i2c_block_data       -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21> (reg <0x00>):  <[ 0x00 0x00 0x11 0x22 0x33 0x44 0x00 0x66 0x77 0x88 0x99 0xaa ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+12
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <4> / addr <0x21> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_i2c_block_data        -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x21>, reg <0x00>:  11 bytes / <[ 0x00 0x11 0x22 0x33 0x44 0x00 0x66 0x00 0xff 0xaa 0xaa ]>
+                        shared-demo.dotest                         -  WARNING:  
+  RETURNED:   (11, [0, 17, 34, 51, 68, 0, 102, 0, 255, 170, 170])
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13a - Instantiation with bad bus_name
+  GIVEN:      (<rgpio.sbc host=testhost port=8889>, [], 5), {}
+  EXPECT:     ValueError: ERROR instantiating <Unknown bus_name>:  bus_name must be type str - Received <[]>, type <<class 'list'>>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: ERROR instantiating <Unknown bus_name>:  bus_name must be type str - Received <[]>, type <<class 'list'>>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13b - Instantiation with bad api str name
+  GIVEN:      ('smbus2', 'my_bus', 5), {}
+  EXPECT:     ValueError: ERROR instantiating <my_bus>:  api must <smbus> or a l/rgpio sbc handle - Received <smbus2>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: ERROR instantiating <my_bus>:  api must <smbus> or a l/rgpio sbc handle - Received <smbus2>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13c - Instantiation with bad i2c_bus_num
+  GIVEN:      (<rgpio.sbc host=testhost port=8889>, 'my_bus', 5), {}
+  EXPECT:     ValueError: ERROR instantiating <my_bus>:  Expecting i2c_bus_num 0 or 1 - Received <5>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: ERROR instantiating <my_bus>:  Expecting i2c_bus_num 0 or 1 - Received <5>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13d - Bad device address
+  GIVEN:      (165, []), {}
+  EXPECT:     ValueError: i2c_write_device <i2c_bus_rgpio_h> target addr out of expected range 0x00-0x7f - Received <165>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_device <i2c_bus_rgpio_h> target addr out of expected range 0x00-0x7f - Received <165>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13e - Bad bytes_list
+  GIVEN:      (127, []), {}
+  EXPECT:     ValueError: i2c_write_device <i2c_bus_rgpio_h> Illegal bytes_list - Received <[]>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_device <i2c_bus_rgpio_h> Illegal bytes_list - Received <[]>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13f - Bad read_byte_count
+  GIVEN:      (127, -1), {}
+  EXPECT:     ValueError: i2c_read_device <i2c_bus_rgpio_h> read_byte_count expected range 1-32 - Received <-1>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_read_device <i2c_bus_rgpio_h> read_byte_count expected range 1-32 - Received <-1>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13g - Bad byte_value
+  GIVEN:      (127, -1), {}
+  EXPECT:     ValueError: i2c_write_byte <i2c_bus_rgpio_h> byte_value expected range 0x00-0xff - Received <-1>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_byte <i2c_bus_rgpio_h> byte_value expected range 0x00-0xff - Received <-1>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13h - Bad reg value
+  GIVEN:      (127, 500, 85), {}
+  EXPECT:     ValueError: i2c_write_byte_data <i2c_bus_rgpio_h> reg number expected range 0x00-0xff - Received <500>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_byte_data <i2c_bus_rgpio_h> reg number expected range 0x00-0xff - Received <500>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13i - Bad word value
+  GIVEN:      (127, 170, 500000, False), {}
+  EXPECT:     ValueError: i2c_write_word_data <i2c_bus_rgpio_h> word_val expected range 0x0000-0xffff - Received <500000>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_word_data <i2c_bus_rgpio_h> word_val expected range 0x0000-0xffff - Received <500000>
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 13j - Bad little_endian value
+  GIVEN:      (127, 170, 500, 85), {}
+  EXPECT:     ValueError: i2c_write_word_data <i2c_bus_rgpio_h> little_endian expected to be bool - Received <85>
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: i2c_write_word_data <i2c_bus_rgpio_h> little_endian expected to be bool - Received <85>
+                        shared-demo.<module>                       -     INFO:  ------------------- setups for the following test <16*> -------------------
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <[ 0x00 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16a - i2c_write_device inaccessible exception - rgpio api
+  GIVEN:      (117, [1]), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <[ 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16b - i2c_read_device inaccessible exception - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16c - i2c_write_byte inaccessible exception - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <0x01>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16d - i2c_read_byte inaccessible exception - rgpio api
+  GIVEN:      (117,), {}
+  EXPECT:     OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16e - i2c_write_byte_data inaccessible exception - rgpio api
+  GIVEN:      (117, 1, 1), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75> reg <0x01>:  <0x01>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16f - i2c_read_byte_data inaccessible exception - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     OSError: i2c_read_byte_data <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_read_byte_data <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16g - i2c_write_word_data inaccessible exception - rgpio api
+  GIVEN:      (117, 1, 1), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.i2c_write_word_data            -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75> (reg <0x01>):  <[ 0x01 0x01 0x00 ]> / <1>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16h - i2c_read_word_data inaccessible exception - rgpio api
+  GIVEN:      (117, 1), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16i - i2c_write_i2c_block_data inaccessible exception - rgpio api
+  GIVEN:      (117, 1, [1]), {}
+  EXPECT:     OSError: i2c_write_i2c_block_data <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.i2c_write_i2c_block_data       -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75> (reg <0x01>):  <[ 0x01 0x01 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_i2c_block_data <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 16j - i2c_read_i2c_block_data inaccessible exception - rgpio api
+  GIVEN:      (117, 1, 1), {}
+  EXPECT:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                        shared-demo.dotest                         -    ERROR:  
+  RAISED:     OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                        shared-demo.<module>                       -  WARNING:  
+
+---- Cleanup --------------------------------------------------------
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <1> / addr <0x71>
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <2> / addr <0x75>
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <3> / addr <0x50>
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <4> / addr <0x21>

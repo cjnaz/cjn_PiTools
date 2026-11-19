@@ -128,36 +128,54 @@ Supports smbus, lgpio, and rgpio api modes
                 raise ValueError (f"i2c_write_device <{self.bus_name}> Illegal bytes_list - Received <{bytes_list}>")
 
             if shared_logger.isEnabledFor(logging.DEBUG):
-                shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}>:  <{_bytes_to_str(bytes_list)}>")
+                shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}>:  <{_bytes_to_str(bytes_list)}>")
 
-        if self.api == 'smbus':
-            try:
-                if len(bytes_list) == 1:
-                    self.smbus_handle.write_byte_data(addr, 0, bytes_list[0])   # returns None
-                else:
-                    # self.smbus_handle.write_block_data(addr, 0)
-                    
+        try:
+            if self.api == 'smbus':
+                msg = i2c_msg.write(addr, bytes_list)
+                self.smbus_handle.i2c_rdwr(msg)
 
-                    msg = i2c_msg.write(addr, bytes_list)
-                    self.smbus_handle.i2c_rdwr(msg)
-
-                    # b0 = bytes_list[0]
-                    # b1plus = bytes_list[1:]
-                    # self.smbus_handle.write_i2c_block_data(addr, b0, b1plus)    # returns None
-
-            except Exception as e:
-                raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
-        else:   # l/rgpio API
-            try:
+            else:   # l/rgpio API
                 i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
                 xx = self.api.i2c_write_device(i2c_device_handle, bytes_list)
-            except Exception as e:
-                raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
     
-            if xx < 0:
-                raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> failed - error code <{xx}>")
+                if xx < 0:
+                    raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> failed - error code <{xx}>")
+
+        except Exception as e:
+            raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
 
         return len(bytes_list)
+
+
+        # if self.api == 'smbus':
+        #     try:
+        #         # if len(bytes_list) == 1:
+        #         #     self.smbus_handle.write_byte_data(addr, 0, bytes_list[0])   # returns None
+        #         # else:
+        #             # self.smbus_handle.write_block_data(addr, 0)
+                    
+
+        #             msg = i2c_msg.write(addr, bytes_list)
+        #             self.smbus_handle.i2c_rdwr(msg)
+
+        #             # b0 = bytes_list[0]
+        #             # b1plus = bytes_list[1:]
+        #             # self.smbus_handle.write_i2c_block_data(addr, b0, b1plus)    # returns None
+
+        #     except Exception as e:
+        #         raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+        # else:   # l/rgpio API
+        #     try:
+        #         i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+        #         xx = self.api.i2c_write_device(i2c_device_handle, bytes_list)
+        #     except Exception as e:
+        #         raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+    
+        #     if xx < 0:
+        #         raise OSError (f"i2c_write_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> failed - error code <{xx}>")
+
+        # return len(bytes_list)
 
 
     #=====================================================================================
@@ -203,29 +221,59 @@ Supports smbus, lgpio, and rgpio api modes
             if read_byte_count < 1  or  read_byte_count > 32:
                 raise ValueError (f"i2c_read_device <{self.bus_name}> read_byte_count expected range 1-32 - Received <{read_byte_count}>")
 
-        if self.api == 'smbus':
-            msg = i2c_msg.read(addr, read_byte_count)
-            try:
+        try:
+            if self.api == 'smbus':
+                msg = i2c_msg.read(addr, read_byte_count)
                 self.smbus_handle.i2c_rdwr(msg)
                 bytes_list =    list(msg)
                 count =         read_byte_count
-            except Exception as e:
-                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
-        else:   # l/rgpio API
-            i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
-            try:
+
+            else:   # l/rgpio API
+                i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
                 count, data = self.api.i2c_read_device(i2c_device_handle, read_byte_count)
                 bytes_list = list(data)
-            except Exception as e:
-                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
 
-            if count < 0:
-                raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> failed - error code {count}")
+                if count < 0:
+                    raise OSError (f"i2c_read_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> failed - error code {count}")
+
+        except Exception as e:
+            raise OSError (f"i2c_read_device <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
 
         if not quiet  and  shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>:  {count} bytes / <{_bytes_to_str(bytes_list)}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}>:  {count} bytes / <{_bytes_to_str(bytes_list)}>")
 
         return count, bytes_list
+
+
+        # if not quiet:
+        #     if addr < 0x00  or  addr > 0x7f:
+        #         raise ValueError (f"i2c_read_device <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        #     if read_byte_count < 1  or  read_byte_count > 32:
+        #         raise ValueError (f"i2c_read_device <{self.bus_name}> read_byte_count expected range 1-32 - Received <{read_byte_count}>")
+
+        # if self.api == 'smbus':
+        #     msg = i2c_msg.read(addr, read_byte_count)
+        #     try:
+        #         self.smbus_handle.i2c_rdwr(msg)
+        #         bytes_list =    list(msg)
+        #         count =         read_byte_count
+        #     except Exception as e:
+        #         raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+        # else:   # l/rgpio API
+        #     i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+        #     try:
+        #         count, data = self.api.i2c_read_device(i2c_device_handle, read_byte_count)
+        #         bytes_list = list(data)
+        #     except Exception as e:
+        #         raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+
+        #     if count < 0:
+        #         raise OSError (f"i2c_read_device <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> failed - error code {count}")
+
+        # if not quiet  and  shared_logger.isEnabledFor(logging.DEBUG):
+        #     shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>:  {count} bytes / <{_bytes_to_str(bytes_list)}>")
+
+        # return count, bytes_list
 
 
     #=====================================================================================
@@ -266,7 +314,7 @@ Supports smbus, lgpio, and rgpio api modes
             raise ValueError (f"i2c_write_byte <{self.bus_name}> byte_value expected range 0x00-0xff - Received <{byte_value}>")
 
         if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}>:  <{_bytes_to_str(byte_value)}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}>:  <{_bytes_to_str(byte_value)}>")
 
         return self.i2c_write_device(addr, [byte_value], quiet=True)
 
@@ -308,7 +356,7 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
         xx = self.i2c_read_device(addr, 1, quiet=True)[1][0]
 
         if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>:  <{_bytes_to_str(xx)}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}>:  <{_bytes_to_str(xx)}>")
 
         return xx
 
@@ -356,7 +404,7 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
             raise ValueError (f"i2c_write_byte_data <{self.bus_name}> byte_value expected range 0x00-0xff - Received <{byte_value}>")
 
         if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}> reg <0x{reg:0>2x}>:  <{_bytes_to_str(byte_value)}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> reg <0x{reg:0>2x}>:  <{_bytes_to_str(byte_value)}>")
 
         return self.i2c_write_device(addr, [reg, byte_value], quiet=True)
 
@@ -401,27 +449,38 @@ of [bytes_list] is 1).  From this tuple the returned byte is extracted from the 
         if reg < 0x00  or  reg > 0xff:
             raise ValueError (f"i2c_read_byte_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
 
-        if self.api == 'smbus':
-            try:
+        try:
+            if self.api == 'smbus':
                 read_byte = self.smbus_handle.read_byte_data(addr, reg)
-            except Exception as e:
-                raise OSError (f"i2c_read_byte_data <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
-        else:   # l/rgpio API
-            i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
-            read_byte = self.api.i2c_read_byte_data(i2c_device_handle, reg)
-            # self.i2c_write_device(addr, [reg], quiet=True)
-            # count, data = self.i2c_read_device(addr, 1, quiet=True)
-            # read_byte = data[0]
+
+            else:   # l/rgpio API
+                i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+                read_byte = self.api.i2c_read_byte_data(i2c_device_handle, reg)
+        except Exception as e:
+            raise OSError (f"i2c_read_byte_data <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+
+        if shared_logger.isEnabledFor(logging.DEBUG):
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}>, reg <0x{reg:0>2x}>:  <{_bytes_to_str(read_byte)}>")
+
+        return read_byte
+
+        # if self.api == 'smbus':
+        #     try:
+        #         read_byte = self.smbus_handle.read_byte_data(addr, reg)
+        #     except Exception as e:
+        #         raise OSError (f"i2c_read_byte_data <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+        # else:   # l/rgpio API
+        #     i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+        #     read_byte = self.api.i2c_read_byte_data(i2c_device_handle, reg)
+        #     # self.i2c_write_device(addr, [reg], quiet=True)
+        #     # count, data = self.i2c_read_device(addr, 1, quiet=True)
+        #     # read_byte = data[0]
 
         # else:   # l/rgpio API
         #     self.i2c_write_device(addr, [reg], quiet=True)
         #     count, data = self.i2c_read_device(addr, 1, quiet=True)
         #     read_byte = data[0]
 
-        if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>, reg <0x{reg:0>2x}>:  <{_bytes_to_str(read_byte)}>")
-
-        return read_byte
 
 
     #=====================================================================================
@@ -484,7 +543,7 @@ the SMBus specification.  If `little_endian` is set False then the MSB is transf
         bytes_list = [reg, b0, b1]
 
         if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}> (reg <0x{reg:0>2x}>):  <{_bytes_to_str(bytes_list)}> / <{word_value}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> (reg <0x{reg:0>2x}>):  <{_bytes_to_str(bytes_list)}> / <{word_value}>")
 
         return self.i2c_write_device(addr, bytes_list, quiet=True)
 
@@ -542,11 +601,12 @@ the SMBus specification.  If `little_endian` is set False then the MSB is transf
             try:
                 word = self.smbus_handle.read_word_data(addr, reg)
             except Exception as e:
-                raise OSError (f"i2c_read_word_data <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+                raise OSError (f"i2c_read_word_data <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
             if not little_endian:
                 lsB = (word >> 8) & 0xff
                 msB = word & 0xff
                 word = msB << 8 | lsB
+
         else:   # l/rgpio API
             self.i2c_write_device(addr, [reg], quiet=True)
             count, bytes_list = self.i2c_read_device(addr, 2, quiet=True)
@@ -560,7 +620,7 @@ the SMBus specification.  If `little_endian` is set False then the MSB is transf
             word = msB << 8 | lsB
 
         if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> reg <0x{reg:0>2x}>:  <0x{word:0>4x}> / <{word}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> reg <0x{reg:0>2x}>:  <0x{word:0>4x}> / <{word}>")
 
         return (word)
 
@@ -611,22 +671,43 @@ the SMBus specification.  If `little_endian` is set False then the MSB is transf
         _data = [reg, *bytes_list]
 
         if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}> (reg <0x{reg:0>2x}>):  <{_bytes_to_str(_data)}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> (reg <0x{reg:0>2x}>):  <{_bytes_to_str(_data)}>")
 
-        if self.api == 'smbus':
-            self.smbus_handle.write_i2c_block_data(addr, reg, bytes_list)
-            return len(_data)
-            # self.smbus_handle.write_block_data(addr, reg, bytes_list)
-            # return 
-        else:
-            i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
-            self.api.i2c_write_i2c_block_data(i2c_device_handle, reg, bytes_list)
-            return len(_data)
+        try:
+            if self.api == 'smbus':
+                self.smbus_handle.write_i2c_block_data(addr, reg, bytes_list)
+                return len(_data)
 
-            # return self.i2c_write_device(addr, _data, quiet=True)
+            else:   # l/rgpio API
+                i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+                self.api.i2c_write_i2c_block_data(i2c_device_handle, reg, bytes_list)
+                return len(_data)
+
+        except Exception as e:
+            raise OSError (f"i2c_write_i2c_block_data <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
 
 
-        # return self.i2c_write_device(addr, _data, quiet=True)
+        # if addr < 0x00  or  addr > 0x7f:
+        #     raise ValueError (f"i2c_write_i2c_block_data <{self.bus_name}> target addr out of expected range 0x00-0x7f - Received <{addr}>")
+        # if reg < 0x00  or  reg > 0xff:
+        #     raise ValueError (f"i2c_write_i2c_block_data <{self.bus_name}> reg number expected range 0x00-0xff - Received <{reg}>")
+        # if not isinstance(bytes_list, list)  or  len(bytes_list) == 0:
+        #     raise ValueError (f"i2c_write_i2c_block_data <{self.bus_name}> Illegal bytes_list - Received <{bytes_list}>")
+
+        # _data = [reg, *bytes_list]
+
+        # if shared_logger.isEnabledFor(logging.DEBUG):
+        #     shared_logger.debug (f"<{self.bus_name}> write bus <{self.i2c_bus_num}> to addr <0x{addr:0>2x}> (reg <0x{reg:0>2x}>):  <{_bytes_to_str(_data)}>")
+
+        # if self.api == 'smbus':
+        #     self.smbus_handle.write_i2c_block_data(addr, reg, bytes_list)
+        #     return len(_data)
+        #     # self.smbus_handle.write_block_data(addr, reg, bytes_list)
+        #     # return 
+        # else:
+        #     i2c_device_handle = self.get_lrgpio_i2c_device_handle(addr)
+        #     self.api.i2c_write_i2c_block_data(i2c_device_handle, reg, bytes_list)
+        #     return len(_data)
 
 
     #=====================================================================================
@@ -678,13 +759,14 @@ the SMBus specification.  If `little_endian` is set False then the MSB is transf
                 bytes_list = self.smbus_handle.read_i2c_block_data(addr, reg, read_byte_count)
                 rd_count = read_byte_count
             except Exception as e:
-                raise OSError (f"i2c_read_i2c_block_data <{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+                raise OSError (f"i2c_read_i2c_block_data <{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}> ERROR:  {type(e).__name__}: {e}")
+
         else:   # l/rgpio API
             self.i2c_write_device(addr, [reg], quiet=True)
             rd_count, bytes_list = self.i2c_read_device(addr, read_byte_count, quiet=True)
 
         if shared_logger.isEnabledFor(logging.DEBUG):
-            shared_logger.debug (f"<{self.bus_name}> read bus <{self.i2c_bus_num}> from addr <0x{addr:0>2x}>, reg <0x{reg:0>2x}>:  {rd_count} bytes / <{_bytes_to_str(bytes_list)}>")
+            shared_logger.debug (f"<{self.bus_name}> bus <{self.i2c_bus_num}> addr <0x{addr:0>2x}>, reg <0x{reg:0>2x}>:  {rd_count} bytes / <{_bytes_to_str(bytes_list)}>")
 
         return (rd_count, bytes_list)
 
