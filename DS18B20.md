@@ -20,7 +20,7 @@ Supports:
  - async_io (just needs development)
  - Other sensor models
 
-Tested on Python 3.9.2 and kernel version 6.1.21-v7+ #1642 SMP Mon Apr  3 17:20:52 BST 2023, and should work on similar kernel versions since about 2020.
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 Do read the [fine datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf).
 

@@ -13,9 +13,9 @@ Supports:
 - writing and reading the alert limit registers
 - reading and resetting the lowest and highest conversion result capture registers
 - Detailed debug-level visibility on operations
-- Both smbus and pigpio (local and remote) interfaces/APIs
+- smbus and lgpio/rgpio (local and remote) interfaces/APIs
 
-Tested on Python 3.9.2.
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 Do read the [fine datasheet](https://www.ti.com/lit/ds/symlink/adc121c021.pdf?ts=1772539859300&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FADC121C021).
 
@@ -53,8 +53,8 @@ $ ./ADC121C_README_ex.py
 DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> ***** write_config() <0b00000000>
 DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> New ADC121C device defined at addr <0x50> using api <smbus> on i2c bus <1>
 DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> ***** read_conversion_result()
-DEBUG:cjn_PiTools.ADC121C:Conversion result <My_ADC121C>:  (0x08 0x03) = <2.103V>, Alert flag <0>
-<My_ADC121C> measured: <2.103076171875>
+DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> Conversion result:  (0x08 0x01) = <2.101V>, Alert flag <0>
+<My_ADC121C> measured: <2.1010253906250003>
 ```
 
 <br>

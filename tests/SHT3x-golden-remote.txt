@@ -1,0 +1,458 @@
+                         SHT3x-demo.<module>                       -  WARNING:  
+
+---- Test Init ------------------------------------------------------
+                             shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_rgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
+                            PCA9548.__init__                       -    DEBUG:  <PCA9548_Res_rgpio> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.__init__                       -    DEBUG:  <sht3x44_rgpio> New SHT3x device defined at addr <0x44> using api <l/rgpio> on i2c bus <1>
+                              SHT3x.__init__                       -    DEBUG:  <sht3x45_rgpio> New SHT3x device defined at addr <0x45> using api <l/rgpio> on i2c bus <1>
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 1c - single_shot & fetch_data execution time rgpio api, default C, High, CS
+  GIVEN:      (), {}
+  EXPECT:     Temp & RH results
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x40 0xbc ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0040
+                              SHT3x.single_shot                    -    DEBUG:  <sht3x44_rgpio> ***** single_shot()  <High_CS>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x2c 0x06 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb7 0xd1 0x7e 0x2e 0x4e ]>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
+  temp data returned bytes: 0x63 0xb7 0xd1,  calc CRC: <0xd1>
+  RH   data returned bytes: 0x7e 0x2e 0x4e,  calc CRC: <0x4e>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.3
+                         SHT3x-demo.func                           -     INFO:  Single shot High_CS total execution time: 17.241 ms
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   (23.16548409246967, 49.289692530708784)
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 1f - single_shot & fetch_data execution time rgpio api, default C, Medium, CS
+  GIVEN:      (), {}
+  EXPECT:     Temp & RH results
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                              SHT3x.single_shot                    -    DEBUG:  <sht3x44_rgpio> ***** single_shot()  <Medium_CS>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x2c 0x0d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x16 0x32 ]>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x16 0x32,  calc CRC: <0x32>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.3
+                         SHT3x-demo.func                           -     INFO:  Single shot Medium_CS total execution time: 8.250 ms
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   (23.15213244831007, 49.25307087815671)
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 1i - single_shot & fetch_data execution time rgpio api, default C, Low, CS
+  GIVEN:      (), {}
+  EXPECT:     Temp & RH results
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                              SHT3x.single_shot                    -    DEBUG:  <sht3x44_rgpio> ***** single_shot()  <Low_CS>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x2c 0x10 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xc7 0x29 0x7e 0x59 0x21 ]>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
+  temp data returned bytes: 0x63 0xc7 0x29,  calc CRC: <0x29>
+  RH   data returned bytes: 0x7e 0x59 0x21,  calc CRC: <0x21>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  Single shot Low_CS total execution time: 8.298 ms
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   (23.20820935378042, 49.35530632486458)
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 2c - Heater control & status register - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     None
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  soft_reset()        returned 0
+                              SHT3x.heater_enable                  -    DEBUG:  <sht3x44_rgpio> ***** heater_enable()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x6d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x20 0x00 0x5d ]>
+                              SHT3x.heater_enable                  -    DEBUG:  <sht3x44_rgpio> Status reg:  0x2000
+                         SHT3x-demo.func                           -     INFO:  heater_enable()     returned 0
+                              SHT3x.heater_disable                 -    DEBUG:  <sht3x44_rgpio> ***** heater_disable()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x66 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.heater_disable                 -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  heater_disable()    returned 0
+                              SHT3x.heater_enable                  -    DEBUG:  <sht3x44_rgpio> ***** heater_enable()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x6d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x20 0x00 0x5d ]>
+                              SHT3x.heater_enable                  -    DEBUG:  <sht3x44_rgpio> Status reg:  0x2000
+                         SHT3x-demo.func                           -     INFO:  heater_enable()     returned 0
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> ***** read_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x20 0x00 0x5d ]>
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> status reg raw data: 0x20 0x00 0x5d,  calc CRC: <0x5d>
+                              SHT3x.read_status_reg                -     INFO:    Heater ON
+                         SHT3x-demo.func                           -     INFO:  read_status_reg()   returned 0x2000
+                              SHT3x.clear_status_reg               -    DEBUG:  <sht3x44_rgpio> ***** clear_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x41 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x20 0x00 0x5d ]>
+                              SHT3x.clear_status_reg               -    DEBUG:  <sht3x44_rgpio> Status reg:  0x2000
+                         SHT3x-demo.func                           -     INFO:  clear_status_reg()  returned 0
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  soft_reset()        returned 0
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> ***** read_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> status reg raw data: 0x00 0x00 0x81,  calc CRC: <0x81>
+                         SHT3x-demo.func                           -     INFO:  read_status_reg()   returned 0x0000
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   None
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 4c - Read two sensors at diff addresses - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     None
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_rgpio_h soft_reset()       returned 0
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x45_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x45_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_rgpio_h soft_reset()       returned 0
+                              SHT3x.clear_status_reg               -    DEBUG:  <sht3x44_rgpio> ***** clear_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x41 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.clear_status_reg               -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_rgpio_h clear_status_reg() returned 0
+                              SHT3x.clear_status_reg               -    DEBUG:  <sht3x45_rgpio> ***** clear_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0x30 0x41 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.clear_status_reg               -    DEBUG:  <sht3x45_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_rgpio_h clear_status_reg() returned 0
+                              SHT3x.single_shot                    -    DEBUG:  <sht3x44_rgpio> ***** single_shot()  <High_CS>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x2c 0x06 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xd1 0xcc 0x7e 0x26 0xf7 ]>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
+  temp data returned bytes: 0x63 0xd1 0xcc,  calc CRC: <0xcc>
+  RH   data returned bytes: 0x7e 0x26 0xf7,  calc CRC: <0xf7>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.3
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_rgpio_h single_shot()      returned (23.234912642099644, 49.27748531319143)
+                              SHT3x.single_shot                    -    DEBUG:  <sht3x45_rgpio> ***** single_shot()  <High_CS>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0x2c 0x06 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> ***** fetch_data()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  6 bytes / <[ 0x64 0xe2 0xf4 0x82 0xbe 0xdb ]>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Temp/RH raw data:
+  temp data returned bytes: 0x64 0xe2 0xf4,  calc CRC: <0xf4>
+  RH   data returned bytes: 0x82 0xbe 0xdb,  calc CRC: <0xdb>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Calculated temp (C):      24.0
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Calculated RH:            51.1
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_rgpio_h single_shot()      returned (23.963912413214317, 51.07194628824293)
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> ***** read_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> status reg raw data: 0x00 0x00 0x81,  calc CRC: <0x81>
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_rgpio_h read_status_reg()  returned 0x0000
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x45_rgpio> ***** read_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x45_rgpio> status reg raw data: 0x00 0x00 0x81,  calc CRC: <0x81>
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_rgpio_h read_status_reg()  returned 0x0000
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_rgpio_h soft_reset()       returned 0
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x45_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x45_rgpio> Status reg:  0x0000
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_rgpio_h soft_reset()       returned 0
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   None
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14a - Bad sensor address
+  GIVEN:      (), {}
+  EXPECT:     ValueError: <sht3x40> SHT3x device address must be 0x44 or 0x45.  Received <0x40>
+                         SHT3x-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: <sht3x40> SHT3x device address must be 0x44 or 0x45.  Received <0x40>
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14b - Attempt soft_reset() with inaccessible device - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     -256 (I2C_ERROR)
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b10000000>, channels <7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> I2C_ERROR
+  OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x44> ERROR:  error: 'i2c write failed'
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   -256
+                         SHT3x-demo.<module>                       -     INFO:  ------------------- cleanup after test <14b> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14c - Attempt fetch_data() with inaccessible device - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     (-256, -256) (I2C_ERROR)
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b10000000>, channels <7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> I2C_ERROR
+  OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x44> ERROR:  error: 'i2c read failed'
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   (-256, -256)
+                         SHT3x-demo.<module>                       -     INFO:  ------------------- cleanup after test <14c> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14d - Attempt fetch_data() with invalid repeatability - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     ValueError: <sht3x44_rgpio> Invalid Single Shot mode selection - received repeatability <NOTA>
+                         SHT3x-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: <sht3x44_rgpio> Invalid Single Shot mode selection - received repeatability <NOTA>
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14e - Attempt start_periodic_DA() with invalid repeatability & mps - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     ValueError: <sht3x44_rgpio> Invalid Periodic Data Acquisition mode selection - received repeatability <NOTA>, mps: <16>
+                              SHT3x.start_periodic_DA              -    DEBUG:  <sht3x44_rgpio> ***** start_periodic_DA()
+                         SHT3x-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: <sht3x44_rgpio> Invalid Periodic Data Acquisition mode selection - received repeatability <NOTA>, mps: <16>
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14f - fetch_data() CRC fail - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     (-255, -255)
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                              SHT3x.start_periodic_DA              -    DEBUG:  <sht3x44_rgpio> ***** start_periodic_DA()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x22 0x36 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x60 0x3a ]>
+                              SHT3x.start_periodic_DA              -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0060
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb7 0xd1 0x7d 0xf8 0xc1 ]>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
+  temp data returned bytes: 0x63 0xb7 0x00,  calc CRC: <0xd1>
+  RH   data returned bytes: 0x7d 0xf8 0x00,  calc CRC: <0xc1>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> temp data CRC error
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):     -255.0
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> RH data CRC error
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:           -255.0
+                              SHT3x.stop_periodic_DA               -    DEBUG:  <sht3x44_rgpio> ***** stop_periodic_DA()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x93 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.stop_periodic_DA               -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   (-255, -255)
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14g - read_status_reg() CRC fail - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     -255
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> ***** read_status_reg()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> status reg raw data: 0x00 0x00 0x00,  calc CRC: <0x81>
+                              SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> status register data CRC error
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   -255
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14h - Single Shot, C, High, 0.1ms - measurement busy - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     (-256, -256) (I2C_ERROR)
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0000
+                              SHT3x.single_shot                    -    DEBUG:  <sht3x44_rgpio> ***** single_shot()  <High_noCS>
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x24 0x00 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> I2C_ERROR
+  OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x44> ERROR:  error: 'i2c read failed'
+                         SHT3x-demo.dotest                         -  WARNING:  
+  RETURNED:   (-256, -256)
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14i - Single Shot invalid reading_wait - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     ValueError: <sht3x44_rgpio> Invalid reading_wait value - expecting -1 or >= 0.0 - received <-2>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x40 0xbc ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0040
+                         SHT3x-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: <sht3x44_rgpio> Invalid reading_wait value - expecting -1 or >= 0.0 - received <-2>
+                         SHT3x-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 14j - Single Shot invalid reading_wait - rgpio api
+  GIVEN:      (), {}
+  EXPECT:     ValueError: <sht3x44_rgpio> Invalid reading_wait value - expecting -1 or >= 0.0 - received <['hello']>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x40 0xbc ]>
+                              SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> Status reg:  0x0040
+                         SHT3x-demo.dotest                         -    ERROR:  
+  RAISED:     ValueError: <sht3x44_rgpio> Invalid reading_wait value - expecting -1 or >= 0.0 - received <['hello']>
+                         SHT3x-demo.<module>                       -  WARNING:  
+
+---- Cleanup --------------------------------------------------------
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <1> / addr <0x71>
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <2> / addr <0x44>
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <3> / addr <0x45>

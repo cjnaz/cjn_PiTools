@@ -13,9 +13,9 @@ Supports:
 - writing and reading the alert limit registers
 - reading and resetting the lowest and highest conversion result capture registers
 - Detailed debug-level visibility on operations
-- Both smbus and pigpio (local and remote) interfaces/APIs
+- smbus and lgpio/rgpio (local and remote) interfaces/APIs
 
-Tested on Python 3.9.2.
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 Do read the [fine datasheet](https://www.ti.com/lit/ds/symlink/adc121c021.pdf?ts=1772539859300&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FADC121C021).
 
@@ -53,8 +53,8 @@ $ ./ADC121C_README_ex.py
 DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> ***** write_config() <0b00000000>
 DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> New ADC121C device defined at addr <0x50> using api <smbus> on i2c bus <1>
 DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> ***** read_conversion_result()
-DEBUG:cjn_PiTools.ADC121C:Conversion result <My_ADC121C>:  (0x08 0x03) = <2.103V>, Alert flag <0>
-<My_ADC121C> measured: <2.103076171875>
+DEBUG:cjn_PiTools.ADC121C:<My_ADC121C> Conversion result:  (0x08 0x01) = <2.101V>, Alert flag <0>
+<My_ADC121C> measured: <2.1010253906250003>
 ```
 
 <br>
@@ -144,7 +144,7 @@ Create an ADC121C family device instance
 `alert_flag_en` (int, default 0)
 - Value for the Alert Flag Enable field in the configuration register
 - Must be 0 or 1
-- Default 0 is Alert Flag disabled - disable alert status bit [D15] in the Conversion Result register
+- Default 0 is Alert Flag disabled - disable alert status bit [D15] in the Conversion Result Register
 - This value (or the field bit within `config_byte`, if specified) is used as the default value in later `write_config()` calls
 
 `alert_pin_en` (int, default 0)
@@ -193,17 +193,19 @@ Create an ADC121C family device instance
 
 ---
 
-# read_conversion_result () - Return the measured voltage
+# read_conversion_result (force_address=False) - Return the measured voltage
 
 ***ADC121C class member function***
 
 
 ### Args
 `force_address` (bool, default False)
-- If True, force the Address Pointer Register byte to be written
-- Needed if a separate process should access the device and independently change the address pointer register
-while the current process thinks the the register still points to the conversion result register (and thus does 
-not write/update the address pointer register).
+- APIs in this module track the most recently accessed register.
+- If False, the Address Pointer Register is only set if the Conversion Result Register was not the most recently accessed register.
+- If True, force the Address Pointer Register byte to be written to point to the Conversion Result Register.  Set to True if a 
+separate process can access the device and independently change the Address Pointer Register,
+while the current process thinks the the register still points to the Conversion Result Register (and thus does 
+not write/update the Address Pointer Register).
 
 
 ### Returns
@@ -213,7 +215,7 @@ not write/update the address pointer register).
 
 ### Behaviors and rules
 - The 12-bit code read from the device is scaled by Vref and returned as the measured voltage
-- Setting the register Address Pointer to the Conversion Result register is skipped on consecutive calls
+- Setting the register Address Pointer to the Conversion Result Register is skipped on consecutive calls
 to `read_conversion_result()`
 
 <br/>
@@ -342,12 +344,14 @@ to construct the configuration byte.  For example:
 ### Behaviors and rules
 - If debug logging is enabled for this module then the configuration register value is decoded, e.g.,
 
-        ADC121C.read_config     -    DEBUG:  <ADC_xx> configuration register <0b00111000> settings:
-        cycle_time:     <0b001>
-        alert_hold:     <1>
-        alert_flag_en:  <1>
-        alert_pin_en:   <0>
-        polarity:       <0>
+```
+  ADC121C.read_config     -    DEBUG:  <ADC_xx> configuration register <0b00111000> settings:
+    cycle_time:     <0b001>
+    alert_hold:     <1>
+    alert_flag_en:  <1>
+    alert_pin_en:   <0>
+    polarity:       <0>
+```
 
 <br/>
 
@@ -505,7 +509,7 @@ The register value is converted to a voltage based on Vref
 ### Behaviors and rules
 - The datasheet says that the capture lowest/highest conversion results only works with Automatic Conversion modes (Cycle Time codes 0b001 thru 0b111).
 I find that the capture lowest/highest feature also works in Normal mode (Cycle Time code 0b000).
-- If switching from an Automatic Conversion mode to Normal mode note that the lowest conversion register may capture code 0x0000 (0.0V).
+- If switching from an Automatic Conversion mode to Normal mode note then the lowest conversion register may capture code 0x0000 (0.0V).
 If using the capture lowest/highest conversion feature it is best to read these registers before stopping the Automatic Conversion
 mode (switching to Normal mode).
 

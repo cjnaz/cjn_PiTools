@@ -30,7 +30,6 @@ OLAT_ADDR =     0x0A #  Output Latch            Output pin states, as written
 mcp23008_logger = logging.getLogger('cjn_PiTools.MCP23008')
 
 
-
 #=====================================================================================
 #=====================================================================================
 #  C l a s s   M C P 2 3 0 0 8
@@ -81,8 +80,8 @@ Create an MCP23008 device instance.  The SPI-based MCP23S08 is not supported.
     Reg name | Default initialization value | Notes
     --- | --- | ---
     'IODIR'   | 0b11111111 | All pins default to input mode
-    'IPOL'    | 0b00000000 | See datasheet for interrupt related settings
-    'GPINTEN' | 0b00000000
+    'IPOL'    | 0b00000000
+    'GPINTEN' | 0b00000000 | See datasheet for interrupt related settings
     'DEFVAL': | 0b00000000
     'INTCON': | 0b00000000
     'IOCON':  | 0b00100000 | Auto increment disabled, all other features per datasheet default
@@ -190,8 +189,6 @@ on the default initialization values listed above.
             init = self.registers[item]['init']
             try:
                 self.pi_i2c_bus_handle.i2c_write_byte_data (self.device_addr, self.registers[item]['addr'], init)
-                # self.pi_i2c_bus_handle.i2c_write_i2c_block_data (self.device_addr, self.registers[item]['addr'], [init])
-                # self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [self.registers[item]['addr'], init])
             except Exception as e:
                 mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
                 return I2C_ERROR
@@ -231,41 +228,21 @@ values, and current read values, e.g.,
 
         
 ### Behaviors and rules
-- The GPIO read value shows both output and input pin states.  'GPIO's cached value should be ignored.
+- The GPIO register's _Read value_ shows current output and input pin states.  The _Cached value_ should be ignored.
 """
         mcp23008_logger.debug (f"<{self.device_name}> ***** registers_dump()")
         xx = ''
         for item in self.registers:
             try:
                 read_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, self.registers[item]['addr'])
-                # self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[item]['addr']])
-                # count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
             except Exception as e:
                 mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
                 return I2C_ERROR
 
             init_value =    self.registers[item]['init']
             cached_value =  self.registers[item]['cached']
-            # read_value =    bytes_list[0]
             xx += f"\n  {item:8}:  Init value: 0b{init_value:0>8b}, Cached value: 0b{cached_value:0>8b}, Read value: 0b{read_value:0>8b}"
         return xx
-
-
-        # mcp23008_logger.debug (f"<{self.device_name}> ***** registers_dump()")
-        # xx = ''
-        # for item in self.registers:
-        #     try:
-        #         self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[item]['addr']])
-        #         count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
-        #     except Exception as e:
-        #         mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
-        #         return I2C_ERROR
-
-        #     init_value =    self.registers[item]['init']
-        #     cached_value =  self.registers[item]['cached']
-        #     read_value =    bytes_list[0]
-        #     xx += f"\n  {item:8}:  Init value: 0b{init_value:0>8b}, Cached value: 0b{cached_value:0>8b}, Read value: 0b{read_value:0>8b}"
-        # return xx
 
 
     #=====================================================================================
@@ -283,7 +260,7 @@ values, and current read values, e.g.,
 
 ### Args
 `reg_dict` (dict)
-- The dictionary format is {'reg name1': value1, 'reg name2': value2, ... } (same as `init_settings` in class instantiation)
+- The dictionary format is {'reg name1': value1, 'reg name2': value2, ... } (same format as `init_settings` in class instantiation)
 - Values must be ints in range 0x00 to 0xFF
 - These specified values are written to the respective registers and saved to the 'cached' fields in the 
 `registers` instance attribute
@@ -296,7 +273,7 @@ values, and current read values, e.g.,
 
         
 ### Behaviors and rules
-- Each register is written in full.  See `set_bits()` for setting specific bits within a register
+- Each register is written in full.  See `set_bits()` for setting specific bits within a register.
 """
         mcp23008_logger.debug (f"<{self.device_name}> ***** set_registers()")
         for item in reg_dict:
@@ -317,7 +294,7 @@ values, and current read values, e.g.,
 
             # Write the register
             try:
-                self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [self.registers[item]['addr'], value])
+                self.pi_i2c_bus_handle.i2c_write_byte_data (self.device_addr, self.registers[item]['addr'], value)
                 mcp23008_logger.debug (f"<{self.device_name}> Reg <{item}> set to <0b{value:0>8b}>")
             except Exception as e:
                 mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
@@ -343,7 +320,7 @@ values, and current read values, e.g.,
 This method is useful for setting features/values on specific pins while leaving other pin unchanged.
 Examples:
 - Turn on or off interrupt modes on specific input pins
-- Set a specific output pin to a value
+- Set a specific output pin to high or low while leaving other output pins unchanged
 
 
 ### Args
@@ -355,7 +332,7 @@ Examples:
 - Must be in the range of 0x00 to 0xFF
 
 `mask` (int)
-- The mask selecting which bits will be applied to the register `reg_name`
+- The mask selecting which `bits` will be applied to the register `reg_name`
 - Logic 1 selects an active/applied bit position, while logic 0 masked bits are unchanged
 - Must be in the range of 0x00 to 0xFF
 
@@ -367,8 +344,8 @@ Examples:
 
         
 ### Behaviors and rules
-- `mask`-selected bits are modified using the `reg_name`'s 'cached' field.  In other words, the bit changes 
-are made to the cached value, not the value read from the device.
+- `mask`-selected bits are modified using the `reg_name`'s 'cached' field.  In other words, _the bit changes 
+are made to the cached value, not the value read from the device._
 - The modified register value is saved to 'cached'
 """
         mcp23008_logger.debug (f"<{self.device_name}> ***** set_bits()")
@@ -385,13 +362,13 @@ are made to the cached value, not the value read from the device.
 
         # Merge the changed bits into the cached value
         value = self.registers[reg_name]['cached']  # Cached    1010 1010
-        _bits = bits & mask                         # _bits=    0000 0110
+        _bits = bits & mask                         # _bits=    0000 0110, given bits= 0000_0110, mask= 0000_1111
         _value = value & ~mask                      # _value=   1010 0000
         value = _value | _bits                      # value=    1010 0110
 
         # Write the register
         try:
-            self.pi_i2c_bus_handle.i2c_write_device (self.device_addr, [self.registers[reg_name]['addr'], value])
+            self.pi_i2c_bus_handle.i2c_write_byte_data (self.device_addr, self.registers[reg_name]['addr'], value)
             mcp23008_logger.debug (f"<{self.device_name}> Reg <{reg_name}> set to <0b{value:0>8b}>")
         except Exception as e:
             mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
@@ -411,7 +388,7 @@ are made to the cached value, not the value read from the device.
 
     def read_reg(self, reg_name):
         """
-## read_reg (reg_name) - Return the value of the specified register as read from the device
+## read_reg (reg_name) - Return the value of the specified register _as read from the device_ (not the cached value)
 
 ***MCP23008 class member function***
 
@@ -435,15 +412,8 @@ are made to the cached value, not the value read from the device.
         try:
             byte_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, self.registers[reg_name]['addr'])
             mcp23008_logger.debug (f"<{self.device_name}> Reg <{reg_name}> value <0b{byte_value:0>8b}>")
-            # self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [self.registers[reg_name]['addr']])
-            # count, bytes_list = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
-            # mcp23008_logger.debug (f"<{self.device_name}> Reg <{reg_name}> value <0b{bytes_list[0]:0>8b}>")
         except Exception as e:
             mcp23008_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
-            # mcp23008_logger.exception (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
             return I2C_ERROR
 
         return byte_value
-        # return bytes_list[0]
-
-

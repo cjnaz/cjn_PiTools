@@ -14,7 +14,7 @@ Produce / compare to golden results:
 #
 #  Chris Nelson, Copyright 2026
 #
-# 1.1 261024 - Update for Trixie, lgpio/rgpio
+# 1.1 261121 - Update for Trixie, lgpio/rgpio
 # 1.0 260401 - New
 #
 #==========================================================
@@ -199,6 +199,17 @@ if __name__ == '__main__':
         dotest ("No Hold mode read temp & RH data rgpio api, tempunits F", "76.57065869140624", get_temprh_no_hold, htu21d_rgpio_h)
 
 
+    if check_tnum('1g'):
+        def func():
+            xx = HTU21D('HTU21D_with_dummy_read', i2c_bus_smbus_h, dummy_read_user_reg=True)
+            trigger_time = time.time()
+            temp = xx.read_temperature()
+            logging.info (f"Temperature measure total execution time: {(time.time() - trigger_time)*1000:5.3f} ms")
+            return temp
+        dotest ("Instantiate with dummy_read_user_reg=True",
+                "24.20377197265625",
+                func)
+
 
     #-------------------------------------------------------------------------
     # User register pass cases
@@ -382,6 +393,7 @@ if __name__ == '__main__':
             logging.info (f"fetch_temperature() returned:           {htu21d_lgpio_h.fetch_temperature()}\n")
             logging.info (f"fetch_RH() returned:                    {htu21d_lgpio_h.fetch_RH()}\n")
         dotest ("Device not accessible - all APIs return I2C_ERROR", "None", func)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_resBd_lgpio_h.write_control_reg(HTU21D_IO_CH)
 
 
@@ -415,6 +427,7 @@ if __name__ == '__main__':
         pca9548_resBd_lgpio_h.write_control_reg('5')
         dotest ("Instantiate unavailable sensor", "RuntimeError: <Unavailable> soft_reset during instantiation failed",
                 HTU21D, 'Unavailable', i2c_bus_lgpio_h)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_resBd_lgpio_h.write_control_reg(HTU21D_IO_CH)
 
 

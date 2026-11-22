@@ -4,18 +4,26 @@
 Produce / compare to golden results:
     ./SHT3x-demo.py         compare to SHT3x-golden.txt
 
+Execute rgpio tests from remote system:
+    (Only tests tagged with `rgpio_test=True` will be run)
+    ./SHT3x-demo.py --host testhost    compare to SHT3x-golden-remote.txt
+
     Expected differences:
         The status register may show undocumented status bit(s) set (e.g., 0x0040)
         Measured temp/rh values
         cjn_PiTools.SHT3x.SHT3x handle addresses
         For the PeriodicDA tests the alignment of passing/failing fetch_data results will shift
+
+Running from a remote host using rgpio
+- The local rgpiod must be configured to allow remote access:
+    Comment out 'DAEMON_OPTS="-l"' in /etc/default/rgpiod, and restart the daemon
 """
 
 #==========================================================
 #
 #  Chris Nelson, Copyright 2026
 #
-# 1.1 261027 - Update for Trixie, lgpio/rgpio
+# 1.1 261120 - Update for Trixie, lgpio/rgpio
 # 1.0 260401 - New
 #
 #==========================================================
@@ -69,6 +77,7 @@ remote = False
 if cli_args.host != HOST_DEF:
     remote = True
 
+
 logging.warning (f"\n\n---- Test Init ------------------------------------------------------")
 
 # Turn on power control relays which power devices plugged into the Board_1 I2C jacks, and un-reset the PCA9548
@@ -94,7 +103,7 @@ r_sbc =                     rgpio.sbc(host=cli_args.host, port=cli_args.port)
 i2c_bus_rgpio_h =           pi_i2c(r_sbc,   bus_name='i2c_bus_rgpio_h')
 
 # Instantiate and configure I2C bus switch
-pca9548_resBd_rgpio_h =     PCA9548(PCA9548_RESBD['name']+'_lgpio', PCA9548_RESBD['addr'], i2c_bus_rgpio_h)
+pca9548_resBd_rgpio_h =     PCA9548(PCA9548_RESBD['name']+'_rgpio', PCA9548_RESBD['addr'], i2c_bus_rgpio_h)
 pca9548_resBd_rgpio_h.write_control_reg (0b110)      # Enable Channels 1 and 2 (SHT3x devices available at 0x44 and 0x45)
 
 # Instantiate and configure SHT3x sensors
@@ -124,7 +133,6 @@ def dotest (desc, expect, func, *args, **kwargs):
         else:
             logging.error (f"\n  RAISED:     {type(e).__name__}: {e}")
         return e
-cli_args = parser.parse_args()
 
 
 tnum_parse = re.compile(r"([\d]+)([\w]*)")
@@ -138,6 +146,7 @@ def check_tnum(tnum_in, include0='0', rgpio_test=False):
         if int(cli_args.test) == int(tnum_parse.match(tnum_in).group(1)):  return True
     except:  pass
     return False
+
 
 #===============================================================================================
 if __name__ == '__main__':
@@ -427,6 +436,7 @@ if __name__ == '__main__':
             pca9548_resBd_rgpio_h.write_control_reg ('7')         # No SHT3x connected at address 0x44
             return sht3x_44_smbus_h.soft_reset()
         dotest ("Attempt soft_reset() with inaccessible device - smbus api", "-256 (I2C_ERROR)", func)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_resBd_rgpio_h.write_control_reg (0b110)           # Reenable Channels 1 and 2 (SHT3x devices available at 0x44 and 0x45)
 
 
@@ -435,6 +445,7 @@ if __name__ == '__main__':
             pca9548_resBd_rgpio_h.write_control_reg ('7')
             return sht3x_44_smbus_h.fetch_data(send_fetch=False)
         dotest ("Attempt fetch_data() with inaccessible device - smbus api", "(-256, -256) (I2C_ERROR)", func)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_resBd_rgpio_h.write_control_reg (0b110)
 
 
@@ -506,6 +517,7 @@ if __name__ == '__main__':
             pca9548_resBd_rgpio_h.write_control_reg ('7')         # No SHT3x connected at address 0x44
             return sht3x_44_rgpio_h.soft_reset()
         dotest ("Attempt soft_reset() with inaccessible device - rgpio api", "-256 (I2C_ERROR)", func)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_resBd_rgpio_h.write_control_reg (0b110)           # Reenable Channels 1 and 2 (SHT3x devices available at 0x44 and 0x45)
 
 
@@ -514,6 +526,7 @@ if __name__ == '__main__':
             pca9548_resBd_rgpio_h.write_control_reg ('7')
             return sht3x_44_rgpio_h.fetch_data(send_fetch=False)
         dotest ("Attempt fetch_data() with inaccessible device - rgpio api", "(-256, -256) (I2C_ERROR)", func)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_resBd_rgpio_h.write_control_reg (0b110)
 
 

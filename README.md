@@ -7,6 +7,7 @@ NOTE:  These links point to the github repo since relative links to other .md fi
 Module | Description/Purpose
 --|--
 [PiBlinky](https://github.com/cjnaz/cjn_PiTools/blob/main/PiBlinky.md)       | A multiple threaded LED driver for Raspberry Pi
+[rgpio_shared_gpios](https://github.com/cjnaz/cjn_PiTools/blob/main/rgpio_shared_gpios.md) | Central owner of GPIO pins for sharing across tool scripts
 [PiOLED](https://github.com/cjnaz/cjn_PiTools/blob/main/PiOLED.md)           | Display multi-line messages on a shared Raspberry Pi connected OLED display
 [DS18B20](https://github.com/cjnaz/cjn_PiTools/blob/main/DS18B20.md)         | DS18B20 temperature sensor library using the w1_therm kernel driver
 [initW1buses](https://github.com/cjnaz/cjn_PiTools/blob/main/initW1buses.md) | Initialize the W1 buses and set write permission on found therm_bulk_read file(s)
@@ -17,9 +18,9 @@ Module | Description/Purpose
 [PCA9548](https://github.com/cjnaz/cjn_PiTools/blob/main/PCA9548.md)         | PCA9548A/TCA9548A I2C port expander library for Raspberry Pi
 [shared](https://github.com/cjnaz/cjn_PiTools/blob/main/shared.md)           | Classes and functions used across cjn_PiTools
 
-These drivers work with both `RPi.GPIO` / `smbus2` (for local control) and `pigpio` for (local and remote control).
+These drivers work with `RPi.GPIO` / `smbus2` and `lgpio` / `rgpio` apis.  Using the `rgpio` api enables remote operation of GPIOs, I2C and SPI (PiOLED)
 
-Developed and tested on Raspbian GNU/Linux 11 (bullseye) and Python 3.9.2, and supported on all higher versions.
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 In this documentation, "tool script" refers to a Python project that imports and uses cjn_PiTools. Some may be simple scripts, and others may themselves be installed packages.
 
@@ -27,57 +28,77 @@ In this documentation, "tool script" refers to a Python project that imports and
 
 ## Installation and usage
 
-You may need to (installed in the Trixie base build)...  sudo apt install python3-lgpio
-Drop pigpio references, .service files, etc
 
-
-If using the RPi.GPIO and/or smbus2 drivers:
+### If using only the RPi.GPIO and smbus2 (or lgpio) drivers:
 
     pip install cjn_PiTools
+  
+  - lgpio is pulled from PyPI by this install.  If that fails see the official install instructions.
 
 
-If using the pigpio driver:
+### If using the rgpio driver:
 
-    pip install cjn_PiTools[pigpio]
+`rgpio` is required for the `rgpio_shared_gpios` module to own GPIO pins and share them across tool script processes (not possible with `smbus` or `lgpio`).
 
-- And you will also need to install the pigpiod daemon (`sudo apt install pigpiod`) and start it manually or at boot.  Here's a systemd service file for starting pigpiod at boot:
+`rgpio` also optionally enables a tool script to run on one machine and access GPIO resources on another machine via a socket interface.
+These file are enabled for rgpio remote access:
 
-        [Unit]
-        Description=Daemon required to control GPIO pins via pigpio
+- PCA9548.py - Provides a CLI for setting/getting the port select register on local or remote PCA9548 chips
+- PCA9548-demo.py
+- PiBlinky-demo.py
+- shared-demo.py
+- SHT3x-demo.py
+ 
 
-        [Service]
-        ExecStart=/usr/local/bin/pigpiod -l
-        Type=forking
-        TimeoutStopSec=20
+Install the rgpiod daemon:
 
-        [Install]
-        WantedBy=multi-user.target
+    apt install rgpiod
 
+Here's a systemd service file for starting rgpiod at boot:
 
+    [Unit]
+    Description=        Remote GPIO Daemon
+    After=              network.target
+
+    [Service]
+    Type=simple
+    EnvironmentFile=    -/etc/default/rgpiod
+    ExecStart=          /usr/bin/rgpiod -c ${DAEMON_CONF} -w ${DAEMON_WORK} ${DAEMON_OPTS}
+    TimeoutStopSec=     20
+
+    [Install]
+    WantedBy=           multi-user.target
+
+If you wish to allow remote access, enable it in the rgpiod configuration
+
+    Edit /etc/default/rgpiod
+      Comment out the line DAEMON_OPTS="-l"
+      Set up the DAEMON_OPTS="-x" permits and users features, as needed
+
+Restart the rgpiod daemon
+
+    sudo systemctl restart rgpiod
+
+Install cjn_PiTools with rgpio support:
+
+    pip install cjn_PiTools[rgpio]
 
 <br/>
 
-## Key changes since the prior major public release (1.1)
+## Key changes since the prior major public release (1.2.2)
 
-V1.2.2 Changes
-- Minor tweak on PiOLED logging of IPC handle names
+V2.0 Changes
+- Upgraded to Trixie
+- Replaced pigpio with rgpio and lgpio
+- Added rgpio_shared_gpios
 
-V1.2.1 Changes
-- HTU21D dummy user reg reads for measurement reads stability, init changed do_soft_reset > do_reset, consistent with SHT3x.
-- PCA9548 monitor_ch feature
-- ADC121C read_conversion_result _force_address_ switch added to address issue when a second process accesses the device and leaves the address register set elsewhere
-
-
-V1.2 Changes
-- PiOLED uses shared memory, changed from display_file - cjnfuncs 3.2 dependency
-- PiOLED add toolname to pioled_display_driver pioled_shm_lock and pioled_go_flag .get_lock() calls
-- PiOLED taillog command
-- Debug logging of MCP23008 set_register() and set_bits() values
+A fundamental change in more recent kernels is that GPIOs can be claimed and by only one process at a time.  This plays havoc in having more than one tool script using PiBlinky and receiving notifications of button pushes, for example.  The solution provided here is with the `rgpio_shared_gpios` module, which, coordinating with rgpiod, take ownership of the GPIOs and shares them with multiple tool scripts.  Note that I2C and SPI ports don't have the same single-owner requirement it seems.
 
 
 <br/>
 
 ## Revision history
+- 2.0 261130 - Ported to Trixie and to lgpio/rgpio, added rgpio_shared_gpios
 - 1.2.2 260828 - Corrected PiOLED logging of IPC handle names
 - 1.2.1 260526
   - HTU21D dummy user reg reads for measurement reads stability

@@ -4,8 +4,8 @@
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_smbus_h> in <smbus>   mode for i2c_bus_num <1>
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_lgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_rgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
-                            PCA9548.__init__                       -    DEBUG:  <PCA9548_Res_lgpio> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00000110>, channels <1 2>
+                            PCA9548.__init__                       -    DEBUG:  <PCA9548_Res_rgpio> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
@@ -29,15 +29,15 @@ Test 1a - single_shot & fetch_data execution time smbus api, default C, High, CS
                               SHT3x.single_shot                    -    DEBUG:  <sht3x44_smbus> ***** single_shot()  <High_CS>
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  <[ 0x2c 0x06 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> ***** fetch_data()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xca 0xcb 0x7f 0x12 0x02 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0x9d 0x8c 0x7e 0x4f 0xc4 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xca 0xcb,  calc CRC: <0xcb>
-  RH   data returned bytes: 0x7f 0x12 0x02,  calc CRC: <0x02>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  Single shot High_CS total execution time: 15.414 ms
+  temp data returned bytes: 0x63 0x9d 0x8c,  calc CRC: <0x8c>
+  RH   data returned bytes: 0x7e 0x4f 0xc4,  calc CRC: <0xc4>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.3
+                         SHT3x-demo.func                           -     INFO:  Single shot High_CS total execution time: 15.305 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.899824521248192, 49.63759822995346)
+  RETURNED:   (23.096055542839707, 49.34004730296788)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -58,15 +58,15 @@ Test 1b - single_shot & fetch_data execution time lgpio api, default C, High, CS
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x0d 0x6f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x68 0xd5 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x0d 0x6f,  calc CRC: <0x6f>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  Single shot High_CS total execution time: 15.418 ms
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x68 0xd5,  calc CRC: <0xd5>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  Single shot High_CS total execution time: 15.149 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.931868467231254, 49.62996871900511)
+  RETURNED:   (23.12275883115892, 49.37819485770962)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -87,15 +87,15 @@ Test 1c - single_shot & fetch_data execution time rgpio api, default C, High, CS
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x04 0xe7 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x68 0xd5 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x04 0xe7,  calc CRC: <0xe7>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  Single shot High_CS total execution time: 15.617 ms
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x68 0xd5,  calc CRC: <0xd5>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  Single shot High_CS total execution time: 15.512 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.91851682307164, 49.616235599298086)
+  RETURNED:   (23.12275883115892, 49.37819485770962)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -110,15 +110,15 @@ Test 1d - single_shot & fetch_data execution time smbus api, default C, Medium, 
                               SHT3x.single_shot                    -    DEBUG:  <sht3x44_smbus> ***** single_shot()  <Medium_CS>
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  <[ 0x2c 0x0d ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> ***** fetch_data()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x15 0x95 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0xaf 0x05 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x15 0x95,  calc CRC: <0x95>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  Single shot Medium_CS total execution time: 7.179 ms
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0xaf 0x05,  calc CRC: <0x05>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.5
+                         SHT3x-demo.func                           -     INFO:  Single shot Medium_CS total execution time: 7.164 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.931868467231254, 49.64217593652247)
+  RETURNED:   (23.15213244831007, 49.48653391317617)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -138,15 +138,15 @@ Test 1e - single_shot & fetch_data execution time lgpio api, default C, Medium, 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xca 0xcb 0x7f 0x31 0xd7 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x79 0xa7 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xca 0xcb,  calc CRC: <0xcb>
-  RH   data returned bytes: 0x7f 0x31 0xd7,  calc CRC: <0xd7>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.func                           -     INFO:  Single shot Medium_CS total execution time: 7.181 ms
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x79 0xa7,  calc CRC: <0xa7>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  Single shot Medium_CS total execution time: 7.095 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.899824521248192, 49.68490119783322)
+  RETURNED:   (23.138780804150457, 49.40413519493401)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -166,15 +166,15 @@ Test 1f - single_shot & fetch_data execution time rgpio api, default C, Medium, 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xc0 0x10 0x7f 0x09 0xab ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x58 0x10 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xc0 0x10,  calc CRC: <0x10>
-  RH   data returned bytes: 0x7f 0x09 0xab,  calc CRC: <0xab>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  Single shot Medium_CS total execution time: 7.495 ms
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x58 0x10,  calc CRC: <0x10>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  Single shot Medium_CS total execution time: 7.555 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.873121232928966, 49.623865110246435)
+  RETURNED:   (23.12275883115892, 49.35378042267491)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -189,15 +189,15 @@ Test 1g - single_shot & fetch_data execution time smbus api, default C, Low, CS
                               SHT3x.single_shot                    -    DEBUG:  <sht3x44_smbus> ***** single_shot()  <Low_CS>
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  <[ 0x2c 0x10 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> ***** fetch_data()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xe0 0x96 0x7e 0xf8 0xec ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xbc 0x3b 0x7e 0x9b 0x04 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xe0 0x96,  calc CRC: <0x96>
-  RH   data returned bytes: 0x7e 0xf8 0xec,  calc CRC: <0xec>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      24.0
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  Single shot Low_CS total execution time: 5.419 ms
+  temp data returned bytes: 0x63 0xbc 0x3b,  calc CRC: <0x3b>
+  RH   data returned bytes: 0x7e 0x9b 0x04,  calc CRC: <0x04>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.5
+                         SHT3x-demo.func                           -     INFO:  Single shot Low_CS total execution time: 5.324 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.958571755550466, 49.59792477302205)
+  RETURNED:   (23.17883573662928, 49.456015869382774)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -217,15 +217,15 @@ Test 1h - single_shot & fetch_data execution time lgpio api, default C, Low, CS
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xe0 0x96 0x7f 0x07 0xb4 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0x98 0x79 0x7e 0x83 0xfe ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xe0 0x96,  calc CRC: <0x96>
-  RH   data returned bytes: 0x7f 0x07 0xb4,  calc CRC: <0xb4>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      24.0
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  Single shot Low_CS total execution time: 5.239 ms
+  temp data returned bytes: 0x63 0x98 0x79,  calc CRC: <0x79>
+  RH   data returned bytes: 0x7e 0x83 0xfe,  calc CRC: <0xfe>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  Single shot Low_CS total execution time: 5.229 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.958571755550466, 49.620813305867095)
+  RETURNED:   (23.082703898680094, 49.4193942168307)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -245,15 +245,15 @@ Test 1i - single_shot & fetch_data execution time rgpio api, default C, Low, CS
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x3c 0x9b ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0x92 0xa2 0x7e 0x5b 0x43 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x3c 0x9b,  calc CRC: <0x9b>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.7
-                         SHT3x-demo.func                           -     INFO:  Single shot Low_CS total execution time: 5.620 ms
+  temp data returned bytes: 0x63 0x92 0xa2,  calc CRC: <0xa2>
+  RH   data returned bytes: 0x7e 0x5b 0x43,  calc CRC: <0x43>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  Single shot Low_CS total execution time: 5.626 ms
                          SHT3x-demo.dotest                         -  WARNING:  
-  RETURNED:   (23.931868467231254, 49.701686121919586)
+  RETURNED:   (23.06668192568857, 49.35835812924392)
                          SHT3x-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -467,7 +467,7 @@ Test 2c - Heater control & status register - rgpio api
 
 ==============================================================================================
 Test 3a - Periodic DA mps=4;    fetch_data default 'C'
-  GIVEN:      (4, 7, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9006d950>), {}
+  GIVEN:      (4, 7, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9cad5810>), {}
   EXPECT:     ~4/5 measurements pass
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_lgpio> ***** soft_reset()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
@@ -500,13 +500,13 @@ Test 3a - Periodic DA mps=4;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xfb 0x3f 0x7f 0x07 0xb4 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xcc 0xc3 0x7e 0x88 0x14 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xfb 0x3f,  calc CRC: <0x3f>
-  RH   data returned bytes: 0x7f 0x07 0xb4,  calc CRC: <0xb4>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      24.0
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (24.030670634012367, 49.620813305867095)
+  temp data returned bytes: 0x63 0xcc 0xc3,  calc CRC: <0xc3>
+  RH   data returned bytes: 0x7e 0x88 0x14,  calc CRC: <0x14>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.22156099794003, 49.42702372777905)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -537,13 +537,13 @@ Test 3a - Periodic DA mps=4;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x0d 0x6f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x53 0xfa ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x0d 0x6f,  calc CRC: <0x6f>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.62996871900511)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x53 0xfa,  calc CRC: <0xfa>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.34615091172656)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -558,13 +558,13 @@ Test 3a - Periodic DA mps=4;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7e 0xfe 0x4a ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x68 0xd5 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7e 0xfe 0x4a,  calc CRC: <0x4a>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.931868467231254, 49.60708018616007)
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x68 0xd5,  calc CRC: <0xd5>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.12275883115892, 49.37819485770962)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -579,13 +579,13 @@ Test 3a - Periodic DA mps=4;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x0d 0x6f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x52 0xcb ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x0d 0x6f,  calc CRC: <0x6f>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.62996871900511)
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x52 0xcb,  calc CRC: <0xcb>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.12275883115892, 49.34462500953689)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -600,13 +600,13 @@ Test 3a - Periodic DA mps=4;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xc5 0xe5 0x7e 0xfa 0x8e ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x59 0x21 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xc5 0xe5,  calc CRC: <0xe5>
-  RH   data returned bytes: 0x7e 0xfa 0x8e,  calc CRC: <0x8e>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.88647287708858, 49.60097657740139)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x59 0x21,  calc CRC: <0x21>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.35530632486458)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -645,13 +645,13 @@ Test 3a - Periodic DA mps=4;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x06 0x85 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x59 0x21 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x06 0x85,  calc CRC: <0x85>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  Final1 fetch_data() returned: (23.931868467231254, 49.619287403677426)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x59 0x21,  calc CRC: <0x21>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  Final1 fetch_data() returned: (23.138780804150457, 49.35530632486458)
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
@@ -672,7 +672,7 @@ Test 3a - Periodic DA mps=4;    fetch_data default 'C'
 
 ==============================================================================================
 Test 3b - Periodic DA mps=0.5;  fetch_data default 'C'
-  GIVEN:      (0.5, 12, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9006d950>), {}
+  GIVEN:      (0.5, 12, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9cad5810>), {}
   EXPECT:     ~1/10 measurements pass
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_lgpio> ***** soft_reset()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
@@ -705,13 +705,13 @@ Test 3b - Periodic DA mps=0.5;  fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xb5 0x1d 0x7f 0x1c 0x1d ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa2 0x67 0x7e 0x6e 0x73 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xb5 0x1d,  calc CRC: <0x1d>
-  RH   data returned bytes: 0x7f 0x1c 0x1d,  calc CRC: <0x1d>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.8
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.84374761577783, 49.65285725185016)
+  temp data returned bytes: 0x63 0xa2 0x67,  calc CRC: <0x67>
+  RH   data returned bytes: 0x7e 0x6e 0x73,  calc CRC: <0x73>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.10940718699932, 49.38735027084764)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -870,13 +870,13 @@ Test 3b - Periodic DA mps=0.5;  fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x0d 0x6f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x62 0x0e ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x0d 0x6f,  calc CRC: <0x6f>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.931868467231254, 49.62996871900511)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x62 0x0e,  calc CRC: <0x0e>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.369039444571605)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -937,7 +937,7 @@ Test 3b - Periodic DA mps=0.5;  fetch_data default 'C'
 
 ==============================================================================================
 Test 3c - Periodic DA mps=1;    fetch_data default 'C'
-  GIVEN:      (1, 7, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9006d950>), {}
+  GIVEN:      (1, 7, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9cad5810>), {}
   EXPECT:     ~1/5 measurements pass
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_lgpio> ***** soft_reset()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
@@ -970,13 +970,13 @@ Test 3c - Periodic DA mps=1;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xeb 0x7c 0x7f 0x60 0x98 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xbc 0x3b 0x7e 0x19 0x1c ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xeb 0x7c,  calc CRC: <0x7c>
-  RH   data returned bytes: 0x7f 0x60 0x98,  calc CRC: <0x98>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      24.0
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.8
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.987945372701603, 49.75661860074769)
+  temp data returned bytes: 0x63 0xbc 0x3b,  calc CRC: <0x3b>
+  RH   data returned bytes: 0x7e 0x19 0x1c,  calc CRC: <0x1c>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.17883573662928, 49.25764858472572)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1055,13 +1055,13 @@ Test 3c - Periodic DA mps=1;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x24 0x61 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x53 0xfa ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x24 0x61,  calc CRC: <0x61>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.665064469367515)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x53 0xfa,  calc CRC: <0xfa>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.34615091172656)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1122,7 +1122,7 @@ Test 3c - Periodic DA mps=1;    fetch_data default 'C'
 
 ==============================================================================================
 Test 3d - Periodic DA mps=2;    fetch_data default 'C'
-  GIVEN:      (2, 6, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9006d950>), {}
+  GIVEN:      (2, 6, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9cad5810>), {}
   EXPECT:     ~1/3 measurements pass
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_lgpio> ***** soft_reset()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
@@ -1155,13 +1155,13 @@ Test 3d - Periodic DA mps=2;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xdb 0xb9 0x7f 0x16 0xc6 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xd1 0xcc 0x7e 0x91 0xdf ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xdb 0xb9,  calc CRC: <0xb9>
-  RH   data returned bytes: 0x7f 0x16 0xc6,  calc CRC: <0xc6>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.945220111390853, 49.64370183871214)
+  temp data returned bytes: 0x63 0xd1 0xcc,  calc CRC: <0xcc>
+  RH   data returned bytes: 0x7e 0x91 0xdf,  calc CRC: <0xdf>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.234912642099644, 49.44075684748608)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1208,13 +1208,13 @@ Test 3d - Periodic DA mps=2;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x0d 0x6f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x61 0x5d ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x0d 0x6f,  calc CRC: <0x6f>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.931868467231254, 49.62996871900511)
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x61 0x5d,  calc CRC: <0x5d>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.12275883115892, 49.367513542381936)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1245,13 +1245,13 @@ Test 3d - Periodic DA mps=2;    fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x24 0x61 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x49 0x62 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x24 0x61,  calc CRC: <0x61>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.665064469367515)
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x49 0x62,  calc CRC: <0x62>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.12275883115892, 49.330891889829864)
                          SHT3x-demo.measXcount                     -     INFO:  End of loop
                               SHT3x.stop_periodic_DA               -    DEBUG:  <sht3x44_lgpio> ***** stop_periodic_DA()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x93 ]>
@@ -1296,7 +1296,7 @@ Test 3d - Periodic DA mps=2;    fetch_data default 'C'
 
 ==============================================================================================
 Test 3e - Periodic DA mps=10;   fetch_data default 'C'
-  GIVEN:      (10, 12, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9006d950>), {}
+  GIVEN:      (10, 12, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9cad5810>), {}
   EXPECT:     All measurements pass
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_lgpio> ***** soft_reset()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
@@ -1329,13 +1329,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xe6 0x30 0x7f 0x19 0xe8 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0x98 0x79 0x7e 0x55 0x5c ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xe6 0x30,  calc CRC: <0x30>
-  RH   data returned bytes: 0x7f 0x19 0xe8,  calc CRC: <0xe8>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      24.0
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.974593728542004, 49.64827954528115)
+  temp data returned bytes: 0x63 0x98 0x79,  calc CRC: <0x79>
+  RH   data returned bytes: 0x7e 0x55 0x5c,  calc CRC: <0x5c>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.082703898680094, 49.3492027161059)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1350,13 +1350,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x24 0x61 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x5b 0x43 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x24 0x61,  calc CRC: <0x61>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.665064469367515)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x5b 0x43,  calc CRC: <0x43>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.15213244831007, 49.35835812924392)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1371,13 +1371,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x13 0x33 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x53 0xfa ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x13 0x33,  calc CRC: <0x33>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.63912413214313)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x53 0xfa,  calc CRC: <0xfa>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.15213244831007, 49.34615091172656)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1392,13 +1392,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7e 0xf5 0xa0 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x4c 0x97 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7e 0xf5 0xa0,  calc CRC: <0xa0>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.59334706645304)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x4c 0x97,  calc CRC: <0x97>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.15213244831007, 49.33546959639887)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1413,13 +1413,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7e 0xfd 0x19 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x68 0xd5 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7e 0xfd 0x19,  calc CRC: <0x19>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.6055542839704)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x68 0xd5,  calc CRC: <0xd5>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.37819485770962)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1434,13 +1434,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xdb 0xb9 0x7e 0xf7 0xc2 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x58 0x10 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xdb 0xb9,  calc CRC: <0xb9>
-  RH   data returned bytes: 0x7e 0xf7 0xc2,  calc CRC: <0xc2>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.945220111390853, 49.59639887083238)
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x58 0x10,  calc CRC: <0x10>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.12275883115892, 49.35378042267491)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1455,13 +1455,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x15 0x95 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x61 0x5d ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x15 0x95,  calc CRC: <0x95>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.931868467231254, 49.64217593652247)
+  temp data returned bytes: 0x63 0xa7 0x92,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x61 0x5d,  calc CRC: <0x5d>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.12275883115892, 49.367513542381936)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1476,13 +1476,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xdb 0xb9 0x7f 0x0f 0x0d ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x5b 0x43 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xdb 0xb9,  calc CRC: <0xb9>
-  RH   data returned bytes: 0x7f 0x0f 0x0d,  calc CRC: <0x0d>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.945220111390853, 49.63302052338445)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x5b 0x43,  calc CRC: <0x43>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.15213244831007, 49.35835812924392)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1497,13 +1497,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7e 0xf5 0xa0 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x6a 0xb7 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7e 0xf5 0xa0,  calc CRC: <0xa0>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.59334706645304)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x6a 0xb7,  calc CRC: <0xb7>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.15213244831007, 49.38124666208896)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1518,13 +1518,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x13 0x33 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb7 0xd1 0x7e 0x74 0xeb ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x13 0x33,  calc CRC: <0x33>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.63912413214313)
+  temp data returned bytes: 0x63 0xb7 0xd1,  calc CRC: <0xd1>
+  RH   data returned bytes: 0x7e 0x74 0xeb,  calc CRC: <0xeb>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.16548409246967, 49.39650568398566)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1539,13 +1539,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x04 0xe7 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x4a 0x31 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x04 0xe7,  calc CRC: <0xe7>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.616235599298086)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x4a 0x31,  calc CRC: <0x31>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.332417792019534)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1560,13 +1560,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x1c 0x1d ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb7 0xd1 0x7e 0x55 0x5c ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x1c 0x1d,  calc CRC: <0x1d>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.65285725185016)
+  temp data returned bytes: 0x63 0xb7 0xd1,  calc CRC: <0xd1>
+  RH   data returned bytes: 0x7e 0x55 0x5c,  calc CRC: <0x5c>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.16548409246967, 49.3492027161059)
                          SHT3x-demo.measXcount                     -     INFO:  End of loop
                               SHT3x.stop_periodic_DA               -    DEBUG:  <sht3x44_lgpio> ***** stop_periodic_DA()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0x93 ]>
@@ -1589,13 +1589,13 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x04 0xe7 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x68 0xd5 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x04 0xe7,  calc CRC: <0xe7>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  Final1 fetch_data() returned: (23.91851682307164, 49.616235599298086)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x68 0xd5,  calc CRC: <0xd5>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  Final1 fetch_data() returned: (23.138780804150457, 49.37819485770962)
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
@@ -1616,7 +1616,7 @@ Test 3e - Periodic DA mps=10;   fetch_data default 'C'
 
 ==============================================================================================
 Test 3f - ART mode (mps=4);     fetch_data default 'C'
-  GIVEN:      ('ART', 7, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9006d950>), {}
+  GIVEN:      ('ART', 7, <cjn_PiTools.SHT3x.SHT3x object at 0x7f9cad5810>), {}
   EXPECT:     ~4/5 measurements pass
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_lgpio> ***** soft_reset()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0x30 0xa2 ]>
@@ -1649,13 +1649,13 @@ Test 3f - ART mode (mps=4);     fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x1c 0x1d ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xbc 0x3b 0x7e 0x76 0x89 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x1c 0x1d,  calc CRC: <0x1d>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.65285725185016)
+  temp data returned bytes: 0x63 0xbc 0x3b,  calc CRC: <0x3b>
+  RH   data returned bytes: 0x7e 0x76 0x89,  calc CRC: <0x89>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.17883573662928, 49.399557488365)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1686,13 +1686,13 @@ Test 3f - ART mode (mps=4);     fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x13 0x33 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x67 0xfb ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x13 0x33,  calc CRC: <0x33>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.931868467231254, 49.63912413214313)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x67 0xfb,  calc CRC: <0xfb>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.37666895551995)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1707,13 +1707,13 @@ Test 3f - ART mode (mps=4);     fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x01 0x12 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x4d 0xa6 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x01 0x12,  calc CRC: <0x12>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.931868467231254, 49.61165789272908)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x4d 0xa6,  calc CRC: <0xa6>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.15213244831007, 49.33699549858854)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1728,13 +1728,13 @@ Test 3f - ART mode (mps=4);     fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7e 0xfa 0x8e ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x35 0xe7 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7e 0xfa 0x8e,  calc CRC: <0x8e>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.60097657740139)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x35 0xe7,  calc CRC: <0xe7>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.30037384603647)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1749,13 +1749,13 @@ Test 3f - ART mode (mps=4);     fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7e 0xf7 0xc2 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xad 0x49 0x7e 0x22 0x33 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7e 0xf7 0xc2,  calc CRC: <0xc2>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.91851682307164, 49.59639887083238)
+  temp data returned bytes: 0x63 0xad 0x49,  calc CRC: <0x49>
+  RH   data returned bytes: 0x7e 0x22 0x33,  calc CRC: <0x33>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.1
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  fetch_data() returned: (23.138780804150457, 49.27138170443275)
                          SHT3x-demo.measXcount                     -     INFO:  
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
@@ -1794,13 +1794,13 @@ Test 3f - ART mode (mps=4);     fetch_data default 'C'
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xca 0xcb 0x7e 0xf8 0xec ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x26 0xf7 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xca 0xcb,  calc CRC: <0xcb>
-  RH   data returned bytes: 0x7e 0xf8 0xec,  calc CRC: <0xec>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.measXcount                     -     INFO:  Final1 fetch_data() returned: (23.899824521248192, 49.59792477302205)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x26 0xf7,  calc CRC: <0xf7>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.measXcount                     -     INFO:  Final1 fetch_data() returned: (23.15213244831007, 49.27748531319143)
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
@@ -1850,23 +1850,23 @@ Test 4a - Read two sensors at diff addresses - smbus api
                               SHT3x.single_shot                    -    DEBUG:  <sht3x44_smbus> ***** single_shot()  <High_CS>
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  <[ 0x2c 0x06 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> ***** fetch_data()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd1 0x62 0x7f 0x0d 0x6f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x64 0xa8 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd1 0x62,  calc CRC: <0x62>
-  RH   data returned bytes: 0x7f 0x0d 0x6f,  calc CRC: <0x6f>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  sht3x_44_smbus_h single_shot()      returned (23.91851682307164, 49.62996871900511)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x64 0xa8,  calc CRC: <0xa8>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_smbus_h single_shot()      returned (23.15213244831007, 49.372091248950944)
                               SHT3x.single_shot                    -    DEBUG:  <sht3x45_smbus> ***** single_shot()  <High_CS>
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x45>:  <[ 0x2c 0x06 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x45_smbus> ***** fetch_data()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x45>:  6 bytes / <[ 0x65 0xc6 0x42 0x84 0xe6 0x46 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x45>:  6 bytes / <[ 0x64 0xd8 0xea 0x82 0xeb 0x50 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x45_smbus> Temp/RH raw data:
-  temp data returned bytes: 0x65 0xc6 0x42,  calc CRC: <0x42>
-  RH   data returned bytes: 0x84 0xe6 0x46,  calc CRC: <0x46>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_smbus> Calculated temp (C):      24.6
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_smbus> Calculated RH:            51.9
-                         SHT3x-demo.func                           -     INFO:  sht3x_45_smbus_h single_shot()      returned (24.5727473868925, 51.914244296940566)
+  temp data returned bytes: 0x64 0xd8 0xea,  calc CRC: <0xea>
+  RH   data returned bytes: 0x82 0xeb 0x50,  calc CRC: <0x50>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_smbus> Calculated temp (C):      23.9
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_smbus> Calculated RH:            51.1
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_smbus_h single_shot()      returned (23.93720912489509, 51.14061188677806)
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_smbus> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
                              shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  3 bytes / <[ 0x00 0x00 0x81 ]>
@@ -1939,25 +1939,25 @@ Test 4b - Read two sensors at diff addresses - lgpio api
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xd6 0xf5 0x7f 0x1e 0x7f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x5b 0x43 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xd6 0xf5,  calc CRC: <0xf5>
-  RH   data returned bytes: 0x7f 0x1e 0x7f,  calc CRC: <0x7f>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.7
-                         SHT3x-demo.func                           -     INFO:  sht3x_44_lgpio_h single_shot()      returned (23.931868467231254, 49.6559090562295)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x5b 0x43,  calc CRC: <0x43>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_lgpio_h single_shot()      returned (23.15213244831007, 49.35835812924392)
                               SHT3x.single_shot                    -    DEBUG:  <sht3x45_lgpio> ***** single_shot()  <High_CS>
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x45>:  <[ 0x2c 0x06 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x45> for bus handle <i2c_bus_lgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x45_lgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x45> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x45>:  6 bytes / <[ 0x65 0xc1 0xd5 0x84 0xe5 0x15 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x45>:  6 bytes / <[ 0x64 0xd8 0xea 0x82 0xf3 0xaa ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x45_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x65 0xc1 0xd5,  calc CRC: <0xd5>
-  RH   data returned bytes: 0x84 0xe5 0x15,  calc CRC: <0x15>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_lgpio> Calculated temp (C):      24.6
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_lgpio> Calculated RH:            51.9
-                         SHT3x-demo.func                           -     INFO:  sht3x_45_lgpio_h single_shot()      returned (24.55939574273289, 51.9127183947509)
+  temp data returned bytes: 0x64 0xd8 0xea,  calc CRC: <0xea>
+  RH   data returned bytes: 0x82 0xf3 0xaa,  calc CRC: <0xaa>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_lgpio> Calculated temp (C):      23.9
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_lgpio> Calculated RH:            51.2
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_lgpio_h single_shot()      returned (23.93720912489509, 51.15281910429542)
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
@@ -2040,25 +2040,25 @@ Test 4c - Read two sensors at diff addresses - rgpio api
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xdb 0xb9 0x7f 0x0f 0x0d ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x64 0xa8 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xdb 0xb9,  calc CRC: <0xb9>
-  RH   data returned bytes: 0x7f 0x0f 0x0d,  calc CRC: <0x0d>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  sht3x_44_rgpio_h single_shot()      returned (23.945220111390853, 49.63302052338445)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x64 0xa8,  calc CRC: <0xa8>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated RH:            49.4
+                         SHT3x-demo.func                           -     INFO:  sht3x_44_rgpio_h single_shot()      returned (23.15213244831007, 49.372091248950944)
                               SHT3x.single_shot                    -    DEBUG:  <sht3x45_rgpio> ***** single_shot()  <High_CS>
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  <[ 0x2c 0x06 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> ***** fetch_data()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <3> / addr <0x45> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  6 bytes / <[ 0x65 0xc6 0x42 0x84 0xdf 0x0b ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x45>:  6 bytes / <[ 0x64 0xd8 0xea 0x82 0xf3 0xaa ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Temp/RH raw data:
-  temp data returned bytes: 0x65 0xc6 0x42,  calc CRC: <0x42>
-  RH   data returned bytes: 0x84 0xdf 0x0b,  calc CRC: <0x0b>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Calculated temp (C):      24.6
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Calculated RH:            51.9
-                         SHT3x-demo.func                           -     INFO:  sht3x_45_rgpio_h single_shot()      returned (24.5727473868925, 51.90356298161288)
+  temp data returned bytes: 0x64 0xd8 0xea,  calc CRC: <0xea>
+  RH   data returned bytes: 0x82 0xf3 0xaa,  calc CRC: <0xaa>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Calculated temp (C):      23.9
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x45_rgpio> Calculated RH:            51.2
+                         SHT3x-demo.func                           -     INFO:  sht3x_45_rgpio_h single_shot()      returned (23.93720912489509, 51.15281910429542)
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_rgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
@@ -2236,13 +2236,13 @@ Do fetch data
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xca 0xcb 0x7f 0x03 0x70 ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xb2 0x24 0x7e 0x53 0xfa ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xca 0xcb,  calc CRC: <0xcb>
-  RH   data returned bytes: 0x7f 0x03 0x70,  calc CRC: <0x70>
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.9
-                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.6
-                         SHT3x-demo.func                           -     INFO:  fetch_data()                  returned (23.899824521248192, 49.61470969710842)
+  temp data returned bytes: 0x63 0xb2 0x24,  calc CRC: <0x24>
+  RH   data returned bytes: 0x7e 0x53 0xfa,  calc CRC: <0xfa>
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated temp (C):      23.2
+                              SHT3x.fetch_data                     -    DEBUG:  <sht3x44_lgpio> Calculated RH:            49.3
+                         SHT3x-demo.func                           -     INFO:  fetch_data()                  returned (23.15213244831007, 49.34615091172656)
                               SHT3x.read_status_reg                -    DEBUG:  <sht3x44_lgpio> ***** read_status_reg()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x44>:  <[ 0xf3 0x2d ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x44> for bus handle <i2c_bus_lgpio_h> 
@@ -2313,7 +2313,7 @@ Test 13a - Bad sensor address
 Test 13b - Attempt soft_reset() with inaccessible device - smbus api
   GIVEN:      (), {}
   EXPECT:     -256 (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b10000000>, channels <7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b10000000>, channels <7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_smbus> ***** soft_reset()
@@ -2322,7 +2322,8 @@ Test 13b - Attempt soft_reset() with inaccessible device - smbus api
   OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x44> ERROR:  OSError: [Errno 5] Input/output error
                          SHT3x-demo.dotest                         -  WARNING:  
   RETURNED:   -256
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00000110>, channels <1 2>
+                         SHT3x-demo.<module>                       -     INFO:  ------------------- cleanup after test <13b> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                          SHT3x-demo.dotest                         -  WARNING:  
@@ -2331,7 +2332,7 @@ Test 13b - Attempt soft_reset() with inaccessible device - smbus api
 Test 13c - Attempt fetch_data() with inaccessible device - smbus api
   GIVEN:      (), {}
   EXPECT:     (-256, -256) (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b10000000>, channels <7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b10000000>, channels <7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> ***** fetch_data()
@@ -2339,7 +2340,8 @@ Test 13c - Attempt fetch_data() with inaccessible device - smbus api
   OSError: i2c_read_device <i2c_bus_smbus_h> bus <1> addr <0x44> ERROR:  OSError: [Errno 5] Input/output error
                          SHT3x-demo.dotest                         -  WARNING:  
   RETURNED:   (-256, -256)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00000110>, channels <1 2>
+                         SHT3x-demo.<module>                       -     INFO:  ------------------- cleanup after test <13c> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                          SHT3x-demo.dotest                         -  WARNING:  
@@ -2377,10 +2379,10 @@ Test 13f - fetch_data() CRC fail - smbus api
                               SHT3x.start_periodic_DA              -    DEBUG:  <sht3x44_smbus> Status reg:  0x0020
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> ***** fetch_data()
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xf5 0x20 0x7f 0x0d 0x6f ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xa7 0x92 0x7e 0x8f 0x83 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xf5 0x00,  calc CRC: <0x20>
-  RH   data returned bytes: 0x7f 0x0d 0x00,  calc CRC: <0x6f>
+  temp data returned bytes: 0x63 0xa7 0x00,  calc CRC: <0x92>
+  RH   data returned bytes: 0x7e 0x8f 0x00,  calc CRC: <0x83>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> temp data CRC error
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> Calculated temp (C):     -255.0
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_smbus> RH data CRC error
@@ -2463,7 +2465,7 @@ Test 14a - Bad sensor address
 Test 14b - Attempt soft_reset() with inaccessible device - rgpio api
   GIVEN:      (), {}
   EXPECT:     -256 (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b10000000>, channels <7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b10000000>, channels <7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.soft_reset                     -    DEBUG:  <sht3x44_rgpio> ***** soft_reset()
@@ -2473,7 +2475,8 @@ Test 14b - Attempt soft_reset() with inaccessible device - rgpio api
   OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x44> ERROR:  error: 'i2c write failed'
                          SHT3x-demo.dotest                         -  WARNING:  
   RETURNED:   -256
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00000110>, channels <1 2>
+                         SHT3x-demo.<module>                       -     INFO:  ------------------- cleanup after test <14b> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                          SHT3x-demo.dotest                         -  WARNING:  
@@ -2482,7 +2485,7 @@ Test 14b - Attempt soft_reset() with inaccessible device - rgpio api
 Test 14c - Attempt fetch_data() with inaccessible device - rgpio api
   GIVEN:      (), {}
   EXPECT:     (-256, -256) (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b10000000>, channels <7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b10000000>, channels <7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> ***** fetch_data()
@@ -2491,7 +2494,8 @@ Test 14c - Attempt fetch_data() with inaccessible device - rgpio api
   OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x44> ERROR:  error: 'i2c read failed'
                          SHT3x-demo.dotest                         -  WARNING:  
   RETURNED:   (-256, -256)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00000110>, channels <1 2>
+                         SHT3x-demo.<module>                       -     INFO:  ------------------- cleanup after test <14c> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000110>, channels <1 2>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x06>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                          SHT3x-demo.dotest                         -  WARNING:  
@@ -2537,10 +2541,10 @@ Test 14f - fetch_data() CRC fail - rgpio api
                              shared.i2c_write_device               -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  <[ 0xe0 0x00 ]>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x44> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x64 0xf5 0x20 0x7f 0x1c 0x1d ]>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x44>:  6 bytes / <[ 0x63 0xc7 0x29 0x7e 0x49 0x62 ]>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Temp/RH raw data:
-  temp data returned bytes: 0x64 0xf5 0x00,  calc CRC: <0x20>
-  RH   data returned bytes: 0x7f 0x1c 0x00,  calc CRC: <0x1d>
+  temp data returned bytes: 0x63 0xc7 0x00,  calc CRC: <0x29>
+  RH   data returned bytes: 0x7e 0x49 0x00,  calc CRC: <0x62>
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> temp data CRC error
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> Calculated temp (C):     -255.0
                               SHT3x.fetch_data                     -    DEBUG:  <sht3x44_rgpio> RH data CRC error

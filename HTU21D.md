@@ -9,9 +9,9 @@ Supports:
 - Writing and reading the User Register (aka the config/status register)
 - Asserting a soft_reset
 - Detailed debug-level visibility on operations
-- Both smbus and pigpio (local and remote) interfaces/APIs
+- smbus and lgpio/rgpio (local and remote) interfaces/APIs
 
-Tested on Python 3.9.2
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 Do read the [fine datasheet](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=HPC199_6&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=CAT-HSC0004).
 
@@ -35,12 +35,14 @@ logging.getLogger('cjn_PiTools.HTU21D').setLevel(logging.DEBUG)
 i2c_bus_handle = pi_i2c('smbus')
 htu21d =         HTU21D('My_HTU21D', i2c_bus_handle)
 
+htu21d.read_user_reg()
+
 logging.warning (f"Current temperature for sensor {htu21d.device_name}:  " + \
                  f"{htu21d.read_temperature(tempunits='F'):7.3f} F,  " + \
                  f"RH:  {htu21d.read_RH():7.3f} %")
 
 # Clean up
-i2c_bus_handle.close()
+i2c_bus_handle.pi_i2c_close()
 ```
 
 And running it:
@@ -48,15 +50,21 @@ And running it:
 $ ./HTU21D_README_ex.py 
 DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> ***** soft_reset()
 DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> New HTU21D device defined at addr <0x40> using api <smbus> on i2c bus <1>
+DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> ***** read_user_reg()
+DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> user_reg raw data:  0x02
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
 DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> ***** read_temperature()
 DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> ***** fetch_temperature()
-DEBUG:cjn_PiTools.HTU21D:<My_HTU21D>  Raw bytes:  0x69 0x88 0x55
-DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> - Temperature:    (F):  <78.05715722656248>
+DEBUG:cjn_PiTools.HTU21D:<My_HTU21D>  Raw bytes:  0x67 0xf8 0xc0
+DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> - Temperature:    (F):  <76.12663964843749>
 DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> ***** read_RH()
 DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> ***** fetch_RH()
-DEBUG:cjn_PiTools.HTU21D:<My_HTU21D>  Raw bytes:  0x59 0xce 0x7c
-DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> - RH:                   <37.84613037109375>
-WARNING:root:Current temperature for sensor My_HTU21D:   78.057 F,  RH:   37.846 %
+DEBUG:cjn_PiTools.HTU21D:<My_HTU21D>  Raw bytes:  0x56 0xce 0xe5
+DEBUG:cjn_PiTools.HTU21D:<My_HTU21D> - RH:                   <36.38128662109375>
+WARNING:root:Current temperature for sensor My_HTU21D:   76.127 F,  RH:   36.381 %
 ```
 
 <br>
@@ -80,8 +88,8 @@ To enabled debug logging from this module's classes/functions, add this to your 
 
 - [HTU21D](#HTU21D)
 - [soft_reset](#soft_reset)
-- [read_user_reg](#read_user_reg)
 - [write_user_reg](#write_user_reg)
+- [read_user_reg](#read_user_reg)
 - [read_temperature](#read_temperature)
 - [trigger_temperature_nohold](#trigger_temperature_nohold)
 - [fetch_temperature](#fetch_temperature)
@@ -97,7 +105,7 @@ To enabled debug logging from this module's classes/functions, add this to your 
 
 ---
 
-# Class HTU21D (device_name, pi_i2c_bus_handle, do_reset=True) - HTU21D library for Raspberry Pi
+# Class HTU21D (device_name, pi_i2c_bus_handle, do_reset=True, dummy_read_user_reg=False) - HTU21D library for Raspberry Pi
 
 Create an HTU21D device instance
 
@@ -111,6 +119,12 @@ Create an HTU21D device instance
 `do_reset` (bool, default True)
 - If True, issue a soft reset as part of instantiation
 - Set to False if the device is not available at instantiation time, and reset the device before reading values
+
+`dummy_read_user_reg` (bool, default False)
+- Some devices randomly return I2C_ERROR when attempting to read temperature or RH.  Applying a dummy ready seems to make them reliable.
+- If True, a dummy read_user_reg() call is made before triggering temperature and RH measurements in order to 
+have a reliable trigger/measure.  This adds about 1ms to the measurement time (44ms vs. 45ms for 12-bit temperature resolution).
+- If False, the dummy dummy read_user_reg() call is not made
 
 
 ### Class instance variables - as passed in at instantiation
@@ -155,27 +169,6 @@ of the heater bit in the user register".  Test 4b demonstrates that the heater e
 
 <br/>
 
-<a id="read_user_reg"></a>
-
----
-
-# read_user_reg () - Return the content of the user register
-
-***HTU21D class member function***
-
-The user register is the configuration and status register
-
-
-### Returns
-- User register content for successful operation
-- I2C_ERROR on I2C IO error
-
-
-### Behaviors and rules
-- If debug logging is enabled the register content is decoded and logged
-
-<br/>
-
 <a id="write_user_reg"></a>
 
 ---
@@ -216,6 +209,39 @@ for Non-specified values remain unchanged.
 
 <br/>
 
+<a id="read_user_reg"></a>
+
+---
+
+# read_user_reg (quiet=False) - Return the content of the user register
+
+***HTU21D class member function***
+
+The user register is the configuration and status register
+
+
+### Args
+`quiet` (bool, default False)
+- Internal calls to this method set `quiet=True` to disable logging
+
+
+### Returns
+- User register content for successful operation
+- I2C_ERROR on I2C IO error
+
+
+### Behaviors and rules
+- If debug logging is enabled the register content is decoded and logged, e.g.,:
+
+        DEBUG:  <HTU21D_smbus> user_reg raw data:  0x02
+        INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+        INFO:    End of Battery:         <0>
+        INFO:    On-chip heater enabled: <0>
+        INFO:    OTP reload disabled:    <1>
+
+
+<br/>
+
 <a id="read_temperature"></a>
 
 ---
@@ -251,7 +277,6 @@ Issue a no-hold mode temperature measurement.  The tool script code normally wil
 ### Behaviors and rules
 - Uses the no-hold temperature measurement trigger.  Tool script code must separately call `fetch_temperature()` to
 obtain the measured result after an appropriate delay. See the datasheet for measurement times based on the resolution settings.
-- If the measurement is still in progress then I2C_ERROR is returned, and `fetch_temperature()` should be called again later.
 
 <br/>
 
@@ -279,14 +304,15 @@ obtain the measured result after an appropriate delay. See the datasheet for mea
 
 ### Behaviors and rules
 - When called from `read_temperature()` the HTU21D will assert SCK=0 until the internal measurement sequence is complete
-then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs. 
-This sequence is the standard I2C bus clock stretching mode.
+then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs since the fetch
+code is blocked until the device data is ready (the device sets SCK=1). This sequence is the standard I2C bus clock stretching mode.
 - When called by the tool script code after calling `trigger_temperature_nohold()`, if the measurement is still in progress
 then the HTU21D will assert NACK during the read attempt by this code, which is returned to the tool script as an I2C_ERROR.
 The tool script should then retry the `fetch_temperature()` call again after an appropriate wait time for the measurement 
 sequence to complete.  See the datasheet for measurement times based on the resolution settings.
 - The return data is checked for the "open circuit" code (0x0000), and OPEN_CIRCUIT_ERROR is returned.  The "closed circuit"
 code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from this module, if needed in the tool script code.
+(I've never seen these responses.)
 
 <br/>
 
@@ -301,7 +327,7 @@ code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from t
 NOTE that this is a blocking operation for the duration of the internal RH measurement conversion.
 
 Calls `fetch_RH()` after triggering the hold mode RH measurement.  See `fetch_RH()` for
-Args, Returns, and Behaviors info.
+Returns and Behaviors info.
 
 <br/>
 
@@ -324,7 +350,6 @@ Issue a no-hold mode RH measurement.  The tool script code normally will follow 
 ### Behaviors and rules
 - Uses the no-hold RH measurement trigger.  Tool script code must separately call `fetch_RH()` to
 obtain the measured result after an appropriate delay. See the datasheet for measurement times based on the resolution settings.
-- If the measurement is still in progress then I2C_ERROR is returned, and `fetch_RH()` should be called again later.
 
 <br/>
 
@@ -346,11 +371,12 @@ obtain the measured result after an appropriate delay. See the datasheet for mea
 
 ### Behaviors and rules
 - When called from `read_RH()` the HTU21D will assert SCK=0 until the internal measurement sequence is complete
-then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs. 
-This sequence is the standard I2C bus clock stretching mode.
+then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs since the fetch
+code is blocked until the device data is ready (the device sets SCK=1). This sequence is the standard I2C bus clock stretching mode.
 - When called by the tool script code after calling `trigger_RH_nohold()`, if the measurement is still in progress
 then the HTU21D will assert NACK during the read attempt by this code, which is returned to the tool script as an I2C_ERROR.
 The tool script should then retry the `fetch_RH()` call again after an appropriate wait time for the measurement 
 sequence to complete.  See the datasheet for measurement times based on the resolution settings.
 - The return data is checked for the "open circuit" code (0x0000), and OPEN_CIRCUIT_ERROR is returned.  The "closed circuit"
 code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from this module, if needed in the tool script code.
+- See `shared.calculate_dew_point()` if you are needing dew point rather than relative humidity.

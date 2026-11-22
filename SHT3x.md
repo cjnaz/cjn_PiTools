@@ -12,9 +12,9 @@ Supports:
 - Configuring and read back of the alert registers
 - Asserting a soft_reset
 - Detailed debug-level visibility on operations
-- Both smbus and pigpio (local and remote) interfaces/APIs
+- Both smbus and lgpio/rgpio interfaces/APIs
 
-Tested on Python 3.9.2
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 Do read the [fine datasheet](https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf) and the [AlertMode application note](https://sensirion.com/media/documents/40D749F7/65D61534/HT_AN_AlertMode.pdf).
 
@@ -50,18 +50,18 @@ And running it:
 ```
 $ ./SHT3x_README_ex.py 
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** soft_reset()
-DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Status reg:  0x0000
+DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Status reg:  0x8010
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** clear_status_reg()
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Status reg:  0x0000
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> New SHT3x device defined at addr <0x44> using api <smbus> on i2c bus <1>
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** single_shot()  <High_CS>
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** fetch_data()
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Temp/RH raw data:
-  temp data returned bytes: 0x66 0xba 0xea,  calc CRC: <0xea>
-  RH   data returned bytes: 0x6c 0x07 0xf7,  calc CRC: <0xf7>
-DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated temp (C):      25.2
-DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated RH:            42.2
-WARNING:root:Current temperature for sensor My_SHT3x:   25.224 C,  RH:   42.199 %
+  temp data returned bytes: 0x63 0x98 0x79,  calc CRC: <0x79>
+  RH   data returned bytes: 0x80 0x50 0xdc,  calc CRC: <0xdc>
+DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated temp (C):      23.1
+DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated RH:            50.1
+WARNING:root:Current temperature for sensor My_SHT3x:   23.083 C,  RH:   50.123 %
 ```
 
 <br>
@@ -94,8 +94,8 @@ To enabled debug logging from this module's classes/functions, add this to your 
 - [clear_status_reg](#clear_status_reg)
 - [heater_enable](#heater_enable)
 - [heater_disable](#heater_disable)
-- [read_alert_reg](#read_alert_reg)
 - [write_alert_reg](#write_alert_reg)
+- [read_alert_reg](#read_alert_reg)
 
 
 
@@ -154,7 +154,7 @@ can be received by the sensor." Normally, the time between consecutive API calls
 
 
 ### Args
-`reset_wait` (float, default 1.5ms)
+`reset_wait` (float, default 0.0015 (1.5ms))
 - The spec time is 1.5ms
 
 
@@ -218,9 +218,7 @@ read back the measurement results.
 - The entire measurement sequence (trigger single shot, any `reading_wait` or clock stretch time, and the `fetch_data()` call) 
 is blocking to the calling code.
 - If the devices is still busy doing the measurement when `fetch_data()` is called (`reading_wait` too short) then 
-(I2C_ERROR, I2C_ERROR) is returned and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+(I2C_ERROR, I2C_ERROR) is returned and debug logging will show `OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 
 <br/>
 
@@ -252,9 +250,8 @@ is blocking to the calling code.
 - Status bit 0x0020 indicates Periodic / free running measurement mode is active (undocumented)
 - Status bit 0x0040 indicates new measurement data is available (undocumented)
 - Attempting to fetch data more frequently than new data is available (based on the `mps` setting) results in 
-`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show 
+`OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 
 <br/>
 
@@ -277,9 +274,8 @@ is blocking to the calling code.
 - Status bit 0x0020 indicates Periodic / free running measurement mode is active (undocumented)
 - Status bit 0x0040 indicates new measurement data is available (undocumented)
 - Attempting to fetch data more frequently than new data is available results in 
-`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show 
+`OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 
 <br/>
 
@@ -330,10 +326,9 @@ after the single shot measurement trigger has completed.
 
 ### Behaviors and rules
 - Status bit 0x0040 indicates new measurement data is available (undocumented)
-- Attempting to fetch data when no new data is available results in 
-`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+- Attempting to fetch data more frequently than new data is available results in 
+`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show 
+`OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 
 <br/>
 
@@ -416,34 +411,6 @@ Other bits, including undocumented bits, are not cleared.
 
 <br/>
 
-<a id="read_alert_reg"></a>
-
----
-
-# read_alert_reg (reg_select, tempunits='C', force_CRC_fail=False) - Fetch temperature and RH alert values from selected register
-
-***SHT3x class member function***
-
-
-### Args
-`reg_select` (str)
-- One of 'High_Set', 'High_Clear', 'Low_Clear', or 'Low_Set'
-
-`tempunits` (str, default 'C', case-independent)
-- Must be 'C', 'F' or 'K'
-
-`force_CRC_fail` (bool, default False)
-- Used for validation
-
-
-### Returns
-- (Temperature, RH) tuple on success
-- (I2C_ERROR, I2C_ERROR) tuple on I2C IO error
-- (CRC_ERROR, CRC_ERROR) tuple on fetched data CRC mismatch
-- Raises ValueError if `reg_select` or `tempunits` is invalid
-
-<br/>
-
 <a id="write_alert_reg"></a>
 
 ---
@@ -480,3 +447,31 @@ Other bits, including undocumented bits, are not cleared.
 
 ### Behaviors and rules
 - A CRC error on the write data to the alert registers causes a stuck I2C bus, requiring a power cycle to recover.
+
+<br/>
+
+<a id="read_alert_reg"></a>
+
+---
+
+# read_alert_reg (reg_select, tempunits='C', force_CRC_fail=False) - Fetch temperature and RH alert values from selected register
+
+***SHT3x class member function***
+
+
+### Args
+`reg_select` (str)
+- One of 'High_Set', 'High_Clear', 'Low_Clear', or 'Low_Set'
+
+`tempunits` (str, default 'C', case-independent)
+- Must be 'C', 'F' or 'K'
+
+`force_CRC_fail` (bool, default False)
+- Used for validation
+
+
+### Returns
+- (Temperature, RH) tuple on success
+- (I2C_ERROR, I2C_ERROR) tuple on I2C IO error
+- (CRC_ERROR, CRC_ERROR) tuple on fetched data CRC mismatch
+- Raises ValueError if `reg_select` or `tempunits` is invalid

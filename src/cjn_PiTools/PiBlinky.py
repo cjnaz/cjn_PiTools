@@ -56,7 +56,7 @@ Create an PiBlinky device instance.  On tool script exit, if using api 'lgpio' o
 `sbc_h` (None or lgpio/rgpio sbc handle, default None)
 - Required for 'lgpio' or 'rgpio' api modes, ignored for 'GPIO' api mode
 - For lgpio mode pass `sbc_h` from `import lgpio as sbc_h`
-- For rgpio mode pass value from `rgpio.sbc()`
+- For rgpio mode pass value returned from `rgpio.sbc()`
 - The sbc handle is owned by the calling code, and should be appropriately closed on tool script exit
 
 `gpiochip_h` (None or lgpio/rgpio mode chip handle, default None)

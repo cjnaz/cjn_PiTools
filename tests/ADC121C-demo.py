@@ -433,6 +433,7 @@ if __name__ == '__main__':
             return ADC121C_50_lgpio_h.read_config()
         dotest ("write_config with config_byte wins over individual settings and defaults", "169 (0b10101001)", func)
 
+
     if check_tnum('4b'):
         def func():
             logging.info ("Instantiation with both config_byte and individuals (ignored)")
@@ -452,6 +453,7 @@ if __name__ == '__main__':
             xx.write_config()
             return xx.read_config()
         dotest ("config instantiation defaults from config_byte", "189 (0b10111101)", func)
+
 
     if check_tnum('4c'):
         def func():
@@ -473,6 +475,7 @@ if __name__ == '__main__':
             return xx.read_config()
         dotest ("config instantiation defaults from indiv settings", "61 (0b00111101)", func)
 
+
     if check_tnum('4d'):
         def func():
             logging.info ("Instantiation with defaults")
@@ -489,17 +492,19 @@ if __name__ == '__main__':
         dotest ("config instantiation default defaults", "0 (0b00000000)", func)
 
 
-    # #-------------------------------------------------------------------------
-    # # Error cases
+    #-------------------------------------------------------------------------
+    # Error cases
     if check_tnum('13a'):
         dotest ("Slave address out of range",
                 "ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <0x60>",
                 ADC121C, 'ADC121C_50', 0x60, i2c_bus_lgpio_h, Vref=4.2)
 
+
     if check_tnum('13b'):
         dotest ("Invalid slave address",
                 "ValueError: <ADC121C_50> device address must be one of <0x50, 0x51, 0x52, 0x54, 0x55, 0x56, 0x58, 0x59, 0x5a> - Received <Hello>",
                 ADC121C, 'ADC121C_50', 'Hello', i2c_bus_lgpio_h, Vref=4.2)
+
 
     if check_tnum('13c'):
         def func():
@@ -509,6 +514,7 @@ if __name__ == '__main__':
                 "-256 (Later accesses return I2C_ERROR)",
                 func)
 
+
     if check_tnum('13d'):
         def func():
             pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_MCP_IO_CH)
@@ -516,17 +522,21 @@ if __name__ == '__main__':
         dotest ("Device inaccessible after successful init",
                 "(-256, -256)",
                 func)
+        logging.info (f"------------------- cleanup after test <{tnum}> -------------------")
         pca9548_irrBd_lgpio_h.write_control_reg(PCA_IRRBD_ADC12_CH)
+
 
     if check_tnum('13e'):
         dotest ("Invalid value to write_alert_status",
                 "ValueError: <ADC121C_51> clear_over and clear_under must be ints 0 or 1 - Received <a, 0>",
                 ADC121C_51_lgpio_h.write_alert_status, clear_over='a')
 
+
     if check_tnum('13f'):
         dotest ("Invalid cycle_time value to write_config",
                 "ValueError: <ADC121C_51> cycle_time must be int between 0b000 and 0b111 - Received <-1>",
                 ADC121C_51_lgpio_h.write_config, cycle_time=-1)
+
 
     if check_tnum('13g'):
         def func():
@@ -537,25 +547,30 @@ if __name__ == '__main__':
                 "ValueError: <ADC121C_5a> alert_hold must be int 0 or 1 - Received <5>",
                 func)
 
+
     if check_tnum('13h'):
         dotest ("Out of range write_vlow_alert_limit",
                 "ValueError: <ADC121C_51> vlow out of range 0.0V to VRef (4.200) - Received <5>",
                 ADC121C_51_lgpio_h.write_vlow_alert_limit, 5)
+
 
     if check_tnum('13i'):
         dotest ("Invalid write_vlow_alert_limit",
                 "ValueError: <ADC121C_51> vlow out of range 0.0V to VRef (4.200) - Received <hello>",
                 ADC121C_51_lgpio_h.write_vlow_alert_limit, 'hello')
 
+
     if check_tnum('13j'):
         dotest ("Invalid config_byte to write_config",
                 "ValueError: <ADC121C_51> config_byte must be int between 0x00 and 0xff - Received <1365>",
                 ADC121C_51_lgpio_h.write_config, 0x555)
 
+
     if check_tnum('13k'):
         dotest ("Invalid config_byte in init",
                 "ValueError: <ADC121C_50> config_byte must be int in range 0x00 to 0xFF - Received <4095>",
                 ADC121C, 'ADC121C_50', 0x50, i2c_bus_lgpio_h, Vref=4.2, config_byte=0xFFF)
+
 
     if check_tnum('13l'):
         dotest ("Invalid name at instantiation",

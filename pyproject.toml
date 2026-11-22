@@ -1,6 +1,8 @@
 [project]
 name = 'cjn_PiTools'
-version = "2.0b4"
+version = "2.0b6"
+    # 2.0b6 - further cleanup, doc work
+    # 2.0b5 - shakedown on i2c modules, i2c tests clean
     # 2.0b4 - flesh out shared.py i2c methods, cleanup, doc work
     # 2.0b3 - rgpio_shared_gpios cleanup/tuneup
     # 2.0b2 - rgpio_shared_gpios, rgpio_connect, rgpio_connect_demo

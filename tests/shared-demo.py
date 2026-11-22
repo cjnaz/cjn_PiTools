@@ -13,7 +13,7 @@ Execute rgpio tests from remote system:
 
 Running from a remote host using rgpio
 - The local rgpiod must be configured to allow remote access:
-    Comment out 'DAEMON_OPTS="-l"' in /etc/default/rgpiod, and restart the deamon
+    Comment out 'DAEMON_OPTS="-l"' in /etc/default/rgpiod, and restart the daemon
 """
 
 #==========================================================
@@ -327,7 +327,7 @@ if __name__ == '__main__':
 
 
     #-------------------------------------------------------------------------
-    # Tests for i2c_write_byte_data & i2c_read_byte_data
+    # Tests for i2c_write_byte_data & i2c_read_byte_data using ADC121C 8-bit config register
 
     CONFIG_REG_PTR =                0x02
 
@@ -384,7 +384,7 @@ if __name__ == '__main__':
 
 
     #-------------------------------------------------------------------------
-    # Tests for i2c_write_word_data / i2c_read_word_data using ADC121C low limit 16-bit register 
+    # Tests for i2c_write_word_data / i2c_read_word_data using ADC121C 16-bit low limit register 
     
     LOW_LIMIT_REG_PTR = 0x03
 

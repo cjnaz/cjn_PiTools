@@ -5,12 +5,12 @@
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_lgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_rgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
                             PCA9548.__init__                       -    DEBUG:  <PCA9548_Res> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                             PCA9548.__init__                       -    DEBUG:  <PCA9548_Irr> New PCA9548 device defined at addr <0x75> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
@@ -658,7 +658,7 @@ Test 2a - Instantiation with unique values per reg with lgpio api
 
 ==============================================================================================
 Test 13a - Instantiation with illegal device name
-  GIVEN:      ({'whatever': 5}, 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {}
+  GIVEN:      ({'whatever': 5}, 32, <cjn_PiTools.shared.pi_i2c object at 0x7f8270ae90>), {}
   EXPECT:     ValueError: device_name must be str - Received <{'whatever': 5}>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: device_name must be str - Received <{'whatever': 5}>
@@ -666,7 +666,7 @@ Test 13a - Instantiation with illegal device name
 
 ==============================================================================================
 Test 13b - Instantiation with illegal device addr
-  GIVEN:      ('MyXX', 48, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {}
+  GIVEN:      ('MyXX', 48, <cjn_PiTools.shared.pi_i2c object at 0x7f8270ae90>), {}
   EXPECT:     ValueError: <MyXX> Device address must be in range of 0x20 to 0x27.  Received <48>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> Device address must be in range of 0x20 to 0x27 - Received <48>
@@ -674,7 +674,7 @@ Test 13b - Instantiation with illegal device addr
 
 ==============================================================================================
 Test 13c - Instantiation with malformed init_settings
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': 'whatever'}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f8270ae90>), {'init_settings': 'whatever'}
   EXPECT:     ValueError: <MyXX> Malformed init_settings - Received <whatever>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> Malformed init_settings - Received <whatever>
@@ -682,7 +682,7 @@ Test 13c - Instantiation with malformed init_settings
 
 ==============================================================================================
 Test 13d - Instantiation with invalid register name
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': {'IODIRx': 511}}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f8270ae90>), {'init_settings': {'IODIRx': 511}}
   EXPECT:     ValueError: <MyXX> Invalid register name - Received <IODIRx>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> Invalid register name - Received <IODIRx>
@@ -690,7 +690,7 @@ Test 13d - Instantiation with invalid register name
 
 ==============================================================================================
 Test 13e - Instantiation with illegal register value
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': {'IODIR': 511}}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f8270ae90>), {'init_settings': {'IODIR': 511}}
   EXPECT:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <511>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <511>
@@ -698,19 +698,19 @@ Test 13e - Instantiation with illegal register value
 
 ==============================================================================================
 Test 13f - Instantiation with illegal register value
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {'init_settings': {'IODIR': [5]}}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f8270ae90>), {'init_settings': {'IODIR': [5]}}
   EXPECT:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <[5]>
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <MyXX> <IODIR> init_settings illegal value - Received <[5]>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <13g> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 13g - Instantiate unavailable device - smbus
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb72ed2b0>), {}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f8276d2b0>), {}
   EXPECT:     OSError: <MyXX> I2C communication error
                            MCP23008.initialize                     -    DEBUG:  <MyXX> ***** initialize()
                              shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
@@ -719,18 +719,18 @@ Test 13g - Instantiate unavailable device - smbus
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     OSError: <MyXX> I2C communication error
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <13g> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <13h> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 13h - Instantiate unavailable device - lgpio
-  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7fb728afd0>), {}
+  GIVEN:      ('MyXX', 32, <cjn_PiTools.shared.pi_i2c object at 0x7f8270ae90>), {}
   EXPECT:     OSError: <MyXX> I2C communication error
                            MCP23008.initialize                     -    DEBUG:  <MyXX> ***** initialize()
                              shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x20> reg <0x00>:  <0xff>
@@ -740,7 +740,7 @@ Test 13h - Instantiate unavailable device - lgpio
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     OSError: <MyXX> I2C communication error
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <13h> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -780,7 +780,7 @@ Test 14d - Illegal register value
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <IO_device> <IODIR> illegal value - Received <[5]>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <14e> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -796,11 +796,11 @@ Test 14e - Unavailable device - smbus
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <14e> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <14f> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -817,7 +817,7 @@ Test 14f - Unavailable device - lgpio
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <14f> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -848,7 +848,7 @@ Test 15c - Illegal mask value
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <IO_device> Invalid mask value - Received <511>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <15d> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -864,11 +864,11 @@ Test 15d - Unavailable device - smbus
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <15d> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <15e> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -885,11 +885,11 @@ Test 15e - Unavailable device - lgpio
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <15e> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <16a> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -904,11 +904,11 @@ Test 16a - registers_dump() Unavailable device - smbus
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <16a> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <16b> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -924,7 +924,7 @@ Test 16b - registers_dump() Unavailable device - lgpio
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <16b> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -937,7 +937,7 @@ Test 17a - Invalid register name
                       MCP23008-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <IO_device> Invalid register name - Received <IODIRx>
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <17b> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -952,11 +952,11 @@ Test 17b - read_reg() Unavailable device - smbus
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <17b> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -     INFO:  ------------------- setups for the following test <17c> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x01>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.dotest                         -  WARNING:  
@@ -972,7 +972,7 @@ Test 17c - registers_dump() Unavailable device - lgpio
                       MCP23008-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                       MCP23008-demo.<module>                       -     INFO:  ------------------- cleanup after test <17c> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x10>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
                       MCP23008-demo.<module>                       -  WARNING:  

@@ -12,9 +12,9 @@ Supports:
 - Configuring and read back of the alert registers
 - Asserting a soft_reset
 - Detailed debug-level visibility on operations
-- Both smbus and pigpio (local and remote) interfaces/APIs
+- Both smbus and lgpio/rgpio interfaces/APIs
 
-Tested on Python 3.9.2
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 Do read the [fine datasheet](https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf) and the [AlertMode application note](https://sensirion.com/media/documents/40D749F7/65D61534/HT_AN_AlertMode.pdf).
 
@@ -50,18 +50,18 @@ And running it:
 ```
 $ ./SHT3x_README_ex.py 
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** soft_reset()
-DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Status reg:  0x0000
+DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Status reg:  0x8010
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** clear_status_reg()
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Status reg:  0x0000
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> New SHT3x device defined at addr <0x44> using api <smbus> on i2c bus <1>
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** single_shot()  <High_CS>
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> ***** fetch_data()
 DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Temp/RH raw data:
-  temp data returned bytes: 0x66 0xba 0xea,  calc CRC: <0xea>
-  RH   data returned bytes: 0x6c 0x07 0xf7,  calc CRC: <0xf7>
-DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated temp (C):      25.2
-DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated RH:            42.2
-WARNING:root:Current temperature for sensor My_SHT3x:   25.224 C,  RH:   42.199 %
+  temp data returned bytes: 0x63 0x98 0x79,  calc CRC: <0x79>
+  RH   data returned bytes: 0x80 0x50 0xdc,  calc CRC: <0xdc>
+DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated temp (C):      23.1
+DEBUG:cjn_PiTools.SHT3x:<My_SHT3x> Calculated RH:            50.1
+WARNING:root:Current temperature for sensor My_SHT3x:   23.083 C,  RH:   50.123 %
 ```
 
 <br>

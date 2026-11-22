@@ -28,7 +28,7 @@ adc121c_logger =                logging.getLogger('cjn_PiTools.ADC121C')
 
 
 # ADC121C I2C operation:
-#     The first data byte of every write operation is stored in the address pointer register.
+#     The first data byte of every write operation is stored in the Address Pointer Register.
 #     This value selects the register that the following data byte(s) will be written to or read from.
 #     Write a register send sequence:
 #       1) ADC address, write Address Pointer Register byte, write 1 or 2 bytes of target register data (same sequence)
@@ -91,7 +91,7 @@ Create an ADC121C family device instance
 `alert_flag_en` (int, default 0)
 - Value for the Alert Flag Enable field in the configuration register
 - Must be 0 or 1
-- Default 0 is Alert Flag disabled - disable alert status bit [D15] in the Conversion Result register
+- Default 0 is Alert Flag disabled - disable alert status bit [D15] in the Conversion Result Register
 - This value (or the field bit within `config_byte`, if specified) is used as the default value in later `write_config()` calls
 
 `alert_pin_en` (int, default 0)
@@ -183,17 +183,19 @@ Create an ADC121C family device instance
 
     def read_conversion_result(self, force_address=False):
         """
-## read_conversion_result () - Return the measured voltage
+## read_conversion_result (force_address=False) - Return the measured voltage
 
 ***ADC121C class member function***
 
 
 ### Args
 `force_address` (bool, default False)
-- If True, force the Address Pointer Register byte to be written
-- Needed if a separate process should access the device and independently change the address pointer register
-while the current process thinks the the register still points to the conversion result register (and thus does 
-not write/update the address pointer register).
+- APIs in this module track the most recently accessed register.
+- If False, the Address Pointer Register is only set if the Conversion Result Register was not the most recently accessed register.
+- If True, force the Address Pointer Register byte to be written to point to the Conversion Result Register.  Set to True if a 
+separate process can access the device and independently change the Address Pointer Register,
+while the current process thinks the the register still points to the Conversion Result Register (and thus does 
+not write/update the Address Pointer Register).
 
 
 ### Returns
@@ -203,7 +205,7 @@ not write/update the address pointer register).
 
 ### Behaviors and rules
 - The 12-bit code read from the device is scaled by Vref and returned as the measured voltage
-- Setting the register Address Pointer to the Conversion Result register is skipped on consecutive calls
+- Setting the register Address Pointer to the Conversion Result Register is skipped on consecutive calls
 to `read_conversion_result()`
 """
         adc121c_logger.debug (f"<{self.device_name}> ***** read_conversion_result()")
@@ -437,12 +439,14 @@ to construct the configuration byte.  For example:
 ### Behaviors and rules
 - If debug logging is enabled for this module then the configuration register value is decoded, e.g.,
 
-        ADC121C.read_config     -    DEBUG:  <ADC_xx> configuration register <0b00111000> settings:
-        cycle_time:     <0b001>
-        alert_hold:     <1>
-        alert_flag_en:  <1>
-        alert_pin_en:   <0>
-        polarity:       <0>
+```
+  ADC121C.read_config     -    DEBUG:  <ADC_xx> configuration register <0b00111000> settings:
+    cycle_time:     <0b001>
+    alert_hold:     <1>
+    alert_flag_en:  <1>
+    alert_pin_en:   <0>
+    polarity:       <0>
+```
 """
         # Returns config reg byte
         adc121c_logger.debug (f"<{self.device_name}> ***** read_config()")
@@ -736,7 +740,7 @@ The register value is converted to a voltage based on Vref
 ### Behaviors and rules
 - The datasheet says that the capture lowest/highest conversion results only works with Automatic Conversion modes (Cycle Time codes 0b001 thru 0b111).
 I find that the capture lowest/highest feature also works in Normal mode (Cycle Time code 0b000).
-- If switching from an Automatic Conversion mode to Normal mode note that the lowest conversion register may capture code 0x0000 (0.0V).
+- If switching from an Automatic Conversion mode to Normal mode note then the lowest conversion register may capture code 0x0000 (0.0V).
 If using the capture lowest/highest conversion feature it is best to read these registers before stopping the Automatic Conversion
 mode (switching to Normal mode).
 """
@@ -825,9 +829,7 @@ The register value is converted to a voltage based on Vref
 
 
 #=====================================================================================
-#=====================================================================================
 #  P r i v a t e   f u n c t i o n s
-#=====================================================================================
 #=====================================================================================
 
 def _decode_config_byte (config_byte):

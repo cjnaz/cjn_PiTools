@@ -13,7 +13,7 @@ Produce / compare to golden results:
 #
 #  Chris Nelson, Copyright 2026
 #
-# 1.1 261023 - Update for Trixie, lgpio/rgpio
+# 1.1 261120 - Update for Trixie, lgpio/rgpio
 # 1.0 260401 - New
 #
 #==========================================================

@@ -32,7 +32,6 @@ import queue
 
 from cjnfuncs.core import           set_toolname, setuplogging, logging, set_logging_level
 from cjn_PiTools.PiBlinky import    PiBlinky, CMD_EXIT, CMD_RESTORE, CMD_SAVE
-# from cjn_PiTools.shared import      get_gpio_share_handle
 
 BLU_LED_GPIO =  4
 RED_LED_GPIO =  17
@@ -245,11 +244,11 @@ if __name__ == '__main__':
 
     # This test kills the rgpiod connection, also causing gpio writes in cleanup to fail.
     if check_tnum('13f', include0=False):       # Only valid for rgpio api
-        logging.info ("------------------- setups for the following test -------------------")
+        logging.info (f"------------------- setups for the following test <{tnum}> -------------------")
         BLU_LED_q.put ([100, "10", 3])
         time.sleep(0.7)
         sbc_h.stop()
-        dotest ("rgpio died", "Error writing <1> - Skipped: AttributeError: 'NoneType' object has no attribute 'sendall'",
+        dotest ("rgpio died", "None - and - Error writing <1> - Skipped: AttributeError: 'NoneType' object has no attribute 'sendall' - and - untrapped error at gpiochip_close to console",
                 BLU_LED_q.put, [100, "10", 3])
         time.sleep(0.1)
 

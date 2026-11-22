@@ -153,7 +153,7 @@ can be received by the sensor." Normally, the time between consecutive API calls
 
 
 ### Args
-`reset_wait` (float, default 1.5ms)
+`reset_wait` (float, default 0.0015 (1.5ms))
 - The spec time is 1.5ms
 
 
@@ -233,9 +233,7 @@ read back the measurement results.
 - The entire measurement sequence (trigger single shot, any `reading_wait` or clock stretch time, and the `fetch_data()` call) 
 is blocking to the calling code.
 - If the devices is still busy doing the measurement when `fetch_data()` is called (`reading_wait` too short) then 
-(I2C_ERROR, I2C_ERROR) is returned and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+(I2C_ERROR, I2C_ERROR) is returned and debug logging will show `OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 """
 
         if not isinstance(reading_wait, (int, float))  or  not (reading_wait == -1  or  reading_wait >= 0.0):
@@ -296,9 +294,8 @@ is blocking to the calling code.
 - Status bit 0x0020 indicates Periodic / free running measurement mode is active (undocumented)
 - Status bit 0x0040 indicates new measurement data is available (undocumented)
 - Attempting to fetch data more frequently than new data is available (based on the `mps` setting) results in 
-`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show 
+`OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 """
 
         sht3x_logger.debug (f"<{self.device_name}> ***** start_periodic_DA()")
@@ -341,9 +338,8 @@ is blocking to the calling code.
 - Status bit 0x0020 indicates Periodic / free running measurement mode is active (undocumented)
 - Status bit 0x0040 indicates new measurement data is available (undocumented)
 - Attempting to fetch data more frequently than new data is available results in 
-`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show 
+`OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 """
 
         sht3x_logger.debug (f"<{self.device_name}> ***** start_ART()")
@@ -424,10 +420,9 @@ after the single shot measurement trigger has completed.
 
 ### Behaviors and rules
 - Status bit 0x0040 indicates new measurement data is available (undocumented)
-- Attempting to fetch data when no new data is available results in 
-`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show:
-  - smbus api:  OSError: [Errno 121] Remote I/O error
-  - pigpio api: OSError: i2c_read_device failed - error code <-83>
+- Attempting to fetch data more frequently than new data is available results in 
+`fetch_data()` returning (I2C_ERROR, I2C_ERROR) and debug logging will show 
+`OSError: i2c_read_device <device_name> bus <#> addr <device_addr> ERROR:  error: 'i2c read failed'`
 """
 
         sht3x_logger.debug (f"<{self.device_name}> ***** fetch_data()")
@@ -675,66 +670,6 @@ Other bits, including undocumented bits, are not cleared.
 
     #=====================================================================================
     #=====================================================================================
-    #  r e a d _ a l e r t _ r e g
-    #=====================================================================================
-    #=====================================================================================
-
-    def read_alert_reg(self, reg_select, tempunits='C', force_CRC_fail=False):
-        """
-## read_alert_reg (reg_select, tempunits='C', force_CRC_fail=False) - Fetch temperature and RH alert values from selected register
-
-***SHT3x class member function***
-
-
-### Args
-`reg_select` (str)
-- One of 'High_Set', 'High_Clear', 'Low_Clear', or 'Low_Set'
-
-`tempunits` (str, default 'C', case-independent)
-- Must be 'C', 'F' or 'K'
-
-`force_CRC_fail` (bool, default False)
-- Used for validation
-
-
-### Returns
-- (Temperature, RH) tuple on success
-- (I2C_ERROR, I2C_ERROR) tuple on I2C IO error
-- (CRC_ERROR, CRC_ERROR) tuple on fetched data CRC mismatch
-- Raises ValueError if `reg_select` or `tempunits` is invalid
-"""
-
-        try:
-            reg_code = READ_ALERT_MODES[reg_select]
-        except:
-            raise ValueError (f"<{self.device_name}> Invalid Alert Register selection - received <{reg_select}>")
-        sht3x_logger.debug (f"<{self.device_name}> ***** read_alert_reg() <{reg_select}>")
-
-        try:
-            self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, reg_code)
-            (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 3)
-        except Exception as e:
-            sht3x_logger.debug (f"<{self.device_name}> I2C_ERROR\n  {type(e).__name__}: {e}")
-            return I2C_ERROR, I2C_ERROR
-
-        if count != 3:
-            sht3x_logger.debug (f"<{self.device_name}> I2C_ERROR - error code <{count}>")
-            return I2C_ERROR, I2C_ERROR
-
-        if force_CRC_fail:
-            data[2] = 0x00
-        if crc_calc.checksum(bytes([data[0], data[1]])) != data[2]:
-            sht3x_logger.debug (f"<{self.device_name}> Alert register <{reg_select}> data CRC error")
-            return CRC_ERROR, CRC_ERROR
-        
-        temp, rh = self._decode_alert_word (data[0] <<8 | data[1], tempunits)
-        sht3x_logger.debug (f"<{self.device_name}> <{reg_select}> temp: <{temp:5.1f}{tempunits}>, rh: <{rh:5.1f}%>")
-
-        return temp, rh
-
-
-    #=====================================================================================
-    #=====================================================================================
     #  w r i t e _ a l e r t _ r e g
     #=====================================================================================
     #=====================================================================================
@@ -816,7 +751,71 @@ Other bits, including undocumented bits, are not cleared.
 
         return 0
 
-    #---------------------------------------------------------------------
+
+    #=====================================================================================
+    #=====================================================================================
+    #  r e a d _ a l e r t _ r e g
+    #=====================================================================================
+    #=====================================================================================
+
+    def read_alert_reg(self, reg_select, tempunits='C', force_CRC_fail=False):
+        """
+## read_alert_reg (reg_select, tempunits='C', force_CRC_fail=False) - Fetch temperature and RH alert values from selected register
+
+***SHT3x class member function***
+
+
+### Args
+`reg_select` (str)
+- One of 'High_Set', 'High_Clear', 'Low_Clear', or 'Low_Set'
+
+`tempunits` (str, default 'C', case-independent)
+- Must be 'C', 'F' or 'K'
+
+`force_CRC_fail` (bool, default False)
+- Used for validation
+
+
+### Returns
+- (Temperature, RH) tuple on success
+- (I2C_ERROR, I2C_ERROR) tuple on I2C IO error
+- (CRC_ERROR, CRC_ERROR) tuple on fetched data CRC mismatch
+- Raises ValueError if `reg_select` or `tempunits` is invalid
+"""
+
+        try:
+            reg_code = READ_ALERT_MODES[reg_select]
+        except:
+            raise ValueError (f"<{self.device_name}> Invalid Alert Register selection - received <{reg_select}>")
+        sht3x_logger.debug (f"<{self.device_name}> ***** read_alert_reg() <{reg_select}>")
+
+        try:
+            self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, reg_code)
+            (count, data) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 3)
+        except Exception as e:
+            sht3x_logger.debug (f"<{self.device_name}> I2C_ERROR\n  {type(e).__name__}: {e}")
+            return I2C_ERROR, I2C_ERROR
+
+        if count != 3:
+            sht3x_logger.debug (f"<{self.device_name}> I2C_ERROR - error code <{count}>")
+            return I2C_ERROR, I2C_ERROR
+
+        if force_CRC_fail:
+            data[2] = 0x00
+        if crc_calc.checksum(bytes([data[0], data[1]])) != data[2]:
+            sht3x_logger.debug (f"<{self.device_name}> Alert register <{reg_select}> data CRC error")
+            return CRC_ERROR, CRC_ERROR
+        
+        temp, rh = self._decode_alert_word (data[0] <<8 | data[1], tempunits)
+        sht3x_logger.debug (f"<{self.device_name}> <{reg_select}> temp: <{temp:5.1f}{tempunits}>, rh: <{rh:5.1f}%>")
+
+        return temp, rh
+
+
+    #=====================================================================================
+    #  P r i v a t e   m e t h o d s
+    #=====================================================================================
+
     def _decode_alert_word (self, word, tempunits):
         # Upper 7 bits are the RH value MSBs
         # Lower 9 bits are the Temp value MSBs
@@ -837,6 +836,10 @@ Other bits, including undocumented bits, are not cleared.
         rh = _decode_rh (word & 0xfe00)
         return temp, rh
 
+
+#=====================================================================================
+#  P r i v a t e   f u n c t i o n s
+#=====================================================================================
 
 def _decode_temp (tempbits):     # returns tempC
     return -45.0 + (175 * tempbits / 65535)   #(2**16 -1))

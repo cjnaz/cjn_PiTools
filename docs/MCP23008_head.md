@@ -8,9 +8,9 @@ Supports:
 - Configuration of the IO pins and interrupt features
 - Per-pin settings control
 - Detailed debug-level visibility on operations
-- Both smbus and pigpio (local and remote) interfaces/APIs
+- smbus and lgpio/rgpio (local and remote) interfaces/APIs
 
-Tested on Python 3.9.2.
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 NOTE:  My applications don't use the INT pin.
 Full access to all of the registers is implemented, but the functionality of the interrupt hardware is not tested.
@@ -103,8 +103,8 @@ configuration applied to a device is:
     Reg name | Default initialization value | Notes
     --- | --- | ---
     'IODIR'   | 0b11111111 | All pins default to input mode
-    'IPOL'    | 0b00000000 | See datasheet for interrupt related settings
-    'GPINTEN' | 0b00000000
+    'IPOL'    | 0b00000000
+    'GPINTEN' | 0b00000000 | See datasheet for interrupt related settings
     'DEFVAL': | 0b00000000
     'INTCON': | 0b00000000
     'IOCON':  | 0b00100000 | Auto increment disabled, all other features per datasheet default

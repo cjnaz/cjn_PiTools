@@ -273,7 +273,7 @@ if __name__ == '__main__':
     # if check_tnum('50', include0=False):
 
     #     logging.info ("Test 50 setup")
-    #     remote_pio = pigpio.pi('testhost.cjn.lan')
+    #     remote_pio = rgpio.pi('testhost.cjn.lan')
     #     pio_i2c_bus_handle =     pi_i2c(remote_pio)
     #     sht3x_44_inst_pio =     SHT3x('sht3x44', 0x44, pio_i2c_bus_handle)
     #     sht3x_45_inst_pio =     SHT3x('sht3x45', 0x45, pio_i2c_bus_handle)
@@ -283,7 +283,7 @@ if __name__ == '__main__':
     #         sht3x_44_inst_pio.soft_reset()
     #         return sht3x_44_inst_pio.single_shot()
 
-    #     dotest ("Single Shot pigpio api remote (run from testhost2), default F, High, 16ms", "Pass", func)
+    #     dotest ("Single Shot rgpio api remote (run from testhost2), default F, High, 16ms", "Pass", func)
 
     #     pio_i2c_bus_handle.close()
     #     remote_pio.stop()

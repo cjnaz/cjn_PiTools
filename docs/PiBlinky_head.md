@@ -8,12 +8,15 @@ Features
 
 - Multiple concurrent LEDs supported, each with their own independent on/off sequences and timing.
 - A flashing sequence can be set once, rather than your main code having to turn the LED on and off on a schedule.
-- Supports both RPi.GPIO and pigpio driver libraries.  pigpio supports running LEDs on remote systems.
+- Supports both RPi.GPIO and l/rgpio driver libraries.  rgpio supports running LEDs on remote systems.
 - LED flashing sequences are completely user defined, including the bit-sequence, bit-time, and number of times to play the sequence (or indefinitely).
 - Advanced features include saving the currently running sequence, then applying a new sequence, and later restoring the saved sequence.  Useful if two different operations need to share an LED.
-- Setup and usage in your code is simple.  No external dependencies, other than the RPi.GPIO or pigpio driver.
+- Setup and usage in your code is simple.  No external dependencies, other than the RPi.GPIO or l/rgpio driver.
+- Also see `rgpio_shared_gpios.py` if needing to share LED GPIOs across processes.
 
 For example, one of my apps flashes a yellow LED for 50ms once per loop of the measurement thread (1s loop time) to indicate that the thread is still alive, flashes a blue LED 0.5s on / 0.5s off continuously while watering is running, and turns a red LED on solid if there are any detected problems, or on exit of the app.  Normally, I should see the yellow LED flash once per seconds, see the blue LED flash while watering, and never see the red LED.
+
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 <br>
 
@@ -66,6 +69,18 @@ time.sleep (3)
 print ("Off solid (no blink)")
 BLU_LED_q.put ([0, "0", 1, CMD_EXIT])
 BLU_LED_th.join()
+```
+
+And running the code:
+
+```
+$ ./PiBlinky_README_ex.py 
+Produce the bit stream <1000> with a period of 50ms for each bit, played 3 times
+1s x2 blinks (2 blinks with on and off times = 500ms)
+A 50ms blink over 400ms, played 2 times, while saving above 1s blinks
+Re-execute the prior saved 1s x2 blinks
+Re-execute the prior saved 1s x2 blinks again
+Off solid (no blink)
 ```
 
 <br>

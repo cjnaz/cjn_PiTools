@@ -8,6 +8,8 @@ Notable features (and limitations):
 - Displays 'pages' of text (no graphics) using TrueType fonts at user-specified locations and sizes.
 - Multiple pages may be defined and are automatically cycled through without blocking the tool script code (using a background thread).
 
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
+
 
 ### My usage, as an example
 

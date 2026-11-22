@@ -39,7 +39,7 @@ htu21d_logger = logging.getLogger('cjn_PiTools.HTU21D')
 
 class HTU21D:
     """
-## Class HTU21D (device_name, pi_i2c_bus_handle, do_reset=True) - HTU21D library for Raspberry Pi
+## Class HTU21D (device_name, pi_i2c_bus_handle, do_reset=True, dummy_read_user_reg=False) - HTU21D library for Raspberry Pi
 
 Create an HTU21D device instance
 
@@ -55,8 +55,9 @@ Create an HTU21D device instance
 - Set to False if the device is not available at instantiation time, and reset the device before reading values
 
 `dummy_read_user_reg` (bool, default False)
+- Some devices randomly return I2C_ERROR when attempting to read temperature or RH.  Applying a dummy ready seems to make them reliable.
 - If True, a dummy read_user_reg() call is made before triggering temperature and RH measurements in order to 
-have a reliable trigger/measure
+have a reliable trigger/measure.  This adds about 1ms to the measurement time (44ms vs. 45ms for 12-bit temperature resolution).
 - If False, the dummy dummy read_user_reg() call is not made
 
 
@@ -198,7 +199,6 @@ for Non-specified values remain unchanged.
 
         try:
             self.pi_i2c_bus_handle.i2c_write_byte_data(self.device_addr, WRITE_USER_REG, new_user_reg_value)
-            # self.pi_i2c_bus_handle.i2c_write_device(self.device_addr, [WRITE_USER_REG, new_user_reg_value])
         except Exception as e:
             htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
             return I2C_ERROR
@@ -213,11 +213,16 @@ for Non-specified values remain unchanged.
 
     def read_user_reg(self, quiet=False):
         """
-## read_user_reg () - Return the content of the user register
+## read_user_reg (quiet=False) - Return the content of the user register
 
 ***HTU21D class member function***
 
 The user register is the configuration and status register
+
+
+### Args
+`quiet` (bool, default False)
+- Internal calls to this method set `quiet=True` to disable logging
 
 
 ### Returns
@@ -226,55 +231,49 @@ The user register is the configuration and status register
 
 
 ### Behaviors and rules
-- If debug logging is enabled the register content is decoded and logged
+- If debug logging is enabled the register content is decoded and logged, e.g.,:
+
+        DEBUG:  <HTU21D_smbus> user_reg raw data:  0x02
+        INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+        INFO:    End of Battery:         <0>
+        INFO:    On-chip heater enabled: <0>
+        INFO:    OTP reload disabled:    <1>
+
 """
         if not quiet:
             htu21d_logger.debug (f"<{self.device_name}> ***** read_user_reg()")
         try:
             user_reg_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, READ_USER_REG)
-            # self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, READ_USER_REG)
-            # user_reg_value = self.pi_i2c_bus_handle.i2c_read_byte(self.device_addr)
-            # user_reg_value = byte1[0]
         except Exception as e:
             htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
             return I2C_ERROR
 
-        # if count != 1:
-        #     htu21d_logger.debug (f"<{self.device_name}> read_user_reg failed - bad byte count returned: <{count}")
-        #     return I2C_ERROR
-        # htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{user_reg_value:0>2x}")
-
         if not quiet:
-            htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{user_reg_value:0>2x}")
             measurement_resolution_code = (user_reg_value & 0b10000000) >> 6 | (user_reg_value & 0b00000001)
             desc = {0b00: 'RH 12 bits, Temp 14 bits',
                     0b01: 'RH  8 bits, Temp 12 bits',
                     0b10: 'RH 10 bits, Temp 13 bits',
                     0b11: 'RH 11 bits, Temp 11 bits'}[measurement_resolution_code]
-            
-            htu21d_logger.info (f"  Measurement resolution: <0b{measurement_resolution_code:0>2b} - {desc}>")
-            htu21d_logger.info (f"  End of Battery:         <{(user_reg_value & 0b01000000) >> 6}>")
-            htu21d_logger.info (f"  On-chip heater enabled: <{(user_reg_value & 0b00000100) >> 2}>")
-            htu21d_logger.info (f"  OTP reload disabled:    <{(user_reg_value & 0b00000010) >> 1}>")
+
+            xx =  f"  Measurement resolution: <0b{measurement_resolution_code:0>2b} - {desc}>\n"
+            xx += f"  End of Battery:         <{(user_reg_value & 0b01000000) >> 6}>\n"
+            xx += f"  On-chip heater enabled: <{(user_reg_value & 0b00000100) >> 2}>\n"
+            xx += f"  OTP reload disabled:    <{(user_reg_value & 0b00000010) >> 1}>"
+
+            htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{user_reg_value:0>2x}\n{xx}")
 
         return user_reg_value
 
         # if not quiet:
         #     htu21d_logger.debug (f"<{self.device_name}> ***** read_user_reg()")
         # try:
-        #     self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, READ_USER_REG)
-        #     (count, byte1) = self.pi_i2c_bus_handle.i2c_read_device(self.device_addr, 1)
-        #     user_reg_value = byte1[0]
+        #     user_reg_value = self.pi_i2c_bus_handle.i2c_read_byte_data(self.device_addr, READ_USER_REG)
         # except Exception as e:
         #     htu21d_logger.debug (f"<{self.device_name}> exception:\n  {type(e).__name__}: {e}")
         #     return I2C_ERROR
 
-        # if count != 1:
-        #     htu21d_logger.debug (f"<{self.device_name}> read_user_reg failed - bad byte count returned: <{count}")
-        #     return I2C_ERROR
-        # htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{byte1[0]:0>2x}")
-
         # if not quiet:
+        #     htu21d_logger.debug (f"<{self.device_name}> user_reg raw data:  0x{user_reg_value:0>2x}")
         #     measurement_resolution_code = (user_reg_value & 0b10000000) >> 6 | (user_reg_value & 0b00000001)
         #     desc = {0b00: 'RH 12 bits, Temp 14 bits',
         #             0b01: 'RH  8 bits, Temp 12 bits',
@@ -345,7 +344,6 @@ Issue a no-hold mode temperature measurement.  The tool script code normally wil
 ### Behaviors and rules
 - Uses the no-hold temperature measurement trigger.  Tool script code must separately call `fetch_temperature()` to
 obtain the measured result after an appropriate delay. See the datasheet for measurement times based on the resolution settings.
-- If the measurement is still in progress then I2C_ERROR is returned, and `fetch_temperature()` should be called again later.
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** trigger_temperature_nohold()")
         if self.dummy_read_user_reg:
@@ -389,14 +387,15 @@ obtain the measured result after an appropriate delay. See the datasheet for mea
 
 ### Behaviors and rules
 - When called from `read_temperature()` the HTU21D will assert SCK=0 until the internal measurement sequence is complete
-then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs. 
-This sequence is the standard I2C bus clock stretching mode.
+then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs since the fetch
+code is blocked until the device data is ready (the device sets SCK=1). This sequence is the standard I2C bus clock stretching mode.
 - When called by the tool script code after calling `trigger_temperature_nohold()`, if the measurement is still in progress
 then the HTU21D will assert NACK during the read attempt by this code, which is returned to the tool script as an I2C_ERROR.
 The tool script should then retry the `fetch_temperature()` call again after an appropriate wait time for the measurement 
 sequence to complete.  See the datasheet for measurement times based on the resolution settings.
 - The return data is checked for the "open circuit" code (0x0000), and OPEN_CIRCUIT_ERROR is returned.  The "closed circuit"
 code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from this module, if needed in the tool script code.
+(I've never seen these responses.)
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** fetch_temperature()")
         try:
@@ -448,7 +447,7 @@ code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from t
 NOTE that this is a blocking operation for the duration of the internal RH measurement conversion.
 
 Calls `fetch_RH()` after triggering the hold mode RH measurement.  See `fetch_RH()` for
-Args, Returns, and Behaviors info.
+Returns and Behaviors info.
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** read_RH()")
         if self.dummy_read_user_reg:
@@ -488,7 +487,6 @@ Issue a no-hold mode RH measurement.  The tool script code normally will follow 
 ### Behaviors and rules
 - Uses the no-hold RH measurement trigger.  Tool script code must separately call `fetch_RH()` to
 obtain the measured result after an appropriate delay. See the datasheet for measurement times based on the resolution settings.
-- If the measurement is still in progress then I2C_ERROR is returned, and `fetch_RH()` should be called again later.
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** trigger_RH_nohold()")
         if self.dummy_read_user_reg:
@@ -526,14 +524,15 @@ obtain the measured result after an appropriate delay. See the datasheet for mea
 
 ### Behaviors and rules
 - When called from `read_RH()` the HTU21D will assert SCK=0 until the internal measurement sequence is complete
-then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs. 
-This sequence is the standard I2C bus clock stretching mode.
+then release SCK, then fetching the measurement data proceeds in this code.  No I2C_ERROR normally occurs since the fetch
+code is blocked until the device data is ready (the device sets SCK=1). This sequence is the standard I2C bus clock stretching mode.
 - When called by the tool script code after calling `trigger_RH_nohold()`, if the measurement is still in progress
 then the HTU21D will assert NACK during the read attempt by this code, which is returned to the tool script as an I2C_ERROR.
 The tool script should then retry the `fetch_RH()` call again after an appropriate wait time for the measurement 
 sequence to complete.  See the datasheet for measurement times based on the resolution settings.
 - The return data is checked for the "open circuit" code (0x0000), and OPEN_CIRCUIT_ERROR is returned.  The "closed circuit"
 code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from this module, if needed in the tool script code.
+- See `shared.calculate_dew_point()` if you are needing dew point rather than relative humidity.
 """
         htu21d_logger.debug (f"<{self.device_name}> ***** fetch_RH()")
         try:
@@ -558,8 +557,6 @@ code 0xFFFF returns CLOSED_CIRCUIT_ERROR.  These names should be imported from t
         RH = -6.0 + (125 * (return_code & 0xFFFC) / 2**16)      # Mask lower two Status Bits
         htu21d_logger.debug (f"<{self.device_name}> - RH:                   <{RH}>")
         return RH
-
-
 
 
     #=====================================================================================

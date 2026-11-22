@@ -16,11 +16,10 @@
 Test 1a - write and read the control reg - smbus api
   GIVEN:      (), {}
   EXPECT:     85 (0x55)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask: <0b01010101>, channels <0 2 4 6>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask:    <0b01010101>, channels <0 2 4 6>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x55>
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_smbus> ***** read_control_reg()
                              shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x55>
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_smbus> Current mask: <0b01010101>, channels <0 2 4 6>
+                            PCA9548.read_control_reg               -     INFO:  <PCA9548_Res_smbus> ***** read_control_reg()  Current mask: <0b01010101>, channels <0 2 4 6>
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   85
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -29,14 +28,13 @@ Test 1a - write and read the control reg - smbus api
 Test 1b - write and read the control reg - lgpio api
   GIVEN:      (), {}
   EXPECT:     170 (0xaa)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b10101010>, channels <1 3 5 7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask:    <0b10101010>, channels <1 3 5 7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0xaa>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_lgpio> ***** read_control_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0xaa>
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_lgpio> Current mask: <0b10101010>, channels <1 3 5 7>
+                            PCA9548.read_control_reg               -     INFO:  <PCA9548_Res_lgpio> ***** read_control_reg()  Current mask: <0b10101010>, channels <1 3 5 7>
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   170
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -45,14 +43,13 @@ Test 1b - write and read the control reg - lgpio api
 Test 1c - write and read the control reg - rgpio api
   GIVEN:      (), {}
   EXPECT:     165 (0xa5)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask: <0b10100101>, channels <0 2 5 7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b10100101>, channels <0 2 5 7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xa5>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_rgpio> ***** read_control_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                              shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xa5>
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_rgpio> Current mask: <0b10100101>, channels <0 2 5 7>
+                            PCA9548.read_control_reg               -     INFO:  <PCA9548_Res_rgpio> ***** read_control_reg()  Current mask: <0b10100101>, channels <0 2 5 7>
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   165
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -61,30 +58,27 @@ Test 1c - write and read the control reg - rgpio api
 Test 1d - Mix it up across apis
   GIVEN:      (), {}
   EXPECT:     None, no exception
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask: <0b10101010>, channels <1 3 5 7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask:    <0b10101010>, channels <1 3 5 7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xaa>
                        PCA9548-demo.func                           -     INFO:  channel_enable_bitmap:  0b10101010
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_rgpio> ***** read_control_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                              shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xaa>
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_rgpio> Current mask: <0b10101010>, channels <1 3 5 7>
+                            PCA9548.read_control_reg               -     INFO:  <PCA9548_Res_rgpio> ***** read_control_reg()  Current mask: <0b10101010>, channels <1 3 5 7>
                        PCA9548-demo.func                           -     INFO:  
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b11111111>, channels <0 1 2 3 4 5 6 7>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask:    <0b11111111>, channels <0 1 2 3 4 5 6 7>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0xff>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                        PCA9548-demo.func                           -     INFO:  channel_enable_bitmap:  0b10101010
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_rgpio> ***** read_control_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                              shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xff>
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_rgpio> Current mask: <0b11111111>, channels <0 1 2 3 4 5 6 7>
+                            PCA9548.read_control_reg               -     INFO:  <PCA9548_Res_rgpio> ***** read_control_reg()  Current mask: <0b11111111>, channels <0 1 2 3 4 5 6 7>
                        PCA9548-demo.func                           -     INFO:  
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask: <0b00100000>, channels <5>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00100000>, channels <5>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
                        PCA9548-demo.func                           -     INFO:  channel_enable_bitmap:  0b10101010
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_smbus> ***** read_control_reg()
                              shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x20>
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Res_smbus> Current mask: <0b00100000>, channels <5>
+                            PCA9548.read_control_reg               -     INFO:  <PCA9548_Res_smbus> ***** read_control_reg()  Current mask: <0b00100000>, channels <5>
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   None
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -140,9 +134,9 @@ Test 2f - str 'Hello'
 ==============================================================================================
 Test 2g - str '9'
   GIVEN:      (), {}
-  EXPECT:     ValueError: <PCA9548_Res_lgpio> channel_value (str) must be int range -1 to 7 - received <9>
+  EXPECT:     ValueError: <PCA9548_Res_rgpio> channel_value (str) must be int range -1 to 7 - received <9>
                        PCA9548-demo.dotest                         -    ERROR:  
-  RAISED:     ValueError: <PCA9548_Res_lgpio> channel_value (str) must be int range -1 to 7 - received <9>
+  RAISED:     ValueError: <PCA9548_Res_rgpio> channel_value (str) must be int range -1 to 7 - received <9>
                        PCA9548-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -181,22 +175,25 @@ Test 3d - bitmap 0
 Test 4a - monitor_ch 7
   GIVEN:      (), {}
   EXPECT:     None
-                            PCA9548.__init__                       -    DEBUG:  <test_4a> New PCA9548 device defined at addr <0x71> using api <smbus> on i2c bus <1>, Monitor channel(s) enabled: <7>
-                            PCA9548.write_control_reg              -    DEBUG:  <test_4a> ***** write_control_reg()  New mask: <0b10001000>, channels <3 7>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x88>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> ***** read_control_reg()
-                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x88>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> Current mask: <0b10001000>, channels <3 7>
-                            PCA9548.write_control_reg              -    DEBUG:  <test_4a> ***** write_control_reg()  New mask: <0b10000000>, channels <7>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x80>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> ***** read_control_reg()
-                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x80>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> Current mask: <0b10000000>, channels <7>
-                            PCA9548.write_control_reg              -    DEBUG:  <test_4a> ***** write_control_reg()  New mask: <0b11010101>, channels <0 2 4 6 7>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xd5>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> ***** read_control_reg()
-                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xd5>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> Current mask: <0b11010101>, channels <0 2 4 6 7>
+                            PCA9548.__init__                       -    DEBUG:  <test_4a> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <7>
+                            PCA9548.write_control_reg              -     INFO:  <test_4a> ***** write_control_reg()  New mask:    <0b10001000>, channels <3 7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x88>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x88>
+                            PCA9548.read_control_reg               -     INFO:  <test_4a> ***** read_control_reg()  Current mask: <0b10001000>, channels <3 7>
+                            PCA9548.write_control_reg              -     INFO:  <test_4a> ***** write_control_reg()  New mask:    <0b10000000>, channels <7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x80>
+                            PCA9548.read_control_reg               -     INFO:  <test_4a> ***** read_control_reg()  Current mask: <0b10000000>, channels <7>
+                            PCA9548.write_control_reg              -     INFO:  <test_4a> ***** write_control_reg()  New mask:    <0b11010101>, channels <0 2 4 6 7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xd5>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xd5>
+                            PCA9548.read_control_reg               -     INFO:  <test_4a> ***** read_control_reg()  Current mask: <0b11010101>, channels <0 2 4 6 7>
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   None
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -205,22 +202,25 @@ Test 4a - monitor_ch 7
 Test 4b - monitor_ch 0, 6, 7
   GIVEN:      (), {}
   EXPECT:     None
-                            PCA9548.__init__                       -    DEBUG:  <test_4a> New PCA9548 device defined at addr <0x71> using api <smbus> on i2c bus <1>, Monitor channel(s) enabled: <0 6 7>
-                            PCA9548.write_control_reg              -    DEBUG:  <test_4a> ***** write_control_reg()  New mask: <0b11001001>, channels <0 3 6 7>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xc9>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> ***** read_control_reg()
-                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xc9>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> Current mask: <0b11001001>, channels <0 3 6 7>
-                            PCA9548.write_control_reg              -    DEBUG:  <test_4a> ***** write_control_reg()  New mask: <0b11000001>, channels <0 6 7>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xc1>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> ***** read_control_reg()
-                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xc1>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> Current mask: <0b11000001>, channels <0 6 7>
-                            PCA9548.write_control_reg              -    DEBUG:  <test_4a> ***** write_control_reg()  New mask: <0b11010101>, channels <0 2 4 6 7>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xd5>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> ***** read_control_reg()
-                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0xd5>
-                            PCA9548.read_control_reg               -    DEBUG:  <test_4a> Current mask: <0b11010101>, channels <0 2 4 6 7>
+                            PCA9548.__init__                       -    DEBUG:  <test_4a> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <0 6 7>
+                            PCA9548.write_control_reg              -     INFO:  <test_4a> ***** write_control_reg()  New mask:    <0b11001001>, channels <0 3 6 7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xc9>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xc9>
+                            PCA9548.read_control_reg               -     INFO:  <test_4a> ***** read_control_reg()  Current mask: <0b11001001>, channels <0 3 6 7>
+                            PCA9548.write_control_reg              -     INFO:  <test_4a> ***** write_control_reg()  New mask:    <0b11000001>, channels <0 6 7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xc1>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xc1>
+                            PCA9548.read_control_reg               -     INFO:  <test_4a> ***** read_control_reg()  Current mask: <0b11000001>, channels <0 6 7>
+                            PCA9548.write_control_reg              -     INFO:  <test_4a> ***** write_control_reg()  New mask:    <0b11010101>, channels <0 2 4 6 7>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xd5>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.i2c_read_byte                  -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0xd5>
+                            PCA9548.read_control_reg               -     INFO:  <test_4a> ***** read_control_reg()  Current mask: <0b11010101>, channels <0 2 4 6 7>
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   None
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -244,9 +244,9 @@ Test 13b - Bad device.name
 ==============================================================================================
 Test 13c - Int bitmap out of range
   GIVEN:      (), {}
-  EXPECT:     ValueError: <PCA9548_Res_lgpio> channel_value (int) must be int range 0x00 to 0xFF - received <511> / <0x1ff>
+  EXPECT:     ValueError: <PCA9548_Res_rgpio> channel_value (int) must be int range 0x00 to 0xFF - received <511> / <0x1ff>
                        PCA9548-demo.dotest                         -    ERROR:  
-  RAISED:     ValueError: <PCA9548_Res_lgpio> channel_value (int) must be int range 0x00 to 0xFF - received <511> / <0x1ff>
+  RAISED:     ValueError: <PCA9548_Res_rgpio> channel_value (int) must be int range 0x00 to 0xFF - received <511> / <0x1ff>
                        PCA9548-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -260,31 +260,31 @@ Test 13d - Bad string channel select
 ==============================================================================================
 Test 13e - String channel select out of range
   GIVEN:      (), {}
-  EXPECT:     ValueError: <PCA9548_Res_lgpio> channel_value (str) must be int range -1 to 7 - received <-2>
+  EXPECT:     ValueError: <PCA9548_Res_rgpio> channel_value (str) must be int range -1 to 7 - received <-2>
                        PCA9548-demo.dotest                         -    ERROR:  
-  RAISED:     ValueError: <PCA9548_Res_lgpio> channel_value (str) must be int range -1 to 7 - received <-2>
+  RAISED:     ValueError: <PCA9548_Res_rgpio> channel_value (str) must be int range -1 to 7 - received <-2>
                        PCA9548-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 13f - String channel select out of range
   GIVEN:      (), {}
-  EXPECT:     ValueError: <PCA9548_Res_lgpio> channel_value (str) must be int range -1 to 7 - received <8>
+  EXPECT:     ValueError: <PCA9548_Res_rgpio> channel_value (str) must be int range -1 to 7 - received <8>
                        PCA9548-demo.dotest                         -    ERROR:  
-  RAISED:     ValueError: <PCA9548_Res_lgpio> channel_value (str) must be int range -1 to 7 - received <8>
+  RAISED:     ValueError: <PCA9548_Res_rgpio> channel_value (str) must be int range -1 to 7 - received <8>
                        PCA9548-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 13g - PCA9548_Irr not accessible for write - lgpio api
+Test 13g - PCA9548_Irr not accessible for write - rgpio api
   GIVEN:      (), {}
   EXPECT:     -256 (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x10>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr_lgpio> ***** write_control_reg()  New mask: <0b01010101>, channels <0 2 4 6>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x55>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr_lgpio> exception:  OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x10>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr_rgpio> ***** write_control_reg()  New mask:    <0b01010101>, channels <0 2 4 6>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <0x55>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr_rgpio> exception:  OSError: i2c_write_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c write failed'
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -293,9 +293,9 @@ Test 13g - PCA9548_Irr not accessible for write - lgpio api
 Test 13h - PCA9548_Irr not accessible for write - smbus api
   GIVEN:      (), {}
   EXPECT:     -256 (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x10>
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr_smbus> ***** write_control_reg()  New mask: <0b01010101>, channels <0 2 4 6>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr_smbus> ***** write_control_reg()  New mask:    <0b01010101>, channels <0 2 4 6>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x75>:  <0x55>
                             PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr_smbus> exception:  OSError: i2c_write_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -303,21 +303,20 @@ Test 13h - PCA9548_Irr not accessible for write - smbus api
                        PCA9548-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
-Test 13i - PCA9548_Irr not accessible for read - lgpio api
+Test 13i - PCA9548_Irr not accessible for read - rgpio api
   GIVEN:      (), {}
   EXPECT:     -256 (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x01>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr_lgpio> ***** write_control_reg()  New mask: <0b01010101>, channels <0 2 4 6>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x75>:  <0x55>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x10>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Irr_lgpio> ***** read_control_reg()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Irr_lgpio> exception:  OSError: i2c_read_device <i2c_bus_lgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x01>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr_rgpio> ***** write_control_reg()  New mask:    <0b01010101>, channels <0 2 4 6>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x75>:  <0x55>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_rgpio> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x71>:  <0x10>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_rgpio_h> 
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x75> for bus handle <i2c_bus_rgpio_h> 
+                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Irr_rgpio> exception:  OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x75> ERROR:  error: 'i2c read failed'
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   -256
                        PCA9548-demo.dotest                         -  WARNING:  
@@ -326,15 +325,12 @@ Test 13i - PCA9548_Irr not accessible for read - lgpio api
 Test 13j - PCA9548_Irr not accessible for read - api smbus
   GIVEN:      (), {}
   EXPECT:     -256 (I2C_ERROR)
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00000001>, channels <0>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x01>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Irr_smbus> ***** write_control_reg()  New mask: <0b01010101>, channels <0 2 4 6>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask:    <0b00000001>, channels <0>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x01>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Irr_smbus> ***** write_control_reg()  New mask:    <0b01010101>, channels <0 2 4 6>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x75>:  <0x55>
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res_lgpio> ***** write_control_reg()  New mask: <0b00010000>, channels <4>
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x10>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
-                            PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Irr_smbus> ***** read_control_reg()
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res_smbus> ***** write_control_reg()  New mask:    <0b00010000>, channels <4>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x71>:  <0x10>
                             PCA9548.read_control_reg               -    DEBUG:  <PCA9548_Irr_smbus> exception:  OSError: i2c_read_device <i2c_bus_smbus_h> bus <1> addr <0x75> ERROR:  OSError: [Errno 5] Input/output error
                        PCA9548-demo.dotest                         -  WARNING:  
   RETURNED:   -256
@@ -350,6 +346,6 @@ Test 13k - Monitor_ch error
 
 ---- Cleanup --------------------------------------------------------
                              shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <1> / addr <0x71>
+                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_rgpio_h> i2c_device_handle <2> / addr <0x75>
                              shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_lgpio_h> i2c_device_handle <1> / addr <0x71>
-                             shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_lgpio_h> i2c_device_handle <2> / addr <0x75>
                              shared.pi_i2c_close                   -    DEBUG:  Closing bus <i2c_bus_smbus_h>

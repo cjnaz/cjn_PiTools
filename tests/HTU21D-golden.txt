@@ -5,7 +5,7 @@
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_lgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
                              shared.__init__                       -    DEBUG:  Setting up bus <i2c_bus_rgpio_h> in <l/rgpio> mode for i2c_bus_num <1>
                             PCA9548.__init__                       -    DEBUG:  <PCA9548_Res> New PCA9548 device defined at addr <0x71> using api <l/rgpio> on i2c bus <1>, Monitor channel(s) enabled: <>
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b01000000>, channels <6>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res> ***** write_control_reg()  New mask:    <0b01000000>, channels <6>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x40>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  New i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
@@ -33,29 +33,29 @@ Test 1a - Hold mode read temp & RH data smbus api, default C
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_smbus> ***** read_user_reg()
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_smbus> user_reg raw data:  0x02
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                              HTU21D.write_user_reg                 -    DEBUG:  <HTU21D_smbus> ***** write_user_reg()
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              shared.i2c_write_byte_data            -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40> reg <0xe6>:  <0x02>
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_smbus> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  <0xe3>
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus> ***** fetch_temperature()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xb0 0xdd ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x68 0xb0 0xdd
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus> - Temperature:    (C):  <25.008154296875>
-                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.585 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xe4 0xfe ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x67 0xe4 0xfe
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus> - Temperature:    (C):  <24.46117431640625>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.602 ms
                              HTU21D.read_RH                        -    DEBUG:  <HTU21D_smbus> ***** read_RH()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  <0xe5>
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus> ***** fetch_RH()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x5a 0x66 0x14 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x5a 0x66 0x14
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus> - RH:                   <38.13604736328125>
-                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 14.932 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x57 0x56 0x91 ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x57 0x56 0x91
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus> - RH:                   <36.64068603515625>
+                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 14.881 ms
                         HTU21D-demo.dotest                         -  WARNING:  
-  RETURNED:   25.008154296875
+  RETURNED:   24.46117431640625
                         HTU21D-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -69,10 +69,10 @@ Test 1b - Hold mode read temp & RH data lgpio api, tempunits F
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x02
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                              HTU21D.write_user_reg                 -    DEBUG:  <HTU21D_lgpio> ***** write_user_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
@@ -83,21 +83,21 @@ Test 1b - Hold mode read temp & RH data lgpio api, tempunits F
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xb0 0xdd ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0xb0 0xdd
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (f):  <77.014677734375>
-                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.471 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xf0 0x79 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x67 0xf0 0x79
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (f):  <76.08802929687499>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.470 ms
                              HTU21D.read_RH                        -    DEBUG:  <HTU21D_lgpio> ***** read_RH()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe5>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x5a 0x5e 0x68 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x5a 0x5e 0x68
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <38.12078857421875>
-                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 14.889 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x57 0x56 0x91 ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x57 0x56 0x91
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <36.64068603515625>
+                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 14.845 ms
                         HTU21D-demo.dotest                         -  WARNING:  
-  RETURNED:   77.014677734375
+  RETURNED:   76.08802929687499
                         HTU21D-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -111,10 +111,10 @@ Test 1c - Hold mode read temp & RH data rgpio api, tempunits F
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_rgpio> user_reg raw data:  0x02
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                              HTU21D.write_user_reg                 -    DEBUG:  <HTU21D_rgpio> ***** write_user_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
@@ -125,26 +125,26 @@ Test 1c - Hold mode read temp & RH data rgpio api, tempunits F
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xb0 0xdd ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x68 0xb0 0xdd
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio> - Temperature:    (f):  <77.014677734375>
-                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.795 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xf0 0x79 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x67 0xf0 0x79
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio> - Temperature:    (f):  <76.08802929687499>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.851 ms
                              HTU21D.read_RH                        -    DEBUG:  <HTU21D_rgpio> ***** read_RH()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  <0xe5>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x5a 0x5a 0xac ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x5a 0x5a 0xac
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio> - RH:                   <38.1131591796875>
-                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 15.209 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x57 0x52 0x55 ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x57 0x52 0x55
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio> - RH:                   <36.633056640625>
+                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 15.199 ms
                         HTU21D-demo.dotest                         -  WARNING:  
-  RETURNED:   77.014677734375
+  RETURNED:   76.08802929687499
                         HTU21D-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 1d - No Hold mode read temp & RH data smbus api, tempunits F
-  GIVEN:      (<cjn_PiTools.HTU21D.HTU21D object at 0x7f9a4e23c0>,), {}
+  GIVEN:      (<cjn_PiTools.HTU21D.HTU21D object at 0x7f9be823c0>,), {}
   EXPECT:     76.57065869140624
                              HTU21D.soft_reset                     -    DEBUG:  <HTU21D_smbus> ***** soft_reset()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  <0xfe>
@@ -163,9 +163,9 @@ Test 1d - No Hold mode read temp & RH data smbus api, tempunits F
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus> exception:
   OSError: i2c_read_device <i2c_bus_smbus_h> bus <1> addr <0x40> ERROR:  OSError: [Errno 5] Input/output error
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus> ***** fetch_temperature()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xb8 0x64 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x68 0xb8 0x64
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus> - Temperature:    (F):  <77.0532880859375>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xec 0x47 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x67 0xec 0x47
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_smbus> - Temperature:    (F):  <76.06872412109374>
                         HTU21D-demo.get_temprh_no_hold             -     INFO:  Temperature measure estimated execution time: 40.000 ms
                              HTU21D.trigger_RH_nohold              -    DEBUG:  <HTU21D_smbus> ***** trigger_RH_nohold()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  <0xf5>
@@ -176,17 +176,17 @@ Test 1d - No Hold mode read temp & RH data smbus api, tempunits F
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus> exception:
   OSError: i2c_read_device <i2c_bus_smbus_h> bus <1> addr <0x40> ERROR:  OSError: [Errno 5] Input/output error
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus> ***** fetch_RH()
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x5a 0x56 0xd1 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x5a 0x56 0xd1
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus> - RH:                   <38.10552978515625>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x57 0x5a 0xec ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus>  Raw bytes:  0x57 0x5a 0xec
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_smbus> - RH:                   <36.6483154296875>
                         HTU21D-demo.get_temprh_no_hold             -     INFO:  RH measure estimated execution time: 12.000 ms
                         HTU21D-demo.dotest                         -  WARNING:  
-  RETURNED:   77.0532880859375
+  RETURNED:   76.06872412109374
                         HTU21D-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 1e - No Hold mode read temp & RH data lgpio api, tempunits F
-  GIVEN:      (<cjn_PiTools.HTU21D.HTU21D object at 0x7f9a4a7b10>,), {}
+  GIVEN:      (<cjn_PiTools.HTU21D.HTU21D object at 0x7f9be2f9d0>,), {}
   EXPECT:     76.57065869140624
                              HTU21D.soft_reset                     -    DEBUG:  <HTU21D_lgpio> ***** soft_reset()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xfe>
@@ -212,9 +212,9 @@ Test 1e - No Hold mode read temp & RH data lgpio api, tempunits F
   OSError: i2c_read_device <i2c_bus_lgpio_h> bus <1> addr <0x40> ERROR:  error: 'i2c read failed'
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xb8 0x64 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0xb8 0x64
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (F):  <77.0532880859375>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xf8 0xc0 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x67 0xf8 0xc0
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (F):  <76.12663964843749>
                         HTU21D-demo.get_temprh_no_hold             -     INFO:  Temperature measure estimated execution time: 40.000 ms
                              HTU21D.trigger_RH_nohold              -    DEBUG:  <HTU21D_lgpio> ***** trigger_RH_nohold()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xf5>
@@ -229,17 +229,17 @@ Test 1e - No Hold mode read temp & RH data lgpio api, tempunits F
   OSError: i2c_read_device <i2c_bus_lgpio_h> bus <1> addr <0x40> ERROR:  error: 'i2c read failed'
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x5a 0x46 0x92 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x5a 0x46 0x92
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <38.07501220703125>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x57 0x56 0x91 ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x57 0x56 0x91
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <36.64068603515625>
                         HTU21D-demo.get_temprh_no_hold             -     INFO:  RH measure estimated execution time: 12.000 ms
                         HTU21D-demo.dotest                         -  WARNING:  
-  RETURNED:   77.0532880859375
+  RETURNED:   76.12663964843749
                         HTU21D-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 1f - No Hold mode read temp & RH data rgpio api, tempunits F
-  GIVEN:      (<cjn_PiTools.HTU21D.HTU21D object at 0x7f9a4a7c50>,), {}
+  GIVEN:      (<cjn_PiTools.HTU21D.HTU21D object at 0x7f9be2fb10>,), {}
   EXPECT:     76.57065869140624
                              HTU21D.soft_reset                     -    DEBUG:  <HTU21D_rgpio> ***** soft_reset()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  <0xfe>
@@ -265,9 +265,9 @@ Test 1f - No Hold mode read temp & RH data rgpio api, tempunits F
   OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x40> ERROR:  error: 'i2c read failed'
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xbc 0xa0 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x68 0xbc 0xa0
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio> - Temperature:    (F):  <77.07259326171874>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xf0 0x79 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x67 0xf0 0x79
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_rgpio> - Temperature:    (F):  <76.08802929687499>
                         HTU21D-demo.get_temprh_no_hold             -     INFO:  Temperature measure estimated execution time: 40.000 ms
                              HTU21D.trigger_RH_nohold              -    DEBUG:  <HTU21D_rgpio> ***** trigger_RH_nohold()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  <0xf5>
@@ -282,12 +282,31 @@ Test 1f - No Hold mode read temp & RH data rgpio api, tempunits F
   OSError: i2c_read_device <i2c_bus_rgpio_h> bus <1> addr <0x40> ERROR:  error: 'i2c read failed'
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x40> for bus handle <i2c_bus_rgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x5a 0x4e 0x2b ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x5a 0x4e 0x2b
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio> - RH:                   <38.09027099609375>
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_rgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x57 0x4e 0x6b ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio>  Raw bytes:  0x57 0x4e 0x6b
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_rgpio> - RH:                   <36.62542724609375>
                         HTU21D-demo.get_temprh_no_hold             -     INFO:  RH measure estimated execution time: 12.000 ms
                         HTU21D-demo.dotest                         -  WARNING:  
-  RETURNED:   77.07259326171874
+  RETURNED:   76.08802929687499
+                        HTU21D-demo.dotest                         -  WARNING:  
+
+==============================================================================================
+Test 1g - Instantiate with dummy_read_user_reg=True
+  GIVEN:      (), {}
+  EXPECT:     24.20377197265625
+                             HTU21D.soft_reset                     -    DEBUG:  <HTU21D_with_dummy_read> ***** soft_reset()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  <0xfe>
+                             HTU21D.__init__                       -    DEBUG:  <HTU21D_with_dummy_read> New HTU21D device defined at addr <0x40> using api <smbus> on i2c bus <1>
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_with_dummy_read> ***** read_temperature()
+                             shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  <0xe3>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_with_dummy_read> ***** fetch_temperature()
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_smbus_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xf8 0xc0 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_with_dummy_read>  Raw bytes:  0x67 0xf8 0xc0
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_with_dummy_read> - Temperature:    (C):  <24.51479980468749>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 44.268 ms
+                        HTU21D-demo.dotest                         -  WARNING:  
+  RETURNED:   24.51479980468749
                         HTU21D-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
@@ -301,10 +320,10 @@ Test 2a - read user register default (after soft_reset) lgpio api
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x02
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   2
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -327,10 +346,10 @@ Set resolution=0b01 8/12 - user reg: 0b00000011
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x03>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x03
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b01 - RH  8 bits, Temp 12 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b01 - RH  8 bits, Temp 12 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                         HTU21D-demo.func                           -     INFO:  user reg: 0b00000011
                         HTU21D-demo.func                           -     INFO:  
 Set resolution=0b10 10/13, heater_enable=1 - user reg: 0b10000110
@@ -343,10 +362,10 @@ Set resolution=0b10 10/13, heater_enable=1 - user reg: 0b10000110
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x86>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x86
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b10 - RH 10 bits, Temp 13 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <1>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b10 - RH 10 bits, Temp 13 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <1>
+  OTP reload disabled:    <1>
                         HTU21D-demo.func                           -     INFO:  user reg: 0b10000110
                         HTU21D-demo.func                           -     INFO:  
 No args, no changes - user reg: 0b10000110
@@ -359,10 +378,10 @@ No args, no changes - user reg: 0b10000110
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x86>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x86
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b10 - RH 10 bits, Temp 13 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <1>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b10 - RH 10 bits, Temp 13 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <1>
+  OTP reload disabled:    <1>
                         HTU21D-demo.func                           -     INFO:  user reg: 0b10000110
                         HTU21D-demo.func                           -     INFO:  
 Set resolution=0b11 11/11, heater_enable=0, OTP_reload_disable=0 - user reg: 0b10000001
@@ -375,10 +394,10 @@ Set resolution=0b11 11/11, heater_enable=0, OTP_reload_disable=0 - user reg: 0b1
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x81>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x81
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b11 - RH 11 bits, Temp 11 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <0>
+  Measurement resolution: <0b11 - RH 11 bits, Temp 11 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <0>
                         HTU21D-demo.func                           -     INFO:  user reg: 0b10000001
                         HTU21D-demo.func                           -     INFO:  
 Set heater_enable=1, OTP_reload_disable=0 - user reg: 0b10000101
@@ -391,10 +410,10 @@ Set heater_enable=1, OTP_reload_disable=0 - user reg: 0b10000101
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x85>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x85
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b11 - RH 11 bits, Temp 11 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <1>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <0>
+  Measurement resolution: <0b11 - RH 11 bits, Temp 11 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <1>
+  OTP reload disabled:    <0>
                         HTU21D-demo.func                           -     INFO:  user reg: 0b10000101
                         HTU21D-demo.func                           -     INFO:  
 soft_reset()  12/14 - user reg: 0b00000010
@@ -405,10 +424,10 @@ soft_reset()  12/14 - user reg: 0b00000010
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x02
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                         HTU21D-demo.func                           -     INFO:  user reg: 0b00000010
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
@@ -459,10 +478,10 @@ Test 4a - Demo heater on/off effect
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xb8 0x64 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0xb8 0x64
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <25.029604492187495>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() returned:            25.030
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x67 0xf4 0xbd ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x67 0xf4 0xbd
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <24.504074707031243>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() returned:            24.504
                         HTU21D-demo.func                           -     INFO:  Enable heater
                              HTU21D.write_user_reg                 -    DEBUG:  <HTU21D_lgpio> ***** write_user_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
@@ -474,19 +493,82 @@ Test 4a - Demo heater on/off effect
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0xa0 0x6a ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0xa0 0x6a
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.651660156249996>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <0>:              25.652
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xdc 0x1b ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0xdc 0x1b
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.126130371093744>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <0>:              25.126
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0xe8 0xee ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0xe8 0xee
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.844711914062493>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <1>:              25.845
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x28 0xa9 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x28 0xa9
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.329907226562504>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <1>:              25.330
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x60 0x2d ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x60 0x2d
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.480058593749995>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <2>:              25.480
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x88 0x55 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x88 0x55
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.58730957031249>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <3>:              25.587
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0xb0 0x29 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0xb0 0x29
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.694560546875003>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <4>:              25.695
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0xc4 0x15 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0xc4 0x15
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.748186035156245>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <5>:              25.748
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0xe4 0x93 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0xe4 0x93
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.833986816406245>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <6>:              25.834
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0x08 0x02 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0x08 0x02
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.930512695312494>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <7>:              25.931
+                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
+                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
+                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0x14 0x3c ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0x14 0x3c
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.962687988281253>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <8>:              25.963
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
@@ -495,70 +577,7 @@ Test 4a - Demo heater on/off effect
                              shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0x24 0xf9 ]>
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0x24 0xf9
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.005588378906246>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <2>:              26.006
-                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0x54 0x01 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0x54 0x01
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.134289550781254>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <3>:              26.134
-                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0x68 0xb9 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0x68 0xb9
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.187915039062496>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <4>:              26.188
-                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0x90 0x82 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0x90 0x82
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.295166015624993>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <5>:              26.295
-                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0xac 0x3a ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0xac 0x3a
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.370241699218745>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <6>:              26.370
-                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0xc8 0x45 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0xc8 0x45
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.445317382812497>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <7>:              26.445
-                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0xd0 0xbf ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0xd0 0xbf
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.466767578124994>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <8>:              26.467
-                             HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
-                             shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
-                             shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0xdc 0xc2 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0xdc 0xc2
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <26.498942871093753>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <9>:              26.499
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <9>:              26.006
                         HTU21D-demo.func                           -     INFO:  Disable heater
                              HTU21D.write_user_reg                 -    DEBUG:  <HTU21D_lgpio> ***** write_user_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
@@ -570,91 +589,91 @@ Test 4a - Demo heater on/off effect
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x6a 0x10 0xf8 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x6a 0x10 0xf8
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.951962890625005>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <0>:              25.952
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x48 0x12 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x48 0x12
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.415708007812505>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <0>:              25.416
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0xd0 0x92 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0xd0 0x92
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.780361328125004>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <1>:              25.780
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x08 0x2f ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x08 0x2f
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.244106445312504>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <1>:              25.244
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0xa0 0x6a ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0xa0 0x6a
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.651660156249996>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <2>:              25.652
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xe8 0x1a ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0xe8 0x1a
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.158305664062503>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <2>:              25.158
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x8c 0x91 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x8c 0x91
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.598034667968754>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <3>:              25.598
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xc8 0x9c ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0xc8 0x9c
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.072504882812503>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <3>:              25.073
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x6c 0x50 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x6c 0x50
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.512233886718754>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <4>:              25.512
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0xb0 0xdd ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0xb0 0xdd
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.008154296875>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <4>:              25.008
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x60 0x2d ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x60 0x2d
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.480058593749995>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <5>:              25.480
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x9c 0x26 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x9c 0x26
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <24.954528808593743>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <5>:              24.955
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x4c 0xd6 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x4c 0xd6
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.426433105468753>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <6>:              25.426
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x8c 0x65 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x8c 0x65
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <24.91162841796875>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <6>:              24.912
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x44 0x6f ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x44 0x6f
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.404982910156242>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <7>:              25.405
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x90 0x5b ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x90 0x5b
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <24.922353515624998>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <7>:              24.922
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x38 0xea ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x38 0xea
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.372807617187497>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <8>:              25.373
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x7c 0xe7 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x7c 0xe7
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <24.868728027343742>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <8>:              24.869
                              HTU21D.read_temperature               -    DEBUG:  <HTU21D_lgpio> ***** read_temperature()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe3>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x2c 0x6d ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x2c 0x6d
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <25.340632324218753>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() <9>:              25.341
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x68 0x60 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x68 0x60
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (c):  <24.8151025390625>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() <9>:              24.815
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -670,10 +689,10 @@ Test 4b - Heater enable is actually cleared by soft_reset(), lgpio api
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x02
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                              HTU21D.write_user_reg                 -    DEBUG:  <HTU21D_lgpio> ***** write_user_reg()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
@@ -683,10 +702,10 @@ Test 4b - Heater enable is actually cleared by soft_reset(), lgpio api
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x06>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x06
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <1>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <1>
+  OTP reload disabled:    <1>
                              HTU21D.soft_reset                     -    DEBUG:  <HTU21D_lgpio> ***** soft_reset()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xfe>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
@@ -694,10 +713,10 @@ Test 4b - Heater enable is actually cleared by soft_reset(), lgpio api
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              shared.i2c_read_byte_data             -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>, reg <0xe7>:  <0x02>
                              HTU21D.read_user_reg                  -    DEBUG:  <HTU21D_lgpio> user_reg raw data:  0x02
-                             HTU21D.read_user_reg                  -     INFO:    Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
-                             HTU21D.read_user_reg                  -     INFO:    End of Battery:         <0>
-                             HTU21D.read_user_reg                  -     INFO:    On-chip heater enabled: <0>
-                             HTU21D.read_user_reg                  -     INFO:    OTP reload disabled:    <1>
+  Measurement resolution: <0b00 - RH 12 bits, Temp 14 bits>
+  End of Battery:         <0>
+  On-chip heater enabled: <0>
+  OTP reload disabled:    <1>
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -761,10 +780,10 @@ soft_reset cancels conversion
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x34 0x97 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x34 0x97
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <25.36208251953125>
-                        HTU21D-demo.func                           -     INFO:  read_temperature() returned:            25.36208251953125
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x74 0x5e ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x74 0x5e
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <24.847277832031246>
+                        HTU21D-demo.func                           -     INFO:  read_temperature() returned:            24.847277832031246
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -781,19 +800,19 @@ Test 6a - Resolution code 0b00 - Temp 14 bits, RH 12 bits
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x3c 0x2e ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x3c 0x2e
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <25.383532714843746>
-                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.422 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x7c 0xe7 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x7c 0xe7
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <24.868728027343742>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 43.437 ms
                              HTU21D.read_RH                        -    DEBUG:  <HTU21D_lgpio> ***** read_RH()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe5>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x58 0x02 0xb2 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x58 0x02 0xb2
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <36.96875>
-                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 14.697 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x55 0x16 0x75 ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x55 0x16 0x75
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <35.54205322265625>
+                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 14.630 ms
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -815,19 +834,19 @@ Test 6b - Resolution code 0b01 - Temp 12 bits, RH 8 bits
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x34 0x97 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x34 0x97
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <25.36208251953125>
-                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 12.236 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x74 0x5e ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x74 0x5e
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <24.847277832031246>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 12.180 ms
                              HTU21D.read_RH                        -    DEBUG:  <HTU21D_lgpio> ***** read_RH()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe5>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x57 0xfe 0xd4 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x57 0xfe 0xd4
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <36.96112060546875>
-                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 3.376 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x55 0x1e 0xcc ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x55 0x1e 0xcc
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <35.55731201171875>
+                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 3.427 ms
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -849,19 +868,19 @@ Test 6c - Resolution code 0b10 - Temp 13 bits, RH 10 bits
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x34 0x97 ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x34 0x97
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <25.36208251953125>
-                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 22.590 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x6c 0xa4 ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x6c 0xa4
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <24.82582763671875>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 22.556 ms
                              HTU21D.read_RH                        -    DEBUG:  <HTU21D_lgpio> ***** read_RH()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe5>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x58 0x02 0xb2 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x58 0x02 0xb2
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <36.96875>
-                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 4.987 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x55 0x1e 0xcc ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x55 0x1e 0xcc
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <35.55731201171875>
+                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 4.972 ms
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -883,23 +902,23 @@ Test 6d - Resolution code 0b11 - Temp 11 bits, RH 11 bits
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x40 0xab ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x40 0xab
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <25.394257812499994>
-                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 7.006 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x74 0x5e ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x74 0x5e
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> - Temperature:    (C):  <24.847277832031246>
+                        HTU21D-demo.func                           -     INFO:  Temperature measure total execution time: 7.004 ms
                              HTU21D.read_RH                        -    DEBUG:  <HTU21D_lgpio> ***** read_RH()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xe5>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> ***** fetch_RH()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x58 0x06 0x76 ]>
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x58 0x06 0x76
-                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <36.97637939453125>
-                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 8.181 ms
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x55 0x1e 0xcc ]>
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x55 0x1e 0xcc
+                             HTU21D.fetch_RH                       -    DEBUG:  <HTU21D_lgpio> - RH:                   <35.55731201171875>
+                        HTU21D-demo.func                           -     INFO:  RH measure total execution time: 8.256 ms
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
                         HTU21D-demo.<module>                       -     INFO:  ------------------- setups for the following test <13a> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b00100000>, channels <5>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res> ***** write_control_reg()  New mask:    <0b00100000>, channels <5>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -976,7 +995,8 @@ Test 13a - Device not accessible - all APIs return I2C_ERROR
 
                         HTU21D-demo.dotest                         -  WARNING:  
   RETURNED:   None
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b01000000>, channels <6>
+                        HTU21D-demo.<module>                       -     INFO:  ------------------- cleanup after test <13a> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res> ***** write_control_reg()  New mask:    <0b01000000>, channels <6>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x40>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                         HTU21D-demo.dotest                         -  WARNING:  
@@ -1034,19 +1054,19 @@ Test 13f - read_temperature with invalid tempunits
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
                              HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio> ***** fetch_temperature()
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <2> / addr <0x40> for bus handle <i2c_bus_lgpio_h> 
-                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x69 0x40 0xab ]>
-                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x69 0x40 0xab
+                             shared.i2c_read_device                -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  3 bytes / <[ 0x68 0x70 0x9a ]>
+                             HTU21D.fetch_temperature              -    DEBUG:  <HTU21D_lgpio>  Raw bytes:  0x68 0x70 0x9a
                         HTU21D-demo.dotest                         -    ERROR:  
   RAISED:     ValueError: <HTU21D_lgpio> tempunits must be 'C', 'F', or 'K' - Received <q>
                         HTU21D-demo.<module>                       -     INFO:  ------------------- setups for the following test <13g> -------------------
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b00100000>, channels <5>
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res> ***** write_control_reg()  New mask:    <0b00100000>, channels <5>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x20>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                         HTU21D-demo.dotest                         -  WARNING:  
 
 ==============================================================================================
 Test 13g - Instantiate unavailable sensor
-  GIVEN:      ('Unavailable', <cjn_PiTools.shared.pi_i2c object at 0x7f9a4a6e90>), {}
+  GIVEN:      ('Unavailable', <cjn_PiTools.shared.pi_i2c object at 0x7f9be2ed50>), {}
   EXPECT:     RuntimeError: <Unavailable> soft_reset during instantiation failed
                              HTU21D.soft_reset                     -    DEBUG:  <Unavailable> ***** soft_reset()
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x40>:  <0xfe>
@@ -1055,7 +1075,8 @@ Test 13g - Instantiate unavailable sensor
   OSError: i2c_write_device <i2c_bus_lgpio_h> bus <1> addr <0x40> ERROR:  error: 'i2c write failed'
                         HTU21D-demo.dotest                         -    ERROR:  
   RAISED:     RuntimeError: <Unavailable> soft_reset during instantiation failed
-                            PCA9548.write_control_reg              -    DEBUG:  <PCA9548_Res> ***** write_control_reg()  New mask: <0b01000000>, channels <6>
+                        HTU21D-demo.<module>                       -     INFO:  ------------------- cleanup after test <13g> -------------------
+                            PCA9548.write_control_reg              -     INFO:  <PCA9548_Res> ***** write_control_reg()  New mask:    <0b01000000>, channels <6>
                              shared.i2c_write_byte                 -    DEBUG:  <i2c_bus_lgpio_h> bus <1> addr <0x71>:  <0x40>
                              shared.get_lrgpio_i2c_device_handle   -    DEBUG:  Got i2c_device_handle: <1> / addr <0x71> for bus handle <i2c_bus_lgpio_h> 
                         HTU21D-demo.<module>                       -  WARNING:  

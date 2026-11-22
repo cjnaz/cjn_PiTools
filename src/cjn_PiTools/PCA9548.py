@@ -70,7 +70,6 @@ Create a PCA9548 device instance
         logging.getLogger('cjn_PiTools.PCA9548').setLevel(logging.DEBUG)
 
     """
-
     def __init__ (self, device_name, device_addr, pi_i2c_bus_handle, monitor_ch=0x00):
         self.device_name =          device_name
         self.device_addr =          device_addr
@@ -119,16 +118,13 @@ The `write_value` is written to the control register and saved in `channel_enabl
 - I2C_ERROR if unable to write to the control register
 - Raises ValueError if `write_value` is not valid
         """
-
-        # PCA9548_logger.debug (f"<{self.device_name}> ***** write_control_reg()")
-
         channel_enable_bitmap = self._build_bitmap(write_value) | self.monitor_ch_bitmap
 
-        if PCA9548_logger.isEnabledFor(logging.DEBUG):
-            PCA9548_logger.debug (f"<{self.device_name}> ***** write_control_reg()  New mask: <0b{channel_enable_bitmap:0>8b}>, channels <{self._bitmap_to_channel_str(channel_enable_bitmap)}>")
+        if PCA9548_logger.isEnabledFor(logging.INFO):
+            PCA9548_logger.info (f"<{self.device_name}> ***** write_control_reg()  New mask:    <0b{channel_enable_bitmap:0>8b}>, channels <{self._bitmap_to_channel_str(channel_enable_bitmap)}>")
 
         try:
-            result = self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, channel_enable_bitmap)
+            self.pi_i2c_bus_handle.i2c_write_byte(self.device_addr, channel_enable_bitmap)
             self.channel_enable_bitmap = channel_enable_bitmap
         except Exception as e:
             PCA9548_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
@@ -154,17 +150,19 @@ The `write_value` is written to the control register and saved in `channel_enabl
 - Current control register value on success
 - I2C_ERROR if unable to read from the control register
         """
-
-        PCA9548_logger.debug (f"<{self.device_name}> ***** read_control_reg()")
-
         try:
             current_ch_enable_mask = self.pi_i2c_bus_handle.i2c_read_byte(self.device_addr)
+            if current_ch_enable_mask < 0x00:
+                PCA9548_logger.debug (f"<{self.device_name}> error code:  <{current_ch_enable_mask}>")
+                return I2C_ERROR
+            
         except Exception as e:
             PCA9548_logger.debug (f"<{self.device_name}> exception:  {type(e).__name__}: {e}")
             return I2C_ERROR
 
-        if PCA9548_logger.isEnabledFor(logging.DEBUG)  and  current_ch_enable_mask >= 0x00:  # TODO pigpio returns negative error codes.  Log and return I2C_ERROR
-            PCA9548_logger.debug (f"<{self.device_name}> Current mask: <0b{current_ch_enable_mask:0>8b}>, channels <{self._bitmap_to_channel_str(current_ch_enable_mask)}>")
+        if PCA9548_logger.isEnabledFor(logging.INFO):
+            PCA9548_logger.info (f"<{self.device_name}> ***** read_control_reg()  Current mask: <0b{current_ch_enable_mask:0>8b}>, channels <{self._bitmap_to_channel_str(current_ch_enable_mask)}>")
+
         return current_ch_enable_mask
 
 
@@ -232,9 +230,7 @@ Mask values for set command
     0xNN or 0bNNNNNNN sets the control register to this specific bit_mask (range 0x00 to 0xFF)
 """
 
-    # import time
     import argparse
-    # import datetime
     import sys
     import importlib.metadata
     __version__ = importlib.metadata.version(__package__ or __name__)
@@ -242,8 +238,11 @@ Mask values for set command
     from cjn_PiTools.shared import pi_i2c
 
 
-    DEFAULT_NAME = "PCA9548"
+    PCA9548_NAME_DEF =  'PCA9548'
     PCA9548_ADDRS_STR = ['0x70', '0x71', '0x72', '0x73', '0x74', '0x75', '0x76', '0x77']
+    API_DEF =           'rgpio'
+    HOST_DEF =          'localhost'
+    PORT_DEF =          '8889'
 
 
     parser = argparse.ArgumentParser(description=cli.__doc__ + __version__, formatter_class=argparse.RawTextHelpFormatter)
@@ -254,14 +253,14 @@ Mask values for set command
     parser.add_argument('Mask', nargs='?',
                         help=f"Set control register to this value (required for set operation)")
 
-    parser.add_argument('-n', '--name', default=DEFAULT_NAME,
-                        help=f"PCA9548 device/function name (default {DEFAULT_NAME})")
-    parser.add_argument('-A', '--api', choices=['smbus', 'pigpio'], default='pigpio',
-                        help=f"Either 'smbus' or 'pigpio' (default 'pigpio')")
-    parser.add_argument('-H', '--host', default='localhost',
-                        help=f"pigpio api target host (default 'localhost')")
-    parser.add_argument('-p', '--port', type=int, default=8888,
-                        help=f"pigpio api target host port number (default 8888)")
+    parser.add_argument('-n', '--name', default=PCA9548_NAME_DEF,
+                        help=f"PCA9548 device/function name (default {PCA9548_NAME_DEF})")
+    parser.add_argument('-A', '--api', choices=['smbus', 'lgpio', 'rgpio'], default=API_DEF,
+                        help=f"Which API mode to use (default {API_DEF})")
+    parser.add_argument('-H', '--host', default=HOST_DEF,
+                        help=f"rgpio api target host (default {HOST_DEF})")
+    parser.add_argument('-p', '--port', type=int, default=PORT_DEF,
+                        help=f"rgpio api target host port number (default {PORT_DEF})")
 
     parser.add_argument('-v', '--verbose', action='count', default=0,
                         help="Print debug-level status and activity messages")
@@ -270,24 +269,24 @@ Mask values for set command
     args = parser.parse_args()
 
     set_toolname(TOOLNAME)
-    setuplogging(ConsoleLogFormat="{module:>35}.{funcName:30} - {levelname:>8}:  {message}")
-    set_logging_level(logging.DEBUG)
-
-    PCA9548_logger.setLevel(logging.DEBUG)
-    logging.getLogger('cjn_PiTools.shared').setLevel([logging.WARNING, logging.INFO, logging.DEBUG][args.verbose])
+    setuplogging(ConsoleLogFormat="{module:>35}.{funcName:30} - {levelname:>8}:  {message}")   
+    set_logging_level([logging.INFO,    logging.INFO, logging.DEBUG][args.verbose], logger_name='cjn_PiTools.PCA9548')
+    set_logging_level([logging.WARNING, logging.INFO, logging.DEBUG][args.verbose], logger_name='cjn_PiTools.shared')
 
 
     # Set up interface/api
     address = int (args.Address, 16)
 
-    if args.api == 'pigpio':
-        import pigpio
-        api =           pigpio.pi(args.host, args.port)
+    if args.api == 'rgpio':
+        import rgpio
+        api =           rgpio.sbc(host=args.host, port=args.port)
+    elif args.api == 'lgpio':
+        import lgpio as api
     else:
         api =           'smbus'
 
-    pi_i2c_bus_handle = pi_i2c(api)
-    PCA9548_instance =  PCA9548(args.name, address, pi_i2c_bus_handle)
+    pi_i2c_bus_h =      pi_i2c(api)
+    PCA9548_instance =  PCA9548(args.name, address, pi_i2c_bus_h)
 
 
     # Commands
@@ -311,12 +310,13 @@ Mask values for set command
 
 
     if args.Command == 'get':
-        reg_value = PCA9548_instance.read_control_reg()
+        PCA9548_instance.read_control_reg()
 
 
     # Cleanup
-    pi_i2c_bus_handle.pi_i2c_close()
-    if args.api == 'pigpio':
+    pi_i2c_bus_h.pi_i2c_close()
+
+    if args.api == 'rgpio':
         api.stop()
 
 
