@@ -1,116 +1,222 @@
-# rgpio_shared_gpios
-
-run after rgpiod starts
-
-why... GPIOs can only be claimed / owned by one process.  This module enables shared access to gpio pins
-i2c, spi interfaces do not apply
-
-service file
-rgpio_connect doc
-
-example
-config file
-debug logging
-
-
-- See https://github.com/cjnaz/cjn_PiTools/blob/main/shared.md for GPIO connection details.
-
-
-# See gpio_get_mode() in rgpio documentation for kernel bit map
-# SET_ACTIVE_LOW    :  0x004
-# SET_OPEN_DRAIN    :  0x008
-# SET_OPEN_SOURCE   :  0x010
-# SET_PULL_UP       :  0x020
-# SET_PULL_DOWN     :  0x040
-# SET_PULL_NONE     :  0x080
-
-# RISING_EDGE       :  0x001  Bit 17
-# FALLING_EDGE      :  0x002  Bit 18
-# BOTH_EDGES        :  0x003  Bit 19
-
-
-
-
-
-
-
-- A threaded, multiple LED driver for Raspberry Pi
+# rgpio_shared_gpios - Sharing Raspberry Pi GPIOs across processes
 
 Skip to the [API documentation](#links)
 
-Why?  To run an LED on a RaspberryPi is done simply by turning a GPIO pin on and off.  Often, that's just fine, but if you want more scheduling capability and features, then this driver may be what you're looking for.
+Normally, each GPIO may be claimed by only one process.  This module enables shared GPIOs, and is comprised of 
+two primary pieces:
 
-Features
+- `rgpio_connect` - Called from tool scripts to gain access to shared GPIOs by connecting to the server
+- `shared_gpios_server` - Started at system boot to claim ownership of shared GPIOs and share them with connected client tool scripts
 
-- Multiple concurrent LEDs supported, each with their own independent on/off sequences and timing.
-- A flashing sequence can be set once, rather than your main code having to turn the LED on and off on a schedule.
-- Supports both RPi.GPIO and pigpio driver libraries.  pigpio supports running LEDs on remote systems.
-- LED flashing sequences are completely user defined, including the bit-sequence, bit-time, and number of times to play the sequence (or indefinitely).
-- Advanced features include saving the currently running sequence, then applying a new sequence, and later restoring the saved sequence.  Useful if two different operations need to share an LED.
-- Setup and usage in your code is simple.  No external dependencies, other than the RPi.GPIO or pigpio driver.
+Why might you need this capability?  In my applications I have relay control outputs, LED outputs (written by PiBlinky), and button inputs
+that are used by a few concurrent tool scripts.  Without this shared GPIOs mechanism, only one tool script could function at a time.
 
-For example, one of my apps flashes a yellow LED for 50ms once per loop of the measurement thread (1s loop time) to indicate that the thread is still alive, flashes a blue LED 0.5s on / 0.5s off continuously while watering is running, and turns a red LED on solid if there are any detected problems, or on exit of the app.  Normally, I should see the yellow LED flash once per seconds, see the blue LED flash while watering, and never see the red LED.
+Note that rgpio/rgpiod must be used for enabling sharing (not lgpio or RPi.GPIO).  The Linux kernel enforces the GPIO one-controlling-process rule.  This constraint 
+does not apply to I2C and SPI interfaces, and individual GPIOs that are not shared across processes may be claimed and controlled by 
+their respective tool scripts.
 
-<br>
+Supports:
+- Claiming individual shared Output, Input, and Alert GPIOs
+  - Which GPIOs and how they are initialized is defined in a config file
+- Connections from tool scripts to gain access to the shared GPIOs (sharing the chip_h handle and ShareID)
+  - Dropped connections and reconnects from tool scripts are handled transparently
+- For GPIOs defined as Alerts, notifications of edge transitions are sent to all sharing tool scripts with negligible latency
+- Detailed debug-level visibility on operations
 
-## Command interface
+Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
-Commands to a PiBlinky instance are passed (as a list) thru a queue to the thread managing the given LED - one thread and queue per LED.  See the API documentation, below, for details of the command structure.
-
-<br/>
-
-## Usage example
-
-The LED is connected from GPIO pin 4 to ground through an appropriate current limiting resistor. When the output is high the LED is on.
-
-```
-#!/usr/bin/env python3
-# PiBlinky_README_ex.py available in the docs directory in the github repo
-
-# Set up a PiBlinky instance
-from cjn_PiTools.PiBlinky import PiBlinky, CMD_EXIT, CMD_SAVE, CMD_RESTORE
-import queue
-import time
-
-BLU_LED_GPIO    = 4
-BLU_LED_q       = queue.Queue()
-BLU_LED_inst    = PiBlinky("BLU", 'GPIO', BLU_LED_GPIO, BLU_LED_q)
-BLU_LED_th      = BLU_LED_inst.start()
-
-print ("Produce the bit stream <1000> with a period of 50ms for each bit, played 3 times")
-BLU_LED_q.put ([50, "1000", 3])                 # Conclude with the LED off.
-time.sleep (2)
-
-# Save a blink pattern, apply a new one, then restore the prior one:
-print ("1s x2 blinks (2 blinks with on and off times = 500ms)")
-BLU_LED_q.put ([500, "10", 2])
-time.sleep (3)
-
-print ("A 50ms blink over 400ms, played 2 times, while saving above 1s blinks")
-BLU_LED_q.put ([50, "1000 0000", 2, CMD_SAVE])
-time.sleep (3)
-
-print ("Re-execute the prior saved 1s x2 blinks")
-BLU_LED_q.put ([0,"0",0, CMD_RESTORE])
-time.sleep (3)
-
-print ("Re-execute the prior saved 1s x2 blinks again")
-BLU_LED_q.put ([0,"0",0, CMD_RESTORE])
-time.sleep (3)
-
-# Terminate gracefully
-print ("Off solid (no blink)")
-BLU_LED_q.put ([0, "0", 1, CMD_EXIT])
-BLU_LED_th.join()
-```
 
 <br>
 
-## PiBlinky-demo.py
+## Installation / setup
 
-PiBlinky-demo.py is the validation testing script for PiBlinky.  Test '1a' runs three LEDs concurrently.  See the github repo tests directory for this demo program.
+### 1) To install the server
 
-    /<path to tests dir>/PiBlinky-demo.py --test 1a
+After `cjn_PiTools` has been successfully installed, run `rgpio_shared_gpios --setup-user`.  This will place two files in `~/.config/rgpio_shared_gpios`:
+
+  - `rgpio_shared_gpios.cfg` is an example/starter config file for defining shared GPIO pin configs:
+
+        # rgpio_shared_gpios.cfg V2.0
+
+        LogFile =       /<path_to>/rgpio_shared_gpios.log
+        LogLevel =      20
+        socket_path =   /<path_to>/rgpio.sock
+        share_ID =      12345
+        gpiochip =      0
+
+
+        gpio_Ins =      ['V12_Sense']
+        V12_Sense =     {'name':'V12_Sense', 'gpio':16}
+
+        gpio_Alerts =   ['Button1', 'Button2', 'Button3']
+        Button1 =       {'name':1, 'gpio':27, 'lFlags':'SET_PULL_UP', 'debounce_us':50_000}
+        Button2 =       {'name':2, 'gpio':22, 'lFlags':'SET_PULL_UP', 'debounce_us':50_000}
+        Button3 =       {'name':3, 'gpio':23, 'lFlags':'SET_PULL_UP', 'debounce_us':50_000}
+
+        gpio_Outs =     ['BLU_LED', 'RED_LED', 'YEL_LED', 'RELAY_3V3_GPIO', 'RELAY_5V0_GPIO', 'RESET_GPIO']
+        BLU_LED =       {'name':'BLU_LED',          'gpio':4,  'level':0, 'lFlags':0}
+        RED_LED =       {'name':'RED_LED',          'gpio':17, 'level':0}
+        YEL_LED =       {'name':'YEL_LED',          'gpio':20, 'level':0}
+        RELAY_3V3_GPIO= {'name':'RELAY_3V3_GPIO',   'gpio':21, 'level':0}
+        RELAY_5V0_GPIO= {'name':'RELAY_5V0_GPIO',   'gpio':26, 'level':0}
+        RESET_GPIO =    {'name':'RESET_GPIO',       'gpio':25, 'level':0}
+
+    - Adjust `LogFile` and `socket_path` params to point to a tmpfs (ramdrive) location for speed and to avoid SD card wear.
+    - Adjust `gpio_Ins`, `gpio_Alerts`, and `gpio_Outs` lists as needed. Comment out these params if not needed (or set the value to an empty list `[]`). These are expected keywords, while the GPIO pin names they list are user defined.
+      - Each GPIO pin requires defining its `'name'` and `'gpio'` number
+      - A GPIO Input may optionally define `'lFlags'` (default 0), for example to turn on weak pull-ups.  See the [rgpio documentation](https://abyz.me.uk/lg/py_rgpio.html) for lFlags values (search for 'Line modifiers').
+      - A GPIO output must also define `'level'`, and may optionally define `'lFlags'` (default 0).
+      - A GPIO Alert must define `'debounce_us'`, and may optionally define `'lFlags'` (default 0). The user's callback function will be notified on both rising and falling edges.
+
+<br>
+
+  - `rgpio_shared_gpios.service` is a systemd service file that starts up the `shared_gpios_server` at boot after rgpiod has started:
+
+        [Unit]
+        Description=    Enable sharing of GPIOs across processes
+        Requires=       rgpiod.service
+        After=          rgpiod.service
+
+        [Service]
+        Type=           notify
+        NotifyAccess=   main
+        ExecStart=      /<path_to>/rgpio_shared_gpios
+        Restart=        on-failure
+        User=           me
+        Group=          me
+
+        [Install]
+        WantedBy=       multi-user.target
+
+
+    - Adust the `ExecStart` path (based on `which rgpio_shared_gpios`), and `User` and `Group` names.
+    - This service file uses the systemd unit `notify` mechanism.  Successful start is only indicated after all of the GPIOs have been initialized, and therefore starting dependent processes is gated until this server startup has completed.
+    - Install this service file, enable it at boot, and start it (or reboot).
+
+<br>
+
+### 2) Configure the client tool script
+
+A complete demo example is available https://github.com/cjnaz/cjn_PiTools/blob/main/tests/rgpio_connect_demo.py.  A teaser snip from the demo:
+
+    rgpio_connect_demo
+
+    This demo serves as reference example for tool script code.  It makes all the connections, then runs PiBlinky streams
+    on three LEDs based on three button pushes.  Proper setup and cleanup is shown.
+
+Notable blocks in user-code include:
+
+1) Create a rgpio_connect thread:
+
+        # Connect to rgpio_connect / rgpio_shared_gpios
+        global rgpio_connect_th, rgpio_connect_stop_event
+        rgpio_connect_stop_event = threading.Event()
+        if rgpio_connect_th is None:
+            logging.debug ("Set up thread for rgpio_connect to connect to rgpio_shared_gpios")
+            rgpio_connect_th = threading.Thread(
+                target=rgpio_connect,
+                kwargs={
+                    'toolname':             TOOLNAME,
+                    'pid':                  os.getpid(),
+                    'socket_path':          SOCKET_PATH,
+                    'stop_event':           rgpio_connect_stop_event,
+                    'rgpio_chip_callback':  rgpio_share_callback,
+                    'alerts_callback':      i2c_swbd_button_callback,
+                },
+                name='rgpio_connect_th',
+                daemon=True                 # daemon so that if the main thread errors this thread is auto-killed, avoiding hang
+            )
+            rgpio_connect_th.start()
+
+    - the `socket_path` must match the server's config file definition.
+    - The `rgpio_chip_callback` will be called when the connection to rgpio_connect is made, and will receive back the `chip_h` handle and `shareID` (as defined in the server's config file).
+    - The `alerts_callback` is optional, and will be called when any event happens on the defined Alert pins.
+
+2) Using the `shareID`, establish the connection to the shared GPIOs:
+
+        # Get gpiochip_open handle, share_ID, rgpio.sbc() handle
+        global sbc_h
+        time.sleep (0.2)
+        while chip_h == None:
+            periodic_log(f"Waiting for <chip_h> to be initialized by rgpio_connect", log_level=logging.INFO,
+                            category='rgpio_connect', log_interval='5m')
+            time.sleep (0.2)
+        while share_ID == None:
+            periodic_log(f"Waiting for <share_ID> to be initialized by rgpio_connect", log_level=logging.INFO,
+                            category='rgpio_connect', log_interval='5m')
+            time.sleep (0.2)
+
+        try:
+            sbc_h = rgpio.sbc()
+            sbc_h.use_share_id(share_ID)
+            if not sbc_h.connected:
+                logging.error(f"rgpio sbc handle request failed - Aborting")
+                sys.exit(1)
+        except Exception as e:
+            logging.exception(f"rgpio sbc handle request failed - Aborting\n  {type(e).__name__}: {e}")
+            sys.exit(1)
+
+    - There will be a small latency during the server connection process.  The demo code waits until `chip_h` and `shareID` are initialized.
+
+3) Access/control shared GPIOs as needed using the shared `chip_h`:
+
+        # Configure I2C Switch Bd hardware
+        logging.debug ("Configure I2C Switch Bd hardware")
+        sbc_h.gpio_write(chip_h, RELAY_3V3_GPIO, 1)                 # Turn on 3.3V and 5.0V relays on I2C Switch Bd
+        sbc_h.gpio_write(chip_h, RELAY_5V0_GPIO, 1)
+        time.sleep(0.1)
+        sbc_h.gpio_write(chip_h, RESET_GPIO, 1)                     # De-assert reset on I2C Switch Bd pca9548
+        time.sleep(0.1)
+
+4) Implement your `alerts_callback` function, as needed:
+
+        def i2c_swbd_button_callback (chip, gpio, level, tick):
+
+            button_num = button_map[gpio]
+
+            if level == 0:
+                # Save the press time
+                all_buttons[button_num]['down_tick'] = tick
+                return
+
+            pressed_time = tick - all_buttons[button_num]['down_tick']
+            duration = 'short'  if pressed_time < LONG_PRESS_NS  else 'long'
+            logging.debug (f"Received button_num <{button_num}>, duration <{duration}> ({pressed_time/1e6:5.1f}ms)")
+
+            ...
+
+    - The `alerts_callback` will receive on both rising and falling events:
+        - `chip` - which GPIO chip the event occurred on (typically 0)
+        - `gpio` - which GPIO number on the chip that the event occurred on
+        - `level` - The new GPIO pin state (1 or 0)
+        - `tick` - timestamp of the event
+    - In the provided example, the code responds to button press times, so when a button is initially pressed the tick time is captured, and total pressed time is determined on button release.  Implement your `alerts_callback` function, as needed.
+
+5) Provide the `rgpio_chip_callback` function:
+
+        def rgpio_share_callback(r_chip, r_share_ID):
+            global chip_h, share_ID
+            chip_h =    r_chip
+            share_ID =  r_share_ID
+            logging.debug (f"Received chip_h <{chip_h}>, share_ID <{share_ID}>")
+    
+    - This function will be called on the initial connection to the `shared_gpios_server`, and any reconnects, so that the tool script code has the current share info.
+    - Your tool script code may need to handle gpio read/write failures due to lost connections.
+
+6) Lastly, cleanly exit:
+
+        logging.debug ("Stop rgpio_connect_th")
+        global rgpio_connect_th
+        if rgpio_connect_th is not None  and  rgpio_connect_th.is_alive():
+            rgpio_connect_stop_event.set()
+            rgpio_connect_th.join(timeout=1)
+            if rgpio_connect_th.is_alive():
+                logging.warning("rgpio_connect_th did not terminate within 1sec - Continuing")
+            rgpio_connect_th = None                                 # Support reconnect after cleanup
+
+
+        logging.debug ("Stop the local rgpio.sbc connection to rgpiod")
+        sbc_h.stop()                                                # Don't call gpiochip_close()
 
 <br>
 
@@ -118,4 +224,6 @@ PiBlinky-demo.py is the validation testing script for PiBlinky.  Test '1a' runs 
 
 To enabled debug logging from this module's classes/functions, add this to your tool script code:
 
-     logging.getLogger('cjn_PiTools.PiBlinky').setLevel(logging.DEBUG)
+    logging.getLogger('cjn_PiTools.rgpio_connect').setLevel(logging.DEBUG)
+
+- Note that the logging level for the server is controlled via its config file.

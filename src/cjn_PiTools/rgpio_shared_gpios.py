@@ -10,7 +10,6 @@ GPIO outputs, inputs, and alert pins are declared and configured in the config f
 setups (socket_path, share_ID, and gpiochip number).
 
 rgpio_shared_gpios_demo provides a working example for button inputs and shared GPIO outputs driven by PiBlinky.
-
 """
 
 import json
@@ -23,16 +22,17 @@ import socket
 import select
 import threading
 import sys
-from pathlib            import Path
+from pathlib                import Path
 import psutil
 import rgpio
 
-from cjnfuncs.core      import set_toolname, set_logging_level, periodic_log
-from cjnfuncs.configman import config_item
+from cjnfuncs.core          import set_toolname, set_logging_level, periodic_log
+from cjnfuncs.configman     import config_item
+from cjnfuncs.deployfiles   import deploy_files
 import cjnfuncs.core as core
 
-TOOLNAME =          'rgpio_shared_gpios'
-CONFIG_FILE_DEF =   'rgpio_shared_gpios.cfg'
+TOOLNAME =                  'rgpio_shared_gpios'
+CONFIG_FILE_DEF =           'rgpio_shared_gpios.cfg'
 
 set_toolname (TOOLNAME)
 
@@ -47,14 +47,14 @@ rgpio_shared_gpios= logging.getLogger('cjn_PiTools.rgpio_shared_gpios')
 
 def rgpio_connect(toolname, pid, socket_path, stop_event, rgpio_chip_callback, alerts_callback=None):
     """
-## rgpio_connect (toolname, pid, socket_path, stop_event, rgpio_chip_callback, alerts_callback=None) - Register for access to shared GPIOs, and register for alert callback events.
+## rgpio_connect (toolname, pid, socket_path, stop_event, rgpio_chip_callback, alerts_callback=None) - Register for access to shared GPIOs, and register for alert callback events
 
 The rgpio_shared_gpios module provides access to all GPIOs to more than one tool script.  It is the responsibility
 of each tool script to coordinate access.
 
 Call this function in a threading.Thread target.  This function runs continuously, servicing GPIO alerts.
 
-The initial configuration of outputs, inputs, and alert GPIOs is defined in the server's config file.
+The initial configuration of outputs, inputs, and alert GPIOs is defined in the rgpio_shared_gpios server's config file.
 
 
 ### Args
@@ -75,6 +75,7 @@ The initial configuration of outputs, inputs, and alert GPIOs is defined in the 
 `rgpio_chip_callback` (function pointer)
 - This function will be called during initial connection to pass back the chip_h and share_ID
 - Suggested implementation of the callback function:
+
         def rgpio_share_callback(r_chip, r_share_ID):
             global chip_h, share_ID
             chip_h =    r_chip
@@ -93,35 +94,35 @@ The initial configuration of outputs, inputs, and alert GPIOs is defined in the 
 
 ### Returns
 - This function does not return until signaled to exit by setting the `stop_event`
-- Any exceptions during operation results in dropping the connection to `rgpio_shared_gpios`, which will then be immediately 
-reconnected.  These events are periodically logged at the WARNING level once per hour.
+- Any exceptions during operation results in dropping the connection to `rgpio_shared_gpios`, which may then try to immediately 
+reconnect.  These events are periodically logged at the WARNING level once per hour.
 
 
 ### Behaviors and rules
 - See cjn_PiTools / tests / rgpio_connect_demo.py for a full working example
 """
 
-    rgpio_connect_logger = logging.getLogger("cjn_PiTools.rgpio_connect")
+    rgpio_connect_logger = logging.getLogger('cjn_PiTools.rgpio_connect')
 
     while not stop_event.is_set():
         sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         sock.settimeout(0.5)
-        buffer = b""
+        buffer = b''
 
         try:
             periodic_log(f"Connecting to rgpio_shared_gpios socket <{socket_path}>", log_level=logging.INFO,
-                logger_name="cjn_PiTools.rgpio_connect", category="rgpio_connect", log_interval="1h")
+                logger_name='cjn_PiTools.rgpio_connect', category='rgpio_connect', log_interval='1h')
 
             sock.connect(socket_path)
 
             connect_request = {
-                "type": "new",
-                "name": toolname,
-                "pid":  pid,
+                'type': 'new',
+                'name': toolname,
+                'pid':  pid,
             }
 
             sock.sendall(
-                (json.dumps(connect_request, separators=(",", ":")) + "\n").encode()
+                (json.dumps(connect_request, separators=(',', ':')) + '\n').encode()
             )
 
             while not stop_event.is_set():
@@ -144,19 +145,19 @@ reconnected.  These events are periodically logged at the WARNING level once per
 
 
                 # Process each newline-delimited JSON message.
-                while b"\n" in buffer:
-                    line, buffer = buffer.split(b"\n", 1)
+                while b'\n' in buffer:
+                    line, buffer = buffer.split(b'\n', 1)
 
                     if not line.strip():
                         continue
 
-                    event = json.loads(line.decode("utf-8"))
+                    event = json.loads(line.decode('utf-8'))    # event is a dict that includes a 'type' key.  Expecting 'type' = 'connect_ack' or 'alert'.
 
 
                     # Handle connect_ack message and call rgpio_chip_callback
-                    if event.get("type") == "connect_ack":
-                        chip_h =    event["chip_h"]
-                        share_id =  event["share_id"]
+                    if event.get('type') == 'connect_ack':
+                        chip_h =    event['chip_h']
+                        share_id =  event['share_id']
 
                         rgpio_connect_logger.debug(
                             "rgpio_shared_gpios acknowledged connection via "
@@ -166,9 +167,9 @@ reconnected.  These events are periodically logged at the WARNING level once per
                         rgpio_chip_callback(chip_h, share_id)
 
 
-                    # Handle alert events by calling alerts_callback, if defined
-                    elif event.get("type") == "alert" and alerts_callback:
-                        event.pop("type", None)
+                    # Handle alert events by calling alerts_callback if defined, else do nothing with it
+                    elif event.get('type') == 'alert' and alerts_callback:
+                        event.pop('type', None)
                         rgpio_connect_logger.debug(f"Alert event: <{event}>")
                         alerts_callback(**event)
 
@@ -178,26 +179,26 @@ reconnected.  These events are periodically logged at the WARNING level once per
 
         except FileNotFoundError:
             periodic_log(f"Socket <{socket_path}> does not exist", log_level=logging.WARNING,
-                         logger_name="cjn_PiTools.rgpio_connect", category="FileNotFound", log_interval="1h")
+                         logger_name='cjn_PiTools.rgpio_connect', category='FileNotFound', log_interval='1h')
 
         except ConnectionRefusedError:
             periodic_log("rgpio_shared_gpios is not accepting connections", log_level=logging.WARNING,
-                         logger_name="cjn_PiTools.rgpio_connect", category="ConnectionRefused", log_interval="1h")
+                         logger_name='cjn_PiTools.rgpio_connect', category='ConnectionRefused', log_interval='1h')
 
         except (BrokenPipeError, ConnectionResetError):
             periodic_log("rgpio_shared_gpios connection lost", log_level=logging.WARNING,
-                         logger_name="cjn_PiTools.rgpio_connect", category="ConnectionReset", log_interval="1h")
+                         logger_name='cjn_PiTools.rgpio_connect', category='ConnectionReset', log_interval='1h')
 
         except json.JSONDecodeError:
             periodic_log("received invalid JSON from rgpio_shared_gpios", log_level=logging.WARNING,
-                         logger_name="cjn_PiTools.rgpio_connect", category="JSONDecodeError", log_interval="1h")
+                         logger_name='cjn_PiTools.rgpio_connect', category='JSONDecodeError', log_interval='1h')
 
         except socket.timeout:
             pass                        # A timed-out connect or send is handled by closing and retrying.
 
         except Exception as e:
             periodic_log(f"Exception: {e}", log_level=logging.WARNING,
-                         logger_name="cjn_PiTools.rgpio_connect", category="Exception", log_interval="1h")
+                         logger_name='cjn_PiTools.rgpio_connect', category='Exception', log_interval='1h')
 
         finally:
             try:
@@ -225,11 +226,7 @@ clients_lock =      threading.Lock()
 shutdown_event =    threading.Event()
 
 
-#=====================================================================================
-#   m a i n
-#=====================================================================================
-
-def main():
+def shared_gpios_server():
     global chip_h
     global alert_gpio_name
 
@@ -238,21 +235,25 @@ def main():
 
 
     # Set up socket file
-    socket_path_str =   config.getcfg('socket_path')    # TODO try
-    socket_path_Path =  Path(socket_path_str)
-    socket_path_Path.parent.mkdir(parents=True, exist_ok=True)
-
     try:
-        socket_path_Path.unlink()                       # Delete any left over socket file
-    except FileNotFoundError:
-        pass
+        socket_path_str =   config.getcfg('socket_path')
+        socket_path_Path =  Path(socket_path_str)
+        socket_path_Path.parent.mkdir(parents=True, exist_ok=True)
 
-    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    listener.bind(socket_path_str)
-    listener.listen(20)
+        try:
+            socket_path_Path.unlink()                       # Delete any left over socket file
+        except FileNotFoundError:
+            pass
 
-    os.chmod(socket_path_Path, 0o660)                   # Allow processes in the same group to connect
-    rgpio_shared_gpios.info(f"Listening on <{socket_path_Path}>")
+        listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        listener.bind(socket_path_str)
+        listener.listen(20)
+
+        os.chmod(socket_path_Path, 0o660)                   # Allow processes in the same group to connect
+        rgpio_shared_gpios.info(f"Listening on <{socket_path_Path}>")
+    except Exception as e:
+        rgpio_shared_gpios.error (f"Error trying to create/setup socket_path <{socket_path_str}> - Aborting\n  {type(e).__name__}: {e}")
+        return 1
 
 
     # Set up threads for accepting clients and sending alerts to clients
@@ -284,7 +285,7 @@ def main():
 
 
         # Set up gpio_Outs
-        for item in config.getcfg('gpio_Outs'):
+        for item in config.getcfg('gpio_Outs', []):
             item_def =      config.getcfg(item)
             gpio =          item_def['gpio']
             name =          item_def['name']
@@ -293,7 +294,7 @@ def main():
 
 
         # Set up gpio_Ins
-        for item in config.getcfg('gpio_Ins'):
+        for item in config.getcfg('gpio_Ins', []):
             item_def =      config.getcfg(item)
             gpio =          item_def['gpio']
             name =          item_def['name']
@@ -304,7 +305,7 @@ def main():
         # Set up gpio_Alerts
         alert_gpio_name =   {}                          # dict of {gpio#: 'user name', ...}
         callbacks =         []                          # List of callback functions to receive alert events
-        for item in config.getcfg('gpio_Alerts'):
+        for item in config.getcfg('gpio_Alerts', []):
             item_def =      config.getcfg(item)
             gpio =          item_def['gpio']
             name =          item_def['name']
@@ -332,9 +333,8 @@ def main():
         while not shutdown_event.wait(0.5):
             pass
 
-
     except Exception as e:
-        rgpio_shared_gpios.debug (f"<{item_def['name']}> Exception:  {type(e).__name__}: {e}")
+        rgpio_shared_gpios.error (f"<{item_def['name']}> Exception - Shutting down\n  {type(e).__name__}: {e}")
         shutdown_event.set()
 
     finally:
@@ -346,11 +346,11 @@ def main():
             try:
                 callback.cancel()
             except Exception as e:
-                rgpio_shared_gpios.warning(f"Error cancelling callback - Proceeding with shutdown\n  {type(e).__name__}: {e}")
+                rgpio_shared_gpios.error(f"Error cancelling callback - Proceeding with shutdown\n  {type(e).__name__}: {e}")
                 pass
 
 
-        close_all_clients(reason="rgpio_shared_gpios shutting down")
+        close_all_clients(reason='rgpio_shared_gpios shutting down')
 
 
         if sbc_h is not None and chip_h is not None:
@@ -358,7 +358,7 @@ def main():
             try:
                 sbc_h.gpiochip_close(chip_h)
             except Exception as e:
-                rgpio_shared_gpios.warning(f"Error closing GPIO chip_h - Proceeding with shutdown\n  {type(e).__name__}: {e}")
+                rgpio_shared_gpios.error(f"Error closing GPIO chip_h - Proceeding with shutdown\n  {type(e).__name__}: {e}")
 
 
         if sbc_h is not None:
@@ -366,21 +366,21 @@ def main():
             try:
                 sbc_h.stop()
             except Exception as e:
-                rgpio_shared_gpios.warning(f"Error stopping rgpio sbc_h - Proceeding with shutdown\n  {type(e).__name__}: {e}")
+                rgpio_shared_gpios.error(f"Error stopping rgpio sbc_h - Proceeding with shutdown\n  {type(e).__name__}: {e}")
 
 
         rgpio_shared_gpios.debug("Closing listener")
         try:
             listener.close()
         except Exception as e:          # Expect OSError
-            rgpio_shared_gpios.warning(f"Error closing listener connection - Proceeding with shutdown\n  {type(e).__name__}: {e}")
+            rgpio_shared_gpios.error(f"Error closing listener connection - Proceeding with shutdown\n  {type(e).__name__}: {e}")
 
 
         rgpio_shared_gpios.debug("Deleting socket file")
         try:
             socket_path_Path.unlink()
         except Exception as e:
-            rgpio_shared_gpios.warning(f"Error deleting socket file <{socket_path_Path}> - Proceeding with shutdown\n  {type(e).__name__}: {e}")
+            rgpio_shared_gpios.error(f"Error deleting socket file <{socket_path_Path}> - Proceeding with shutdown\n  {type(e).__name__}: {e}")
 
 
         rgpio_shared_gpios.info("Shutdown complete")
@@ -397,20 +397,20 @@ def accept_clients(listener):
     while not shutdown_event.is_set():
         try:
             conn, _ = listener.accept()     # Wait here for incoming connection
-        except OSError:
-            if shutdown_event.is_set():     # Closing the listener during shutdown makes accept() raise
+        except Exception as e:
+            if shutdown_event.is_set():     # Closing the listener during shutdown makes accept_clients() raise
                 return
-            rgpio_shared_gpios.exception("Error accepting client")
+            rgpio_shared_gpios.warning("Error accepting client - Continuing\n  {type(e).__name__}: {e}")
             continue
 
+
+        # Handshake with new client connection
         try:
             conn.settimeout(5.0)            # Limit how long the handshake may take
 
-
-            # The first received line must be the client handshake
+            # The first received line must be the client new request
             connect_msg =   json.loads(get_sock_bytes(conn))
             rgpio_shared_gpios.debug (f"Client connect_msg:  <{connect_msg}>")
-
             if connect_msg.get('type') != 'new':
                 raise ValueError(f"New client connection first message must be type <new>, received <{connect_msg}>")
 
@@ -423,10 +423,8 @@ def accept_clients(listener):
                 'name':     name,
                 'pid':      pid,
                 }
-
             with clients_lock:
                 clients[conn] = client_info
-
             rgpio_shared_gpios.info (f"New rgpio_shared_gpios client connection - <{client_info['name']}> / pid {client_info['pid']}")
 
 
@@ -435,14 +433,11 @@ def accept_clients(listener):
             xx['type'] =    'connect_ack'
             xx['chip_h'] =  chip_h
             xx['share_id']= config.getcfg('share_ID')
-
             message =       (json.dumps(xx, separators=(',', ':')) + '\n').encode()
-            
             try:
                 conn.sendall(message)
             except Exception as e:          # Expect (BrokenPipeError, ConnectionResetError, OSError)
                 close_client(conn, reason= f'{type(e).__name__}: {e}')
-
 
         except (socket.timeout, TimeoutError) as e:
             rgpio_shared_gpios.warning(f"Client handshake timed out - Rejecting client connection\n  {type(e).__name__}: {e}")
@@ -504,7 +499,7 @@ alert_queue = queue.Queue()
 
 def alert_event(chip, gpio, level, tick):
     """Receive callbacks from rgpiod for the configured alert events, and send message to the alert_queue
-    for publish_events() to distribute to subscribed processes.
+    from which publish_events() distributes to all subscribed processes.
     
     Message (alert_queue) content:
         {
@@ -539,6 +534,8 @@ def alert_event(chip, gpio, level, tick):
 def publish_events():
     """
     Broadcast queued GPIO alert event to every currently connected client
+
+    Clients that don't define an alert_callback in rgpio_connect simply drop the alert event message
 
     A client that has dropped will only be noticed when trying to send an alert event, and will then be removed from clients
     """
@@ -588,16 +585,21 @@ def get_sock_bytes(conn, max_bytes=4096):
 
 
 def send_systemd_ready():
-    address = os.getenv("NOTIFY_SOCKET")
+    """
+    Send the 'READY=1' message to systemd, indicating that all initializations are complete (no errors)
+    and dependent processes may be started (this process's unit file includes [Service] Type=notify)
+
+    """
+    address = os.getenv('NOTIFY_SOCKET')
     if not address:
         rgpio_shared_gpios.debug("Ready notification to systemd NOT SENT - Not running under systemd")
         return                                      # Not running under systemd with Type=notify
 
-    if address.startswith("@"):                     # systemd's abstract-socket notation
-        address = "\0" + address[1:]
+    if address.startswith('@'):                     # systemd's abstract-socket notation
+        address = '\0' + address[1:]
 
     with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as sock:
-        sock.sendto(b"READY=1", address)
+        sock.sendto(b'READY=1', address)
         rgpio_shared_gpios.debug("Ready notification to systemd SENT")
 
 
@@ -628,9 +630,22 @@ def cli():
                         help="Force logging to the console, overriding any config LogFile param")
     parser.add_argument('-v', '--verbose', action='count', default=0,
                         help="Log debug-level status and activity messages")
+
+    parser.add_argument('--setup-user', action='store_true',
+                        help="Install starter files in user space")
     parser.add_argument('-V', '--version', action='version', version='%(prog)s ' + __version__,
                         help="Print version number and exit")
     args = parser.parse_args()
+
+
+    # Deploy starter files
+    if args.setup_user:
+        logging.getLogger('cjnfuncs.deployfiles').setLevel(logging.INFO)
+        deploy_files([
+            { 'source': CONFIG_FILE_DEF,              'target_dir': 'USER_CONFIG_DIR', 'file_stat': 0o644, 'dir_stat': 0o755},
+            { 'source': 'rgpio_shared_gpios.service', 'target_dir': 'USER_CONFIG_DIR', 'file_stat': 0o644},
+            ]) #, overwrite=True)
+        sys.exit()
 
 
     # Load config file and setup logging
@@ -663,7 +678,7 @@ def cli():
     rgpio_shared_gpios.debug (f"Identified rgpiod pid <{rgpiod_pid}>")
 
 
-    main()
+    return shared_gpios_server()
 
 
 if __name__ == '__main__':

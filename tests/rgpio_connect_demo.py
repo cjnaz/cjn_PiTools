@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """************************
-rgpio_shared_gpios_demo
-
+rgpio_connect_demo
 
 This demo serves as reference example for tool script code.  It makes all the connections, then runs PiBlinky streams
 on three LEDs based on three button pushes.  Proper setup and cleanup is shown.
@@ -18,7 +17,7 @@ scripts that need access to GPIOs).  `rgpio_shared_gpios` uses a provided config
 
 To run this demo (in either order):
     - In one terminal run       rgpio_shared_gpios -vv
-    - In another terminal run   rgpio_shared_gpios_demo.py -vv
+    - In another terminal run   ./rgpio_connect_demo.py -vv
 
 In a multiple-tool-scripts-sharing-access-to-GPIOs real application, access arbitration (thread locks or cjnfuncs.resourcelock's)
 may also be needed.
@@ -43,7 +42,7 @@ import cjnfuncs.core as core
 from cjn_PiTools.PiBlinky           import PiBlinky, CMD_EXIT, CMD_SAVE, CMD_RESTORE
 from cjn_PiTools.rgpio_shared_gpios import rgpio_connect
 
-TOOLNAME =                  'rgpio_shared_gpios_demo'
+TOOLNAME =                  'rgpio_connect_demo'
 RSG_SOCKET_PATH_DEF =       '/mnt/RAMDRIVE/rgpio.sock'      # rgpio_shared_gpios default socket file - must match service socket_path
 BLU_LED_GPIO =              4
 RED_LED_GPIO =              17
@@ -79,7 +78,7 @@ def setup():
     logging.info("***** Setup *****")
     setup_complete = False              # if not True then cleanup() aborts
 
-    # Connect to rgpio_connect / rgpio_owner
+    # Connect to rgpio_connect / rgpio_shared_gpios
     global rgpio_connect_th, rgpio_connect_stop_event
     rgpio_connect_stop_event = threading.Event()
     if rgpio_connect_th is None:

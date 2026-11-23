@@ -1,0 +1,15 @@
+[Unit]
+Description=    Enable sharing of GPIOs across processes
+Requires=       rgpiod.service
+After=          rgpiod.service
+
+[Service]
+Type=           notify
+NotifyAccess=   main
+ExecStart=      /<path_to>/rgpio_shared_gpios
+Restart=        on-failure
+User=           me
+Group=          me
+
+[Install]
+WantedBy=       multi-user.target
