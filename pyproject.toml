@@ -1,6 +1,7 @@
 [project]
 name = 'cjn_PiTools'
-version = "2.0rc1"
+version = "2.0rc2"
+    # 2.0rc2 - Fix PiOLED_server.service for .lgd-nfy-3 WorkingDirectory
     # 2.0rc1 - PiOLED, initW1buses, DS18B20, rgpio_shared_gpios final
     # 2.0b7 - rgpio_shared_gpios finish, doc
     # 2.0b6 - further cleanup, doc work

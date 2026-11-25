@@ -6,5 +6,9 @@ ExecStart=/path_to/PiOLED --service
 User=me
 Group=me
 
+# lgpio's .lgd-nfy-3 will be created in this directory
+RuntimeDirectory=PiOLED_server
+WorkingDirectory=/run/PiOLED_server
+
 [Install]
 WantedBy=multi-user.target
