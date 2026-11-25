@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Demo/test for DS18B20
 
+Make sure "initW1buses" has run successfully
+
 Produce / compare to golden results:
-    Make sure "initW1buses --GPIO 21" has run successfully
-    sudo /path_to/venvs/pydev-3.9/bin/python ./DS18B20-demo.py > testrun.txt
+    ./DS18B20-demo.py       compare to DS18B20-golden.txt
 
     Expected differences:
         Log timestamps, w1_slave file content, and temperature values
@@ -17,7 +18,7 @@ Produce / compare to golden results:
 #
 #==========================================================
 
-__version__ =   '1.0'
+__version__ =   '2.0'
 TOOLNAME =      'DS18B20_demo'
 
 import argparse

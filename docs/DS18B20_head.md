@@ -79,7 +79,7 @@ Once installed, a CLI tool is available.  The CLI tool provides some useful debu
 the resolution setting), and also a few demonstration cases (such as triggering a bulk/parallel conversion on multiple sensors and reading back their values).
 
 ```
-$ DS18B20 -h
+$ DS18B20 --help
 usage: DS18B20 [-h] [-m MODE] [-n NAME] [-r RESOLUTION] [-L TL] [-H TH] [-c CONV_TIME] [-v] [-V] [DeviceID]
 
 DS18B20 driver and CLI/demo for Raspberry Pi
@@ -102,20 +102,20 @@ Modes:
     20: Minimal example for README (<DeviceID> -m 20)
     21: Demonstrate saving alarm/resolution to EEPROM and restoring (<DeviceID> -m 21)
     22: Demonstrate bulk/parallel temperature conversions and sensor reads (<DeviceID> -m 22) (Supply the DeviceID of one of the sensors on the bus of interest.)
-1.1
+2.0b8
 
 positional arguments:
   DeviceID              ID of target device, eg 28-0b2280337113
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
-  -m MODE, --mode MODE  Test mode select (default 0, you probably also want -v or -vv)
-  -n NAME, --name NAME  Name of the sensor to be displayed (default DS18B20)
-  -r RESOLUTION, --resolution RESOLUTION
+  -m, --mode MODE       Test mode select (default 0, you probably also want -v or -vv)
+  -n, --name NAME       Name of the sensor to be displayed (default DS18B20)
+  -r, --resolution RESOLUTION
                         Resolution value (9, 10, 11, or 12) to be set with --mode 4 (default 12)
-  -L TL, --TL TL        TL alarm value (degrees C) to be set with --mode 6 (default -25)
-  -H TH, --TH TH        TH alarm value (degrees C) to be set with --mode 6 (default 50)
-  -c CONV_TIME, --conv-time CONV_TIME
+  -L, --TL TL           TL alarm value (degrees C) to be set with --mode 6 (default -25)
+  -H, --TH TH           TH alarm value (degrees C) to be set with --mode 6 (default 50)
+  -c, --conv-time CONV_TIME
                         Conversion time setting or trigger measurement operation  (default 0 - set to spec value)
   -v, --verbose         Print info-level (-v) and debug-level (-vv) status and activity messages
   -V, --version         Print version number and exit

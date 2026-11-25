@@ -1,6 +1,7 @@
 [project]
 name = 'cjn_PiTools'
-version = "2.0b7"
+version = "2.0brc1"
+    # 2.0rc1 - PiOLED, initW1buses, DS18B20, rgpio_shared_gpios final
     # 2.0b7 - rgpio_shared_gpios finish, doc
     # 2.0b6 - further cleanup, doc work
     # 2.0b5 - shakedown on i2c modules, i2c tests clean
@@ -33,15 +34,15 @@ requires-python = ">=3.9"
 authors = [ {name = "Chris Nelson", email = "github@cjnaz.com"} ]
 license = "MIT"
 dependencies = [    # sudo apt install python3_lgpio
-    'cjnfuncs >= 3.2.3',
-    'lgpio >= 0.2.2.0',
-    'luma.oled>=3.14',
-    'luma.core[gpio]>=2.5.1',
-    'pillow',
-    'spidev',
-    'smbus2',
-    'crc',          # SHT3x
-    'RPi.GPIO',     # Luma / PiOLED
+    'cjnfuncs   >= 3.2.4',
+    'lgpio      >= 0.2.2.0',
+    'luma.oled  >= 3.14',
+    'luma.core[gpio] >= 2.5.1',
+    'pillow     >= 13.0.0',
+    'spidev     >= 3.8',
+    'smbus2     >= 0.6.1',
+    'crc        >= 8.0.0',  # SHT3x
+    'RPi.GPIO   >= 0.7.1',  # Luma / PiOLED, initW1buses
     ]
 keywords = ['cjnaz', 'cjnfuncs', 'Raspberry', 'Raspberry Pi', 'RPi', 
     'luma', 'luma.oled', 'OLED',
@@ -51,7 +52,8 @@ keywords = ['cjnaz', 'cjnfuncs', 'Raspberry', 'Raspberry Pi', 'RPi',
     'HTU21D',
     'MCP23008',
     'PCA9548', 'TCA9548', 'PCA9548A', 'TCA9548A', 
-    'SHT3', 'SHT30', 'SHT31', 'SHT35'
+    'SHT3', 'SHT30', 'SHT31', 'SHT35',
+    'Trixie', 'rgpio', 'lgpio', 'smbus', 'smbus2'
     ]
 classifiers = [                 # https://pypi.org/classifiers/
     "Topic :: Software Development :: Libraries :: Python Modules",

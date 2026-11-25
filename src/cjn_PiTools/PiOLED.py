@@ -39,7 +39,7 @@ import cjnfuncs.core as core
 
 # Configs / Constants
 TOOLNAME =                      'PiOLED'
-CONFIG_FILE =                   'PiOLED_server.cfg'       # Abs, or relative to the core.tool.config_dir
+CONFIG_FILE_DEF =               'PiOLED_server.cfg'       # Abs, or relative to the core.tool.config_dir
 PIOLED_GO_FLAG =                'PiOLED_go_flag'
 PIOLED_SHM_LOCK =               'PiOLED_shm_lock'
 PIOLED_SHM =                    'PiOLED_shm'
@@ -65,7 +65,7 @@ PIOLED_INTER_MESSAGE_SET_TIME = 1
 pioled_logger = logging.getLogger('cjn_PiTools.PiOLED')
 
 
-set_toolname (TOOLNAME)
+# set_toolname (TOOLNAME)
 # print (core.tool)
 
 pioled_go_flag =                resource_lock(PIOLED_GO_FLAG)
@@ -247,7 +247,7 @@ class pioled_display_driver:
         except Exception as e:
             periodic_log(f"Unable to access shared memory block - Skipping\n  {type(e).__name__}: {e}",
                          category='write pioled_shm', logger_name='pioled_logger', log_interval='1h', log_level=logging.WARNING)
-            pioled_shm_lock.unget_lock(where_called='message_page failed to write the display file')
+            pioled_shm_lock.unget_lock(where_called='message_page failed to access shared memory block')
             return 1
 
         pioled_go_flag.get_lock(lock_info=self.toolname + ' - message_page')
@@ -434,6 +434,9 @@ def cli():
     global pioled_logger
     global pioled_go_flag, pioled_shm_lock, pioled_shm
 
+    set_toolname (TOOLNAME)
+    core.tool.config_dir =      '~/.config/cjn_PiTools'
+
 
     commands = ['message', 'blank', 'status', 'unlock', 'taillog']
     parser = argparse.ArgumentParser(description=cli.__doc__ + __version__, formatter_class=argparse.RawTextHelpFormatter)
@@ -444,8 +447,8 @@ def cli():
 
     parser.add_argument('--service', action='store_true',
                         help="Start PiOLED server")
-    parser.add_argument('--config-file', '-c', type=str, default=CONFIG_FILE,
-                        help=f"Path to the server config file (Default <{CONFIG_FILE}> in user config directory)")
+    parser.add_argument('--config-file', '-c', type=str, default=CONFIG_FILE_DEF,
+                        help=f"Path to the server config file (Default <{CONFIG_FILE_DEF}> in user config directory)")
     parser.add_argument('--log-console', '-z', action='store_true',
                         help="Force server logging to the console, overriding config LogFile param")
     parser.add_argument('--val-logfile', default=None,
@@ -468,8 +471,8 @@ def cli():
     if args.setup_user:
         logging.getLogger('cjnfuncs.deployfiles').setLevel(logging.INFO)
         deploy_files([
-            { 'source': CONFIG_FILE,             'target_dir': 'USER_CONFIG_DIR', 'file_stat': 0o644, 'dir_stat': 0o755},
-            { 'source': 'PiOLED_server.service', 'target_dir': 'USER_CONFIG_DIR', 'file_stat': 0o644},
+            { 'source': CONFIG_FILE_DEF,         'target_dir': 'CONFIG_DIR', 'file_stat': 0o644, 'dir_stat': 0o755},
+            { 'source': 'PiOLED_server.service', 'target_dir': 'CONFIG_DIR', 'file_stat': 0o644},
             ]) #, overwrite=True)
         sys.exit()
 
@@ -485,6 +488,7 @@ def cli():
 
 
     logging.warning (f"========== {core.tool.toolname} ({__version__}), pid {os.getpid()} ==========")
+    logging.warning (f"Config file <{config.config_full_path}>")
 
 
     # ----------- S e r v i c e / S e r v e r   m o d e -----------
@@ -494,7 +498,6 @@ def cli():
         set_logging_level (ll, logger_name='cjnfuncs.resourcelock')
 
         if args.val_logfile:
-            # setuplogging (call_logfile=args.val_logfile, call_logfile_wins=True, FileLogFormat=SERVER_CONS_LOGGING_FORMAT)
             setuplogging (call_logfile=args.val_logfile, call_logfile_wins=True, FileLogFormat=SERVER_FILE_LOGGING_FORMAT)
         service()                                                                           # service never returns
 

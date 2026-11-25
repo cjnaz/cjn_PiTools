@@ -9,7 +9,7 @@ DISPLAY_FILE =      '/mnt/RAMDRIVE/pioled_display.txt'
 
 # Instantiate the local queue and thread
 pioled_q =          queue.Queue()
-pioled =            pioled_display_driver(pioled_q, display_file=DISPLAY_FILE)
+pioled =            pioled_display_driver(pioled_q)
 pioled_th =         pioled.start()
 
 # Display a message and exit

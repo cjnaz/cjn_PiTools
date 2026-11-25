@@ -115,10 +115,10 @@ def setup():
         sbc_h = rgpio.sbc()
         sbc_h.use_share_id(share_ID)
         if not sbc_h.connected:
-            logging.error(f"rgpio sbc handle request failed - Aborting")
+            logging.error(f"rgpio sbc_h connect request failed - Aborting")
             sys.exit(1)
     except Exception as e:
-        logging.exception(f"rgpio sbc handle request failed - Aborting\n  {type(e).__name__}: {e}")
+        logging.exception(f"rgpio sbc_h connect request failed - Aborting\n  {type(e).__name__}: {e}")
         sys.exit(1)
 
 

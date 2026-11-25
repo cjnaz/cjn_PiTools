@@ -65,6 +65,7 @@ Create an DS18B20 device instance
 
 
 ### Behaviors and rules
+- *__The initW1buses module should be run at boot, which will make all interfaces to these sensors controllable by non-root users.__*
 - Debug logging from this module may be enabled in the tool script code by setting this module's logging level:
 
     logging.getLogger('cjn_PiTools.DS18B20').setLevel(logging.DEBUG)
@@ -148,11 +149,10 @@ Create an DS18B20 device instance
 
 ***DS18B20 class member function***
 
-Requires root privilege (sudo), or `chmod 666 /sys/bus/w1/devices/w1_bus_masterX/therm_bulk_read`.
-Note that the chmod must be redone after each boot.  Install the `initW1buses.service` to run at boot to set 
-write permission on the therm_bulk_read file.
+Install the `initW1buses.service` to run at boot to set write permission on the therm_bulk_read file.
 
 Follow with calls to `<sensor>.read_temperature2()` for each sensor on the bus.
+
 
 ### Returns
 - (int) 1 on successful trigger.  Returns after the parallel conversion time of all sensors on the bus.
@@ -344,7 +344,9 @@ With debug logging, logs full w1_slave file, temperature (bytes 0 & 1), TH and T
 
     def set_resolution(self, resolution):
         """
-## set_resolution (resolution) - Set the configuration register resolution field - requires root privilege (sudo)
+## set_resolution (resolution) - Set the configuration register resolution field
+
+Install the `initW1buses.service` to run at boot to set write permission on the resolution file.
 
 ***DS18B20 class member function***
 
@@ -397,11 +399,14 @@ With debug logging, logs full w1_slave file, temperature (bytes 0 & 1), TH and T
 
     def set_alarm_temps(self, TL, TH):
         """
-## set_alarm_temps (TL, TH) - Set the alarm threshold TL and TH registers - requires root privilege (sudo)
+## set_alarm_temps (TL, TH) - Set the alarm threshold TL and TH registers
 
 ***DS18B20 class member function***
 
 Values must be between -55C and +125C.  w1_therm sets TL to the lower of the two passed-in temps, TH to the higher.
+
+Install the `initW1buses.service` to run at boot to set write permission on the alarms file.
+
 
 ### Parameters
 `TL` (int or str)
@@ -463,9 +468,12 @@ Values must be between -55C and +125C.  w1_therm sets TL to the lower of the two
 
     def set_conv_time(self, conv_setting):
         r"""
-## set_conv_time (conv_setting) - Set the conversion time for temperature measurements - requires root privilege (sudo)
+## set_conv_time (conv_setting) - Set the conversion time for temperature measurements
 
 ***DS18B20 class member function***
+
+Install the `initW1buses.service` to run at boot to set write permission on the conv_time file.
+
 
 ### Args
 `conv_setting` (int or str)
@@ -519,9 +527,12 @@ Values must be between -55C and +125C.  w1_therm sets TL to the lower of the two
 
     def copy_scratchpad(self):
         """
-## copy_scratchpad () - write scratchpad TH, TL, and resolution to EEPROM - requires root privilege (sudo)
+## copy_scratchpad () - write scratchpad TH, TL, and resolution to EEPROM
 
 ***DS18B20 class member function***
+
+Install the `initW1buses.service` to run at boot to set write permission on the eeprom_cmd file.
+
 
 ### Returns
 - None
@@ -539,9 +550,12 @@ Values must be between -55C and +125C.  w1_therm sets TL to the lower of the two
 
     def recall_E2(self):
         """
-## recall_E2 () - Restore EEPROM TH, TL, and resolution to scratchpad - requires root privilege (sudo)
+## recall_E2 () - Restore EEPROM TH, TL, and resolution to scratchpad
 
 ***DS18B20 class member function***
+
+Install the `initW1buses.service` to run at boot to set write permission on the eeprom_cmd file.
+
 
 ### Returns
 - None

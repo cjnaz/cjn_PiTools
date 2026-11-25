@@ -18,7 +18,7 @@ I have a handful of tools that I run on Raspberry Pis...  Garden Watering System
 ![pic](https://github.com/cjnaz/cjn_PiTools/blob/main/docs/Development_board_with_OLED.jpg)
 
 
-Coordination between tool scripts for which has display access is beyond the scope of this documentation, but hints...  When activated by a button push PiControl sets a resourcelock semaphore that all other running tool scripts respect, and which tool script normally has the display is also controlled by button pushes.
+Coordination between tool scripts that share display access is beyond the scope of this documentation, but hints...  When activated by a button push PiControl sets a resourcelock semaphore that all other running tool scripts respect, and which tool script normally has the display is also controlled by button pushes.
 
 <br/>
 
@@ -28,13 +28,15 @@ Coordination between tool scripts for which has display access is beyond the sco
 
 PiOLED has three distinct modes/functions:
 
-1. Your tool script imports the _pioled_display_driver_ class.  Using this class, the tool script creates a queue and starts a 
-background thread to service the queued messages.  This thread, in turn, sets a _PiOLED_shm_lock_ IPC semaphore, writes a message page to shared memory and then
-sets a _PiOLED_go_flag_ IPC semaphore (see `cjnfuncs.resourcelock`) to notify the server of a new page to display.
+1. Your tool script imports the **_pioled_display_driver_** class.  Using this class, the tool script 
+creates a queue and starts a background thread to service the queued messages.
+   - This thread, in turn, sets a `PiOLED_shm_lock` IPC semaphore, then
+   - Writes a message page to shared memory block `PiOLED_shm`, and then
+   - Sets a `PiOLED_go_flag` IPC semaphore to notify the server of a new page to display.
 
-1. The _PiOLED display server_ is started at Raspberry Pi system boot.  The server monitors for the IPC semaphores and displays the message page found in shared memory, then clears the semaphores.
+1. The **_PiOLED display server_** is started at Raspberry Pi system boot.  The server monitors for the IPC semaphores and displays the message page found in shared memory, then clears the semaphores.
 
-1. PiOLED also supports a _commmand line interface_, using the alias 'PiOLED', which can display a message page, blank the display, 
+1. PiOLED also supports a **_commmand line interface_**, using the alias 'PiOLED', which can display a message page, blank the display, 
 check status of the server and semaphores, and clear the semaphores.
 
 
@@ -56,25 +58,27 @@ check status of the server and semaphores, and clear the semaphores.
 
 1. In your tool script import the driver class and instantiate it, then send page display messages through the queue:
 
-      ```
-      #!/usr/bin/env python3
-      # PiOLED_README_ex.py available in the docs directory in the github repo
+    ```
+    #!/usr/bin/env python3
+    # PiOLED_README_ex.py available in the docs directory in the github repo
 
-      import queue
-      from cjn_PiTools.PiOLED import pioled_display_driver, PIOLED_TH_EXIT
+    import queue
+    from cjn_PiTools.PiOLED import pioled_display_driver, PIOLED_TH_EXIT
 
+    # Configure the server interface settings
+    DISPLAY_FILE =      '/mnt/RAMDRIVE/pioled_display.txt'
 
-      # Instantiate the local queue and thread
-      pioled_q =          queue.Queue()
-      pioled =            pioled_display_driver(pioled_q)
-      pioled_th =         pioled.start()
+    # Instantiate the local queue and thread
+    pioled_q =          queue.Queue()
+    pioled =            pioled_display_driver(pioled_q)
+    pioled_th =         pioled.start()
 
-      # Display a message and exit
-      pioled_q.put ({'cmd':PIOLED_TH_EXIT, 'pages':[[[0, 0, 12, 'Hello my name is Marvin'],[10, 20, 12, "I'm so depressed..."]]]})
+    # Display a message and exit
+    pioled_q.put ({'cmd':PIOLED_TH_EXIT, 'pages':[[[0, 0, 12, 'Hello my name is Marvin'],[10, 20, 12, "I'm so depressed..."]]]})
 
-      # Exit cleanup code
-      pioled_th.join()
-      ```
+    # Exit cleanup code
+    pioled_th.join()
+    ```
 
 <br>
 
@@ -184,29 +188,28 @@ Note that if there is only one page it is displayed without blanking, and the 'c
 ## Command Line Interface
 
 ```
-$ PiOLED -h
-usage: PiOLED [-h] [--service] [--config-file CONFIG_FILE] [--log-console] [--val-logfile VAL_LOGFILE] [--verbose] [--setup-user] [--version]
-              [{message,blank,status,unlock,taillog}] [Message]
+$ PiOLED --help
+usage: PiOLED [-h] [--service] [--config-file CONFIG_FILE] [--log-console] [--val-logfile VAL_LOGFILE] [--verbose] [--setup-user] [--version] [{message,blank,status,unlock,taillog}] [Message]
 
 **** PiOLED's interactive commands ****
 
-    status      Display the state of the server process, and the ipc semaphores
-    unlock      Release the ipc semaphores, which are normally released by the server process
-    taillog     Print the tail (last 50 lines) of the server log file
-    blank       Clear the display
-    message     Display a multi-line message on the display, supporting list and dictionary formats - Example:
-            PiOLED message "[0, 0, 18, 'Wherever you go...'], {'x':10, 'y':20, 'size':20, 'text':'there you are.', 'font':'ProggyTiny.ttf'}"
-1.2
+status      Display the state of the server process, and the ipc semaphores
+unlock      Release the ipc semaphores, which are normally released by the server process
+taillog     Print the tail (last 50 lines) of the server log file
+blank       Clear the display
+message     Display a multi-line message on the display, supporting list and dictionary formats - Example:
+        PiOLED message "[0, 0, 18, 'Wherever you go...'], {'x':10, 'y':20, 'size':20, 'text':'there you are.', 'font':'ProggyTiny.ttf'}"
+2.0
 
 positional arguments:
   {message,blank,status,unlock,taillog}
                         Interactive mode Command
   Message               Message content for Command 'message' - see PiOLED.md for format
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --service             Start PiOLED server
-  --config-file CONFIG_FILE, -c CONFIG_FILE
+  --config-file, -c CONFIG_FILE
                         Path to the server config file (Default <PiOLED_server.cfg> in user config directory)
   --log-console, -z     Force server logging to the console, overriding config LogFile param
   --val-logfile VAL_LOGFILE
@@ -214,6 +217,7 @@ optional arguments:
   --verbose, -v         Log status and activity messages (-vv for debug logging)
   --setup-user          Install starter files in user space
   --version, -V         Return version number and exit
+
 ```
 
 `PiOLED message` supports only a single page display, with these format variations...
@@ -232,9 +236,9 @@ optional arguments:
 
 ## Lower level details
 - Three IPC hooks are used between the pioled_display_driver (instantiated in the tool script) and the PiOLED display server:
-  - `PiOLED_shm` is created by resourcelock, but only the companion shared memory block is used.  This shared memory 
-  block is used to send new display page data from the pioled_display_driver to the PiOLED display server.
   - `PiOLED_shm_lock` is requested by the tool script (within pioled_display_driver) before writing the new display page to PiOLED_shm.
+  - `PiOLED_shm` (created along with PiOLED_shm_lock) is the shared memory 
+  block used to send new display page data from the pioled_display_driver to the PiOLED display server.
   - `PiOLED_go_flag` is set by the tool script (within pioled_display_driver) to tell the PiOLED server to process the new display page.
   - After being displayed, the server releases first the `PiOLED_shm_lock` and then the `PiOLED_go_flag`.
 
@@ -275,13 +279,13 @@ This example shows server startup (before Test Init) and shutdown (Cleanup secti
 
 ```
 $ PiOLED --service --log-console -vv &
-[1] 4894
-(pydev-3.9) cjn@testhost:~/devel/cjn_PiTools $          PiOLED.cli                  *  WARNING:  ========== PiOLED (1.2), pid 4894 ==========
+
+         PiOLED.cli                  *  WARNING:  ========== PiOLED (2.0), pid 8897 ==========
          PiOLED.__init__             *    DEBUG:  self.device_args: <namespace(config=None, display='ssd1309', width=128, height=64, rotate=2, interface='spi', i2c_port=1, i2c_address='0x3C', spi_port=0, spi_device=1, spi_bus_speed=8000000, spi_mode=0, spi_transfer_size=4096, spi_cs_high=False, ftdi_device='ftdi://::/1', framebuffer_device='/dev/fd0', gpio=None, gpio_mode=None, gpio_data_command=6, gpio_chip_select=24, gpio_reset=5, gpio_backlight=18, gpio_reset_hold_time=0, gpio_reset_release_time=0, block_orientation=0, mode='RGB', framebuffer='diff_to_previous', num_segments=4, bgr=False, inverse=False, h_offset=0, v_offset=0, backlight_active='low', debug=False, transform='scale2x', scale=2, duration=0.01, loop=0, max_frames=None)>
          PiOLED._oneliner            *    DEBUG:  <PiOLED service started>
          PiOLED.get_font             *    DEBUG:  Created known_font <C&C Red Alert [INET].ttf_12>
          PiOLED._oneliner            *    DEBUG:  <>
-         PiOLED.service              *    DEBUG:  Version: luma.oled 3.15.0 (luma.core 2.5.3)
+         PiOLED.service              *    DEBUG:  Version: luma.oled 3.16.0 (luma.core 2.6.0)
 Display: ssd1309
 Interface: spi
 Dimensions: 128 x 64
@@ -291,45 +295,49 @@ Dimensions: 128 x 64
 
 
 $ ./PiOLED-demo.py -t 52 -vv
-2026-05-06 22:05:19,678          PiOLED.start                -    DEBUG:  pioled message_loop thread created
-2026-05-06 22:05:19,679     PiOLED-demo.print_test_header    -  WARNING:  
+2026-11-23 19:46:45,574          PiOLED.start                -    DEBUG:  pioled message_loop thread created
+2026-11-23 19:46:45,575     PiOLED-demo.print_test_header    -  WARNING:  
 
 ======================================================================================================
 ***** Test number 52: Demo single message via queue - dict format *****
 
-2026-05-06 22:05:19,680          PiOLED.message_loop         -    DEBUG:  Received message_set: <{'pages': [[{'x': 0, 'y': 0, 'size': 20, 'text': "Hello'"}, [100, 50, 12, '52']]]}>
-2026-05-06 22:05:19,680          PiOLED.message_loop         -    DEBUG:  Timings:  page_time=1, inter_page_time=0.2, inter_message_set_time=2
-2026-05-06 22:05:19,681    resourcelock.get_lock             -    DEBUG:  <PiOLED_shm_lock> lock request successful - Granted         <2026-05-06 22:05:19.681272 - PiOLED_demo - message_page>
-2026-05-06 22:05:19,681          PiOLED.message_page         -    DEBUG:  Writing to shared memory block:
+2026-11-23 19:46:45,575          PiOLED.message_loop         -    DEBUG:  Received message_set: <{'pages': [[{'x': 0, 'y': 0, 'size': 20, 'text': "Hello'"}, [100, 50, 12, '52']]]}>
+2026-11-23 19:46:45,576          PiOLED.message_loop         -    DEBUG:  Timings:  page_time=1, inter_page_time=0.2, inter_message_set_time=2
+2026-11-23 19:46:45,577    resourcelock.get_lock             -    DEBUG:  <PiOLED_shm_lock> lock request successful - Granted         <2026-11-23 19:46:45.577045 - PiOLED_demo - message_page>
+2026-11-23 19:46:45,577          PiOLED.message_page         -    DEBUG:  Writing to shared memory block:
 {'x': 0, 'y': 0, 'size': 20, 'text': "Hello'"}
 {'x':100, 'y':50, 'size':12, 'text':'''52'''}
-2026-05-06 22:05:19,682    resourcelock.get_lock             -    DEBUG:  <PiOLED_go_flag> lock request successful - Granted         <2026-05-06 22:05:19.682528 - PiOLED_demo - message_page>
-         PiOLED.service              *    DEBUG:  PiOLED Server received at 2026-05-06 22:05:19.688670
+2026-11-23 19:46:45,578    resourcelock.get_lock             -    DEBUG:  <PiOLED_go_flag> lock request successful - Granted         <2026-11-23 19:46:45.578291 - PiOLED_demo - message_page>
+         PiOLED.service              *    DEBUG:  PiOLED Server received at 2026-11-23 19:46:45.587963
 {'x': 0, 'y': 0, 'size': 20, 'text': "Hello'"}
 {'x':100, 'y':50, 'size':12, 'text':'''52'''}
          PiOLED.get_font             *    DEBUG:  Created known_font <C&C Red Alert [INET].ttf_20>
    resourcelock.unget_lock           *    DEBUG:  <PiOLED_go_flag> lock force released  <service loop end>
    resourcelock.unget_lock           *    DEBUG:  <PiOLED_shm_lock> lock force released  <service loop end>
-2026-05-06 22:05:21,681          PiOLED.message_loop         -    DEBUG:  Received message_set: <{'cmd': -99, 'pages': [[{'x': 20, 'y': 20, 'size': 18, 'text': 'Exited'}, [100, 50, 12, '52']]]}>
-2026-05-06 22:05:21,682    resourcelock.get_lock             -    DEBUG:  <PiOLED_shm_lock> lock request successful - Granted         <2026-05-06 22:05:21.682273 - PiOLED_demo - message_page>
-2026-05-06 22:05:21,683          PiOLED.message_page         -    DEBUG:  Writing to shared memory block:
+2026-11-23 19:46:47,576          PiOLED.message_loop         -    DEBUG:  Received message_set: <{'cmd': -99, 'pages': [[{'x': 20, 'y': 20, 'size': 18, 'text': 'Exited'}, [100, 50, 12, '52']]]}>
+2026-11-23 19:46:47,576    resourcelock.get_lock             -    DEBUG:  <PiOLED_shm_lock> lock request successful - Granted         <2026-11-23 19:46:47.576675 - PiOLED_demo - message_page>
+2026-11-23 19:46:47,577          PiOLED.message_page         -    DEBUG:  Writing to shared memory block:
 {'x': 20, 'y': 20, 'size': 18, 'text': 'Exited'}
 {'x':100, 'y':50, 'size':12, 'text':'''52'''}
-2026-05-06 22:05:21,685    resourcelock.get_lock             -    DEBUG:  <PiOLED_go_flag> lock request successful - Granted         <2026-05-06 22:05:21.684962 - PiOLED_demo - message_page>
-         PiOLED.service              *    DEBUG:  PiOLED Server received at 2026-05-06 22:05:21.694609
+2026-11-23 19:46:47,577    resourcelock.get_lock             -    DEBUG:  <PiOLED_go_flag> lock request successful - Granted         <2026-11-23 19:46:47.577605 - PiOLED_demo - message_page>
+         PiOLED.service              *    DEBUG:  PiOLED Server received at 2026-11-23 19:46:47.583641
 {'x': 20, 'y': 20, 'size': 18, 'text': 'Exited'}
 {'x':100, 'y':50, 'size':12, 'text':'''52'''}
-2026-05-06 22:05:21,697          PiOLED.message_loop         -    DEBUG:  pioled message_loop() exiting
-2026-05-06 22:05:21,698     PiOLED-demo.<module>             -  WARNING:  
+         PiOLED.get_font             *    DEBUG:  Created known_font <C&C Red Alert [INET].ttf_18>
+2026-11-23 19:46:47,588          PiOLED.message_loop         -    DEBUG:  pioled message_loop() exiting
+2026-11-23 19:46:47,589     PiOLED-demo.<module>             -  WARNING:  
 
 ---- Cleanup --------------------------------------------------------
-         PiOLED.get_font             *    DEBUG:  Created known_font <C&C Red Alert [INET].ttf_18>
    resourcelock.unget_lock           *    DEBUG:  <PiOLED_go_flag> lock force released  <service loop end>
    resourcelock.unget_lock           *    DEBUG:  <PiOLED_shm_lock> lock force released  <service loop end>
-(pydev-3.9) cjn@testhost:/mnt/share/dev/packages/cjn_PiTools/tests $ fg
-PiOLED --service --log-console -vv	(wd: ~/devel/cjn_PiTools)
-^C         PiOLED.service_int_handler  *  WARNING:  Signal 2 received.  Exiting.
+
+$ fg
+PiOLED --service --log-console -vv
+^C
+
+         PiOLED.service_int_handler  *  WARNING:  Signal 2 received.  Exiting.
          PiOLED._oneliner            *    DEBUG:  <PiOLED service exiting>
    resourcelock.unget_lock           *    DEBUG:  <PiOLED_shm_lock> Extraneous lock unget request ignored  <service_int_handler>
    resourcelock.unget_lock           *    DEBUG:  <PiOLED_go_flag> Extraneous lock unget request ignored  <service_int_handler>
+
 ```

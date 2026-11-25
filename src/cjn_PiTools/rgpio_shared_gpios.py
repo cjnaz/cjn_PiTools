@@ -25,16 +25,19 @@ import sys
 from pathlib                import Path
 import psutil
 import rgpio
+import subprocess
+import collections
 
 from cjnfuncs.core          import set_toolname, set_logging_level, periodic_log
 from cjnfuncs.configman     import config_item
+from cjnfuncs.mungePath     import mungePath
 from cjnfuncs.deployfiles   import deploy_files
 import cjnfuncs.core as core
 
 TOOLNAME =                  'rgpio_shared_gpios'
-CONFIG_FILE_DEF =           'rgpio_shared_gpios.cfg'
+CONFIG_FILE_DEF =           'rgpio_shared_gpios.cfg'            # Abs, or relative to the core.tool.config_dir
+PRINT_LOG_LENGTH_DEF =      40
 
-set_toolname (TOOLNAME)
 
 rgpio_shared_gpios= logging.getLogger('cjn_PiTools.rgpio_shared_gpios')
 
@@ -621,11 +624,17 @@ def cli():
     import importlib.metadata
     __version__ = importlib.metadata.version(__package__ or __name__)
 
-    set_toolname(TOOLNAME)
+    set_toolname (TOOLNAME)
+    core.tool.config_dir =      '~/.config/cjn_PiTools'
 
     parser = argparse.ArgumentParser(description=__doc__ + __version__, formatter_class=argparse.RawTextHelpFormatter)
+    parser.add_argument('Command', nargs='?', choices=['status', 'taillog', ''], default='',
+                        help="Commands (see --help)")
+
     parser.add_argument('-c', '--config-file', type=str, default=CONFIG_FILE_DEF,
-                        help=f"Path to the config file (Default <{CONFIG_FILE_DEF})> in user/site config directory")
+                        help=f"Path to the config file (Default <{CONFIG_FILE_DEF}> in user config directory <{core.tool.config_dir}>)")
+    parser.add_argument('--service', action='store_true',
+                        help="Start the initW1buses initialization")
     parser.add_argument('-z', '--log-console', action='store_true',
                         help="Force logging to the console, overriding any config LogFile param")
     parser.add_argument('-v', '--verbose', action='count', default=0,
@@ -638,18 +647,18 @@ def cli():
     args = parser.parse_args()
 
 
-    # Deploy starter files
+    # ----------- s e t u p - u s e r -----------
     if args.setup_user:
         logging.getLogger('cjnfuncs.deployfiles').setLevel(logging.INFO)
         deploy_files([
-            { 'source': CONFIG_FILE_DEF,              'target_dir': 'USER_CONFIG_DIR', 'file_stat': 0o644, 'dir_stat': 0o755},
-            { 'source': 'rgpio_shared_gpios.service', 'target_dir': 'USER_CONFIG_DIR', 'file_stat': 0o644},
+            { 'source': CONFIG_FILE_DEF,              'target_dir': 'CONFIG_DIR', 'file_stat': 0o644, 'dir_stat': 0o755},
+            { 'source': 'rgpio_shared_gpios.service', 'target_dir': 'CONFIG_DIR', 'file_stat': 0o644},
             ]) #, overwrite=True)
         sys.exit()
 
 
     # Load config file and setup logging
-    call_logfile_override = True  if args.log_console  else False
+    call_logfile_override = True  if args.log_console or not args.service   else False
     try:
         config = config_item(args.config_file)
         config.loadconfig(call_logfile_wins=call_logfile_override)
@@ -678,7 +687,36 @@ def cli():
     rgpio_shared_gpios.debug (f"Identified rgpiod pid <{rgpiod_pid}>")
 
 
-    return shared_gpios_server()
+    # ----------- S E R V I C E -----------
+    if args.service:
+        return shared_gpios_server()
+
+
+    command = args.Command.lower()
+
+    # ----------- S T A T U S -----------
+    if command == 'status':
+        print ("--------- Service status --------------------")
+        print (f"\n{subprocess.run(['systemctl', 'status', 'rgpio_shared_gpios.service'],   capture_output=True, text=True).stdout}")
+        print (f"\n{subprocess.run(['systemctl', 'status', 'rgpiod.service'],               capture_output=True, text=True).stdout}")
+        sys.exit()
+
+
+    # ----------- T A I L L O G -----------
+    if command == 'taillog':
+        try:
+            logfile = mungePath(config.getcfg('LogFile'), core.tool.log_dir_base).full_path
+            nlines = config.getcfg("PrintLogLength", PRINT_LOG_LENGTH_DEF)
+            print (f"Tail of  <{logfile}>:")
+            _xx = collections.deque(logfile.open(), nlines)
+            for line in _xx:
+                print (line, end="")
+        except Exception as e:
+            print (f"Couldn't print the log file.  LogFile defined in the config file?\n  {type(e).__name__}: {e}")
+        sys.exit()
+
+
+    parser.print_help()
 
 
 if __name__ == '__main__':

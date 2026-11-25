@@ -133,7 +133,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup()
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "To be, or not to be"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'pages':msg_set})
@@ -155,7 +155,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup()
 
         m1 = [{'x':0, 'y':0, 'size':20, 'text':"Message1.1"}, {'x':5, 'y':30, 'size':12, 'text':"To be, or not to be"}, [100, 50, 12, tnum]]
-        m2 = [{'x':0, 'y':0, 'size':20, 'text':"Message1.2"}, {'x':5, 'y':30, 'size':12, 'text':"This is the question"}, [100, 50, 12, tnum]]
+        m2 = [{'x':0, 'y':0, 'size':20, 'text':"Message1.2"}, {'x':5, 'y':30, 'size':12, 'text':"That is the question"}, [100, 50, 12, tnum]]
         m3 = [{'x':0, 'y':0, 'size':20, 'text':"Message1.3"}, {'x':5, 'y':30, 'size':12, 'text':f"{datetime.datetime(2021, 2, 3, 4, 5, 6)}"}, [100, 50, 12, tnum]]
 
         msg_set = [m1, m2, m3]
@@ -520,7 +520,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup()
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "To be, or not to be"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'pages':msg_set})
@@ -546,7 +546,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup()
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "To be, or not to be"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'pages':msg_set})
@@ -581,7 +581,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup()
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "To be, or not to be"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'cmd':PIOLED_RESTORE})
@@ -620,7 +620,7 @@ if __name__ == '__main__':
         time.sleep (2)
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "Looped 1x"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'cnt':1, 'pages':msg_set})
@@ -630,7 +630,7 @@ if __name__ == '__main__':
         time.sleep (2)
 
         m1 = [[0, 0, 20, "Message2.1"], [5, 30, 12, "Looped 2x"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message2.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message2.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message2.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'cnt':2, 'pages':msg_set})
@@ -650,7 +650,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup(page_time=1, inter_page_time=0, inter_message_set_time=0)
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "To be, or not to be"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'pages':msg_set})
@@ -674,7 +674,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup(page_time=1, inter_page_time=2, inter_message_set_time=2)
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "To be, or not to be"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
         msg_set = [m1, m2, m3]
         pioled_q.put ({'pages':msg_set, 'page_time':0.5, 'inter_page_time':0.5, 'inter_message_set_time':0.5})
@@ -697,7 +697,7 @@ if __name__ == '__main__':
         pioled_q, pioled, pioled_th = do_setup()
 
         m1 = [[0, 0, 20, "Message1.1"], [5, 30, 12, "To be, or not to be"], [100, 50, 12, tnum]]
-        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "This is the question"], [100, 50, 12, tnum]]
+        m2 = [[0, 0, 20, "Message1.2"], [5, 30, 12, "That is the question"], [100, 50, 12, tnum]]
         m3 = [[0, 0, 20, "Message1.3"], [5, 30, 12, datetime.datetime(2021, 2, 3, 4, 5, 6)], [100, 50, 12, tnum]]
 
         pioled_q.put ({'pages':[m1]})
