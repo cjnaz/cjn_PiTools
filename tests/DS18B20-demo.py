@@ -116,7 +116,7 @@ if __name__ == '__main__':
 
 
     #-------------------------------------------------------------------------
-    # get/set resolution and observe measurement/conversion time - requires sudo/root priv
+    # get/set resolution and observe measurement/conversion time
     if check_tnum('3a'):
         def func():
             logging.debug (f"sensor_7113.get_resolution()   returned: <{sensor_7113.get_resolution()}>")
@@ -151,7 +151,7 @@ if __name__ == '__main__':
 
 
     #-------------------------------------------------------------------------
-    # get/set conversion time - requires sudo/root priv
+    # get/set conversion time
     if check_tnum('4'):
         def func():
             logging.debug (f"sensor_7113.set_resolution(9)  returned: <{sensor_7113.set_resolution(9)}>")

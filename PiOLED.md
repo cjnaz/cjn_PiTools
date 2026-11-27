@@ -48,7 +48,7 @@ check status of the server and semaphores, and clear the semaphores.
 
 1. After installing the cjn_PiTools package...
 
-1. Run the initial user setup:  `PiOLED --setup-user`.  This will create `/home/<me>/.config/PiOLED`, with two files:
+1. Run the initial user setup:  `PiOLED --setup-user`.  This will create `~/.config/cjn_PiTools`, with two files:
    - `PiOLED_server.cfg` - Defines parameters for the PiOLED display server
    - `PiOLED_server.service` - A systemd service file for starting the PiOLED display server at boot
 

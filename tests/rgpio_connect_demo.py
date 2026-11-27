@@ -16,7 +16,7 @@ scripts that need access to GPIOs).  `rgpio_shared_gpios` uses a provided config
 - Each tool script (via `rqpio_connect`) is informed of the shared `gpiochip_h` and `share_ID` via socket connections.
 
 To run this demo (in either order):
-    - In one terminal run       rgpio_shared_gpios -vv
+    - In one terminal run       rgpio_shared_gpios -vv -z --service
     - In another terminal run   ./rgpio_connect_demo.py -vv
 
 In a multiple-tool-scripts-sharing-access-to-GPIOs real application, access arbitration (thread locks or cjnfuncs.resourcelock's)

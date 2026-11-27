@@ -5,11 +5,17 @@ Produce / compare to golden results after each test run:
     ./PiBlinky-demo.py -a GPIO          compare to PiBlinky-golden.txt
     ./PiBlinky-demo.py -a lgpio         compare to PiBlinky-golden.txt
     ./PiBlinky-demo.py -a rgpio         compare to PiBlinky-golden.txt
-    ./PiBlinky-demo.py -a rgpio -t 13f  compare to PiBlinky-golden-rgpio-t13f.txt
 
     Expected differences:
         apis will vary (RPi.GPIO, lgpio, rgpio)
         Log order can shift due to independent PiBlinky threads
+
+
+    ./PiBlinky-demo.py -a rgpio -t 13f  compare to PiBlinky-golden-rgpio-t13f.txt
+
+    Expected difference:
+        None
+
 """
 
 #==========================================================

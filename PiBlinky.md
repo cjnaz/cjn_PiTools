@@ -16,7 +16,7 @@ Features
 
 For example, one of my apps flashes a yellow LED for 50ms once per loop of the measurement thread (1s loop time) to indicate that the thread is still alive, flashes a blue LED 0.5s on / 0.5s off continuously while watering is running, and turns a red LED on solid if there are any detected problems, or on exit of the app.  Normally, I should see the yellow LED flash once per seconds, see the blue LED flash while watering, and never see the red LED.
 
-Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
+Tested on Python 3.13, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 <br>
 
@@ -120,7 +120,7 @@ To enabled debug logging from this module's classes/functions, add this to your 
 
 # Class PiBlinky (LED_name, api, gpio_num, queue_h, inverted=0, sbc_h=None, gpiochip_h=None) - A threaded, multiple LED driver for Raspberry Pi
 
-Create an PiBlinky device instance.  On tool script exit, if using api 'lgpio' or 'rgpio', call `PiBlinky.free_LEDs()`.
+Create an PiBlinky device instance
 
 ### Args
 `LED_name` (str)

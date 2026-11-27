@@ -17,7 +17,7 @@ This module contains a collection of classes and functions that are shared acros
 
 - These functions will remain stable and are supported for use in user code and user written device drivers.
 
-- Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
+- Tested on Python 3.13, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 
 <br>
@@ -48,7 +48,7 @@ The `pi_i2c` class provides a wrapper on top of the smbus and lgpio/rgpio APIs.
 
 
   - Within the tool script code, make use of the `I2C_bus_handle` to interact with your I2C device.
-  NOTE: If you are just using the other device driver modules in this package, then internally these are the 
+  NOTE: If you are just using the other device driver modules in this package (e.g., PCA9548.py), then internally these are the 
   calls that are being made - you'll just interact with the higher-level driver module:
 
         i2c_bus_handle.i2c_read_byte_data(addr, reg)  # E.g., device address 0x51, register number 2

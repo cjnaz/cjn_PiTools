@@ -12,10 +12,10 @@ Execute rgpio tests from remote system:
         The status register may show undocumented status bit(s) set (e.g., 0x0040)
         Measured temp/rh values
         cjn_PiTools.SHT3x.SHT3x handle addresses
-        For the PeriodicDA tests the alignment of passing/failing fetch_data results will shift
+        For the PeriodicDA tests the alignment of passing/failing fetch_data results may shift
 
 Running from a remote host using rgpio
-- The local rgpiod must be configured to allow remote access:
+- The target system rgpiod must be configured to allow remote access:
     Comment out 'DAEMON_OPTS="-l"' in /etc/default/rgpiod, and restart the daemon
 """
 

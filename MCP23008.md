@@ -10,7 +10,7 @@ Supports:
 - Detailed debug-level visibility on operations
 - smbus and lgpio/rgpio (local and remote) interfaces/APIs
 
-Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
+Tested on Python 3.13, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 NOTE:  My applications don't use the INT pin.
 Full access to all of the registers is implemented, but the functionality of the interrupt hardware is not tested.

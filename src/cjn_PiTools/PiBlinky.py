@@ -30,7 +30,7 @@ class PiBlinky:
     """
 ## Class PiBlinky (LED_name, api, gpio_num, queue_h, inverted=0, sbc_h=None, gpiochip_h=None) - A threaded, multiple LED driver for Raspberry Pi
 
-Create an PiBlinky device instance.  On tool script exit, if using api 'lgpio' or 'rgpio', call `PiBlinky.free_LEDs()`.
+Create an PiBlinky device instance
 
 ### Args
 `LED_name` (str)

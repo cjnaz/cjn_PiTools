@@ -23,7 +23,7 @@ Supports:
 - For GPIOs defined as Alerts, notifications of edge transitions are sent to all sharing tool scripts with negligible latency
 - Detailed debug-level visibility on operations
 
-Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
+Tested on Python 3.13, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 
 <br>
@@ -32,7 +32,7 @@ Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:
 
 ### 1) To install the server
 
-After `cjn_PiTools` has been successfully installed, run `rgpio_shared_gpios --setup-user`.  This will place two files in `~/.config/rgpio_shared_gpios`:
+After `cjn_PiTools` has been successfully installed, run `rgpio_shared_gpios --setup-user`.  This will place two files in `~/.config/cjn_PiTools`:
 
   - `rgpio_shared_gpios.cfg` is an example/starter config file for defining shared GPIO pin configs:
 
@@ -62,11 +62,11 @@ After `cjn_PiTools` has been successfully installed, run `rgpio_shared_gpios --s
         RESET_GPIO =    {'name':'RESET_GPIO',       'gpio':25, 'level':0}
 
     - Adjust `LogFile` and `socket_path` params to point to a tmpfs (ramdrive) location for speed and to avoid SD card wear.
-    - Adjust `gpio_Ins`, `gpio_Alerts`, and `gpio_Outs` lists as needed. Comment out these params if not needed (or set the value to an empty list `[]`). These are expected keywords, while the GPIO pin names they list are user defined.
+    - Adjust `gpio_Ins`, `gpio_Alerts`, and `gpio_Outs` lists as needed. Comment out these params if not needed (or set the value to an empty list `[]`). These are expected keywords, while the param names they list are user defined (and only used in this .cfg file).
       - Each GPIO pin requires defining its `'name'` and `'gpio'` number
       - A GPIO Input may optionally define `'lFlags'` (default 0), for example to turn on weak pull-ups.  See the [rgpio documentation](https://abyz.me.uk/lg/py_rgpio.html) for lFlags values (search for 'Line modifiers').
       - A GPIO output must also define `'level'`, and may optionally define `'lFlags'` (default 0).
-      - A GPIO Alert must define `'debounce_us'`, and may optionally define `'lFlags'` (default 0). The user's callback function will be notified on both rising and falling edges.
+      - A GPIO Alert must also define `'debounce_us'`, and may optionally define `'lFlags'` (default 0). The user's callback function will be notified on both rising and falling edges.
 
 <br>
 

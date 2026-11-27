@@ -20,7 +20,7 @@ Module | Description/Purpose
 
 These drivers work with `RPi.GPIO` / `smbus2` and `lgpio` / `rgpio` apis.  Using the `rgpio` api enables remote operation of GPIOs, I2C and SPI (PiOLED)
 
-Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
+Tested on Python 3.13, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 In this documentation, "tool script" refers to a Python project that imports and uses cjn_PiTools. Some may be simple scripts, and others may themselves be installed packages.
 
@@ -29,7 +29,7 @@ In this documentation, "tool script" refers to a Python project that imports and
 ## Installation and usage
 
 
-### If using only the RPi.GPIO and smbus2 (or lgpio) drivers:
+### If using only the RPi.GPIO and smbus2 (or lgpio) drivers (not rgpio):
 
     pip install cjn_PiTools
   
@@ -38,7 +38,14 @@ In this documentation, "tool script" refers to a Python project that imports and
 
 ### If using the rgpio driver:
 
+There is no downside to using rgpio, other than a bit more setup complexity.
+
 `rgpio` is required for the `rgpio_shared_gpios` module to own GPIO pins and share them across tool script processes (not possible with `smbus` or `lgpio`).
+These modules are dependent on `rgpio_shared_gpios` (thus `rgpio`):
+
+- `initW1buses` - only if GPIOs need to be sequenced before discovering `DS18B20` devices _and_ `Use_rgpio_shared_gpios` is set True in the config file
+- `PiBlinky` - only if more than one process needs access to the same LED(s)
+
 
 `rgpio` also optionally enables a tool script to run on one machine and access GPIO resources on another machine via a socket interface.
 These file are enabled for rgpio remote access:
@@ -50,11 +57,11 @@ These file are enabled for rgpio remote access:
 - SHT3x-demo.py
  
 
-Install the rgpiod daemon:
+To install the rgpiod daemon:
 
     apt install rgpiod
 
-Here's a systemd service file for starting rgpiod at boot:
+Here's a systemd service file for starting rgpiod at boot, if needed (the above apt install may install a rgpiod.service file):
 
     [Unit]
     Description=        Remote GPIO Daemon
@@ -71,7 +78,7 @@ Here's a systemd service file for starting rgpiod at boot:
 
 If you wish to allow remote access, enable it in the rgpiod configuration
 
-    Edit /etc/default/rgpiod
+    Edit /etc/default/rgpiod:
       Comment out the line DAEMON_OPTS="-l"
       Set up the DAEMON_OPTS="-x" permits and users features, as needed
 
@@ -79,7 +86,7 @@ Restart the rgpiod daemon
 
     sudo systemctl restart rgpiod
 
-Install cjn_PiTools with rgpio support:
+Finally, install `cjn_PiTools` with rgpio support:
 
     pip install cjn_PiTools[rgpio]
 
@@ -88,17 +95,18 @@ Install cjn_PiTools with rgpio support:
 ## Key changes since the prior major public release (1.2.2)
 
 V2.0 Changes
-- Upgraded to Trixie
-- Replaced pigpio with rgpio and lgpio
-- Added rgpio_shared_gpios
+- Upgrade to Trixie and rgpio/lgpio (pigpio removed)
+- Expanded i2c methods and reworked all I2C-based modules
+- Added rgpio_shared_gpios to provide a gpio sharing workaround for the kernel enforcement of single process access
+- Reworked initW1buses, enabling non-root access for all DS18B20 api
 
-A fundamental change in more recent kernels is that GPIOs can be claimed and by only one process at a time.  This plays havoc in having more than one tool script using PiBlinky and receiving notifications of button pushes, for example.  The solution provided here is with the `rgpio_shared_gpios` module, which, coordinating with rgpiod, take ownership of the GPIOs and shares them with multiple tool scripts.  Note that I2C and SPI ports don't have the same single-owner requirement it seems.
+A fundamental change in more recent kernels is that GPIOs can be _claimed_ and by only one process at a time.  This plays havoc in having more than one tool script using PiBlinky and/or receiving notifications of button pushes, for example.  The provided solution is via the `rgpio_shared_gpios` module, which, coordinating with rgpiod, takes ownership of specified GPIOs and shares them with multiple tool scripts.  Note that I2C and SPI ports don't have the same single-owner requirement, it seems.
 
 
 <br/>
 
 ## Revision history
-- 2.0 261130 - Ported to Trixie and to lgpio/rgpio, added rgpio_shared_gpios
+- 2.0 261127 - Upgrade to Trixie and rgpio/lgpio (pigpio removed), expanded i2c methods, rgpio_shared_gpios, rework initW1buses
 - 1.2.2 260828 - Corrected PiOLED logging of IPC handle names
 - 1.2.1 260526
   - HTU21D dummy user reg reads for measurement reads stability

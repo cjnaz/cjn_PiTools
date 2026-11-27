@@ -8,9 +8,11 @@ using the w1_therm kernel driver.  Also provided is a command line interface for
 Supports:
 - Reading temperature
 - Bulk parallel conversion of temperatures for all sensors on the bus
-- Resolution setting and Alarm thresholds setting in scratchpad
-- Setting and measuring actual conversion (temperature measurement) time
-- Scratchpad save/restore to/from EEPROM
+- Setting and restoring _mode_ registers
+  - Resolution setting
+  - Alarm thresholds setting in scratchpad
+  - Setting and measuring actual conversion (temperature measurement) time
+  - Scratchpad save/restore to/from EEPROM
 - Detailed debug-level visibility on operations
 - Multiple w1 busses
 
@@ -20,7 +22,7 @@ Supports:
  - async_io (just needs development)
  - Other sensor models
 
-Tested on Python 3.11, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
+Tested on Python 3.13, Trixie (Linux 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux)
 
 Do read the [fine datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf).
 
@@ -29,7 +31,7 @@ Do read the [fine datasheet](https://www.analog.com/media/en/technical-documenta
 
 ## Setup / Installation
 
-If you wish to use the `bulk_convert_trigger ()` api (without root privilege) it is necessary to setup/install the W1 bus initialization module [initW1buses](https://github.com/cjnaz/cjn_PiTools/blob/main/initW1buses.md).  Alternately, run your tool script with root privilege.
+If you wish to use the `bulk_convert_trigger ()` api, or set the _mode_ registers, (without root privilege) it is necessary to setup/install the W1 bus initialization module [initW1buses](https://github.com/cjnaz/cjn_PiTools/blob/main/initW1buses.md).  Alternately, run your tool script with root privilege.
 
 
 <br>
@@ -102,7 +104,7 @@ Modes:
     20: Minimal example for README (<DeviceID> -m 20)
     21: Demonstrate saving alarm/resolution to EEPROM and restoring (<DeviceID> -m 21)
     22: Demonstrate bulk/parallel temperature conversions and sensor reads (<DeviceID> -m 22) (Supply the DeviceID of one of the sensors on the bus of interest.)
-2.0b8
+2.0
 
 positional arguments:
   DeviceID              ID of target device, eg 28-0b2280337113

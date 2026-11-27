@@ -4,6 +4,9 @@
 Produce / compare to golden results:
     ./shared-demo.py        compare to shared-golden.txt
 
+    Expected differences:
+        None
+
 Execute rgpio tests from remote system:
     (Only tests tagged with `rgpio_test=True` will be run)
     ./shared-demo.py --host testhost    compare to shared-golden-remote.txt
@@ -12,7 +15,7 @@ Execute rgpio tests from remote system:
         None
 
 Running from a remote host using rgpio
-- The local rgpiod must be configured to allow remote access:
+- The target system rgpiod must be configured to allow remote access:
     Comment out 'DAEMON_OPTS="-l"' in /etc/default/rgpiod, and restart the daemon
 """
 
